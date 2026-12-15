@@ -113,8 +113,12 @@ interface Active {
  * back while a download is under way cancels it.
  */
 export function LanguageProvider({ children }: { children: ReactNode }) {
+  // Read once: the address is part of the answer, and it follows the language
+  // on screen from the first render on.
+  const [wanted] = useState<Language>(() =>
+    typeof document === "undefined" ? "en" : readLanguage(),
+  );
   const [active, setActive] = useState<Active>(() => {
-    const wanted: Language = typeof document === "undefined" ? "en" : readLanguage();
     const t = loaded.get(wanted);
     // A stored language whose dictionary did not load before the first render
     // starts in English, and the effect below switches once it arrives.
@@ -178,9 +182,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // A returning visitor whose dictionary was not ready for the first render
   // (see above): finish the switch now. The preference is already stored.
   useEffect(() => {
-    const wanted = readLanguage();
     if (wanted !== current.current) switchTo(wanted, false);
-  }, [switchTo]);
+  }, [switchTo, wanted]);
 
   const dismissFailure = useCallback(() => setFailed(null), []);
 

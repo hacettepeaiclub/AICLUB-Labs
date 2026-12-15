@@ -134,12 +134,35 @@ function chunkPreloads(manifest, key) {
     .join("\n");
 }
 
+/** What a page says in its own language before the app has loaded. */
+const BOOT = {
+  en: {
+    loading: "Loading the interactive experiments…",
+    allLabs: "All labs",
+    needsScript: "Enable JavaScript to use the interactive experiments.",
+  },
+  tr: {
+    loading: "Etkileşimli deneyler yükleniyor…",
+    allLabs: "Tüm lablar",
+    needsScript: "Deneyleri kullanmak için tarayıcında JavaScript’i etkinleştir.",
+  },
+};
+
+/** The links that tell a search engine a page's address in each language. */
+const hreflang = ({ alternates }) => [
+  ["en", alternates.en],
+  ["tr", alternates.tr],
+  // For any other reader: the plain address, which picks the language itself.
+  ["x-default", alternates.en],
+];
+
 /** The tags a route contributes, as one indented block. */
-function head(route) {
+function head(route, locales) {
   const { meta } = route;
   const tags = [
     ["meta", { name: "description", content: meta.description }],
     ["link", { rel: "canonical", href: meta.url }],
+    ...hreflang(meta).map(([lang, href]) => ["link", { rel: "alternate", hreflang: lang, href }]),
     ["meta", { property: "og:site_name", content: "AI Club Labs" }],
     ["meta", { property: "og:type", content: meta.type }],
     ["meta", { property: "og:title", content: meta.title }],
@@ -148,8 +171,11 @@ function head(route) {
     ["meta", { property: "og:image", content: meta.image }],
     ["meta", { property: "og:image:width", content: "1200" }],
     ["meta", { property: "og:image:height", content: "630" }],
-    ["meta", { property: "og:locale", content: "en_GB" }],
-    ["meta", { property: "og:locale:alternate", content: "tr_TR" }],
+    ["meta", { property: "og:locale", content: locales[meta.language] }],
+    [
+      "meta",
+      { property: "og:locale:alternate", content: locales[meta.language === "tr" ? "en" : "tr"] },
+    ],
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
     ["meta", { name: "twitter:title", content: meta.title }],
     ["meta", { name: "twitter:description", content: meta.description }],
@@ -175,10 +201,10 @@ function head(route) {
  * page's name and its sentence, which is also what a crawler that does run
  * JavaScript will find confirmed a moment later.
  */
-function noscript() {
+function noscript(boot, home) {
   return `    <noscript>
-      <p>Enable JavaScript to use the interactive experiments.</p>
-      <p><a href="/">All labs</a></p>
+      <p>${boot.needsScript}</p>
+      <p><a href="${home}">${boot.allLabs}</a></p>
     </noscript>`;
 }
 
@@ -213,9 +239,15 @@ function sitemap(routes, siteUrl) {
     .filter((route) => route.indexed)
     .map((route) => {
       const lastmod = route.lastmod ? `\n    <lastmod>${route.lastmod}</lastmod>` : "";
-      const priority = route.path === "/" ? "1.0" : "0.8";
+      const priority = route.page === "/" ? "1.0" : "0.8";
+      const languages = hreflang(route.meta)
+        .map(
+          ([lang, href]) =>
+            `\n    <xhtml:link rel="alternate" hreflang="${lang}" href="${escape(href)}" />`,
+        )
+        .join("");
       return `  <url>
-    <loc>${escape(siteUrl + (route.path === "/" ? "/" : route.path))}</loc>${lastmod}
+    <loc>${escape(siteUrl + route.path)}</loc>${languages}${lastmod}
     <changefreq>monthly</changefreq>
     <priority>${priority}</priority>
   </url>`;
@@ -223,7 +255,7 @@ function sitemap(routes, siteUrl) {
     .join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entries}
 </urlset>
 `;
@@ -245,10 +277,12 @@ async function main() {
   let routes;
   let siteUrl;
   let renamed = {};
+  let locales;
   try {
     const manifest = await vite.ssrLoadModule("/src/app/routesManifest.ts");
     routes = manifest.routes;
     siteUrl = manifest.siteUrl;
+    locales = (await vite.ssrLoadModule("/src/app/siteMeta.ts")).OG_LOCALE;
     renamed = (await vite.ssrLoadModule("/src/labs/renamed.ts")).RENAMED;
   } finally {
     await vite.close();
@@ -281,20 +315,24 @@ async function main() {
 
     // A lab page asks for its lab's chunks, the home page for its own: both
     // are split out of the entry, and both would otherwise wait for it.
-    const slug = route.path.startsWith("/labs/") ? route.path.split("/")[2] : null;
+    const slug = route.page.startsWith("/labs/") ? route.page.split("/")[2] : null;
     const preloads = slug
       ? chunkPreloads(manifest, `src/labs/${slug}/index.tsx`)
-      : route.path === "/"
+      : route.page === "/"
         ? chunkPreloads(manifest, "src/pages/HomePage.tsx")
         : "";
+    const { language } = route.meta;
+    const boot = BOOT[language];
+    const home = language === "tr" ? "/tr/" : "/";
     const withHead = securityPolicy(templateWithShell)
-      .replace("</head>", `${head(route)}${preloads ? `\n${preloads}` : ""}\n  </head>`)
+      .replace('<html lang="en"', `<html lang="${language}"`)
+      .replace("</head>", `${head(route, locales)}${preloads ? `\n${preloads}` : ""}\n  </head>`)
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(route.meta.title)}</title>`)
       .replace(
         /<!-- boot:start -->[\s\S]*?<!-- boot:end -->/,
-        `<main class="boot-content"><h1>${escape(route.meta.title)}</h1><p>${escape(route.meta.description)}</p><p>Loading the interactive experiments…</p><a href="/">All labs</a></main>`,
+        `<main class="boot-content"><h1>${escape(route.meta.title)}</h1><p>${escape(route.meta.description)}</p><p>${boot.loading}</p><a href="${home}">${boot.allLabs}</a></main>`,
       )
-      .replace("</body>", `${noscript()}\n</body>`);
+      .replace("</body>", `${noscript(boot, home)}\n</body>`);
 
     const file =
       route.path === "/"

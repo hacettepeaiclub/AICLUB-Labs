@@ -97,7 +97,7 @@ for (const { width, isMobile } of [
           } else {
             await calculator.press("Enter");
           }
-          await expect(page).toHaveURL("/calculator/");
+          await expect(page).toHaveURL(copy.lang === "tr" ? "/tr/calculator/" : "/calculator/");
           const heading = page.getByRole("main").getByRole("heading", { level: 1 });
           if (isMobile) {
             await expect(heading).toBeFocused();

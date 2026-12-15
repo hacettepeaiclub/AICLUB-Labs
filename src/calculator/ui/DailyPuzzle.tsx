@@ -2,7 +2,7 @@ import { useLanguage } from "@/i18n";
 import { useEffect, useState } from "react";
 import { track } from "@/app/analytics";
 import type { Language } from "@/app/preferences";
-import { SITE_URL } from "@/app/siteMeta";
+import { pageUrl } from "@/app/siteMeta";
 import { Button } from "@/components/ui";
 import { CALCULATOR_PATH } from "@/lib/paths";
 import type { CalculatorCopy } from "../copy";
@@ -252,7 +252,7 @@ export function DailyPanel({
   const shareText = [
     copy.dailyShareText(daily.number, modelName),
     `${daily.progress.map(rowEmoji).join("")} ${score}/${MAX_POINTS}`,
-    `${SITE_URL}${CALCULATOR_PATH}`,
+    pageUrl(CALCULATOR_PATH, language),
   ].join("\n");
 
   const share = async () => {

@@ -15,8 +15,9 @@ import { CALCULATOR_PATH, labPath } from "@/lib/paths";
 /** The collection sits in a green terminal field; the hero keeps the copy central. */
 export function HomePage() {
   const t = useT();
+  const { language } = useLanguage();
   const copy = t.home;
-  useDocumentHead(homeMeta(copy.lede));
+  useDocumentHead(homeMeta(copy.lede, language));
   const labs = orderedLabs();
   const gridRef = useRef<HTMLUListElement>(null);
   const [field, setField] = useState<LabCategory | null>(null);

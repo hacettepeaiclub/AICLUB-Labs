@@ -1,4 +1,5 @@
-import { CALCULATOR_PATH, labPath } from "@/lib/paths";
+import { CALCULATOR_PATH, labPath, localizedPath } from "@/lib/paths";
+import type { Language } from "./preferences";
 
 /**
  * What every page of this site says about itself.
@@ -12,11 +13,12 @@ import { CALCULATOR_PATH, labPath } from "@/lib/paths";
  * LinkedIn and Slack read the markup as served and never run the app — and
  * only the first one is ever seen after the first paint.
  *
- * ## Why the static head is English
+ * ## Why every page has a language
  *
- * There is one URL per lab and no locale segment, so a crawler has to be given
- * one language and it should be the one the document declares. The tab title
- * switches with the visitor's choice a moment later; a link preview cannot.
+ * A crawler has to be given one language per address, so each page has two:
+ * the plain one, described in English, and the one under `/tr/`, described in
+ * Turkish. Each names the other (`alternates`), which is how a search engine
+ * knows to show a Turkish reader the Turkish one.
  */
 
 /**
@@ -43,11 +45,36 @@ export interface PageMeta {
   image: string;
   /** Absolute, for `canonical` and `og:url`. */
   url: string;
+  /** The language this address is in. */
+  language: Language;
+  /** The same page's address in each language, for `hreflang`. */
+  alternates: Record<Language, string>;
   /** "website" for the collection, "article" for a lab. */
   type: "website" | "article";
 }
 
 const absolute = (path: string) => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+
+/** Open Graph's name for each language. */
+export const OG_LOCALE: Record<Language, string> = { en: "en_GB", tr: "tr_TR" };
+
+/** Everything a page says about where it is, from its address without a language. */
+function addresses(path: string, language: Language) {
+  const alternates = {
+    en: absolute(localizedPath(path, "en")),
+    tr: absolute(localizedPath(path, "tr")),
+  };
+  return { url: alternates[language], language, alternates };
+}
+
+/** A page's full address in `language`, for a link that leaves the site. */
+export const pageUrl = (path: string, language: Language): string => addresses(path, language).url;
+
+/** The club's name, after the site's, in each language. */
+const CLUB: Record<Language, string> = {
+  en: "Hacettepe AI Club",
+  tr: "Hacettepe Yapay Zekâ Topluluğu",
+};
 
 /**
  * The collection's own card.
@@ -55,12 +82,12 @@ const absolute = (path: string) => `${SITE_URL}${path.startsWith("/") ? path : `
  * The title is the bare site name: a home page that calls itself
  * "AI Club Labs — AI Club Labs" reads as a template nobody filled in.
  */
-export function homeMeta(lede: string): PageMeta {
+export function homeMeta(lede: string, language: Language): PageMeta {
   return {
-    title: `${SITE_NAME} — Hacettepe AI Club`,
+    title: `${SITE_NAME} — ${CLUB[language]}`,
     description: lede,
     image: absolute(DEFAULT_OG_IMAGE),
-    url: absolute("/"),
+    ...addresses("/", language),
     type: "website",
   };
 }
@@ -74,34 +101,39 @@ export const headTitle = (title: string, term?: string): string =>
   term ? `${title} · ${term}` : title;
 
 /** One lab's card. `slug` decides the URL and the picture. */
-export function labMeta(slug: string, title: string, description: string): PageMeta {
+export function labMeta(
+  slug: string,
+  title: string,
+  description: string,
+  language: Language,
+): PageMeta {
   return {
     title: `${title} — ${SITE_NAME}`,
     description,
     image: absolute(`/og/${slug}.jpg`),
-    url: absolute(labPath(slug)),
+    ...addresses(labPath(slug), language),
     type: "article",
   };
 }
 
 /** The calculator page: a tool rather than a lab, with the calculator on its card. */
-export function calculatorMeta(title: string, description: string): PageMeta {
+export function calculatorMeta(title: string, description: string, language: Language): PageMeta {
   return {
     title: `${title} — ${SITE_NAME}`,
     description,
     image: absolute("/og/calculator.jpg"),
-    url: absolute(CALCULATOR_PATH),
+    ...addresses(CALCULATOR_PATH, language),
     type: "article",
   };
 }
 
 /** The card for a URL that is not a lab. Never indexed; see `prerender`. */
-export function notFoundMeta(title: string, description: string): PageMeta {
+export function notFoundMeta(title: string, description: string, language: Language): PageMeta {
   return {
     title: `${title} — ${SITE_NAME}`,
     description,
     image: absolute(DEFAULT_OG_IMAGE),
-    url: absolute("/"),
+    ...addresses("/", language),
     type: "website",
   };
 }

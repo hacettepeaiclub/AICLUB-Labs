@@ -148,6 +148,12 @@ A first visit opens in Turkish or English, whichever the browser asks for
 first, and in English when it asks for neither. The switcher in the header
 overrides that and is remembered.
 
+Turkish pages have their own addresses, under `/tr/`. Opening one is always
+Turkish, whatever was chosen before; any other address moves to its `/tr/` twin
+when the page is shown in Turkish, so a link copied from a Turkish page opens
+in Turkish for whoever receives it. Links inside the app are written without
+the prefix ([`AddressRouter`](../src/app/AddressRouter.tsx) adds it).
+
 Every lab cites what its theory rests on in a Sources section at the bottom of
 its page. The bibliography is one file,
 [`labs/sources.ts`](../src/labs/sources.ts), and every DOI, year and venue in it

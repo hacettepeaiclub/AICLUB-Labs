@@ -46,7 +46,7 @@ for (const { width, isMobile } of [
         } else {
           await pca.click();
         }
-        await expect(page).toHaveURL("/labs/pca/");
+        await expect(page).toHaveURL(language === "tr" ? "/tr/labs/pca/" : "/labs/pca/");
       });
     }
   });

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui";
 import { useDocumentHead } from "@/app/useDocumentHead";
 import { headTitle, labMeta as labPageMeta } from "@/app/siteMeta";
-import { useLabMeta, useT } from "@/i18n";
+import { useLabMeta, useLanguage, useT } from "@/i18n";
 import { CATEGORY_STYLE, CATEGORY_VAR, type LabMeta } from "@/labs/types";
 import { LabNext } from "./LabNext";
 import { LabProgress } from "./LabProgress";
@@ -41,12 +41,13 @@ const orientationFallback = <div aria-hidden className="mt-5 min-h-[172px] md:mi
  */
 export function LabShell({ meta, children }: { meta: LabMeta; children: ReactNode }) {
   const t = useT();
+  const { language } = useLanguage();
   const copy = useLabMeta(meta.slug);
   const category = CATEGORY_STYLE[meta.category];
   const title = copy?.title ?? meta.title;
   const description = copy?.description ?? meta.description;
   const term = copy?.term;
-  useDocumentHead(labPageMeta(meta.slug, headTitle(title, term), description));
+  useDocumentHead(labPageMeta(meta.slug, headTitle(title, term), description, language));
   const rootRef = useRef<HTMLDivElement>(null);
 
   return (

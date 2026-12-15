@@ -1,9 +1,11 @@
 import { en } from "@/i18n/en";
+import { tr } from "@/i18n/tr";
 import { labs } from "@/labs/registry";
 import { CALCULATOR_COPY } from "@/calculator/copy";
 import { calculatorMeta, headTitle, homeMeta, labMeta, SITE_URL } from "./siteMeta";
 import type { PageMeta } from "./siteMeta";
-import { CALCULATOR_PATH, labPath } from "@/lib/paths";
+import type { Language } from "./preferences";
+import { CALCULATOR_PATH, labPath, localizedPath } from "@/lib/paths";
 
 /**
  * Every URL this site serves, with the head each one should be given.
@@ -15,10 +17,11 @@ import { CALCULATOR_PATH, labPath } from "@/lib/paths";
  * the URL shape all come from the same code the app uses, rather than from a
  * second list in a script that would quietly fall behind the registry.
  *
- * ## Why the copy is English
+ * ## Why every page is here twice
  *
- * These heads are what a link scraper sees, and they are served from one URL
- * per lab with no locale segment. See the note in `siteMeta.ts`.
+ * Once per language, each at its own address with a head in its own words:
+ * a link scraper and a search engine read the page as served, so the Turkish
+ * page has to be a file of its own. See the note in `siteMeta.ts`.
  *
  * ## Why drafts are here
  *
@@ -29,8 +32,10 @@ import { CALCULATOR_PATH, labPath } from "@/lib/paths";
  */
 
 export interface Route {
-  /** URL path, leading slash, no trailing slash except for the root. */
+  /** URL path, with its leading and trailing slash. */
   path: string;
+  /** The same page's path without a language, which is what names its code. */
+  page: string;
   meta: PageMeta;
   /** Whether it belongs in the sitemap and may be indexed. */
   indexed: boolean;
@@ -38,31 +43,44 @@ export interface Route {
   lastmod?: string;
 }
 
-export const routes: Route[] = [
-  {
-    path: "/",
-    meta: homeMeta(en.home.lede),
-    indexed: true,
-  },
-  ...labs.map((lab): Route => {
-    const copy = en.labMeta[lab.meta.slug as keyof typeof en.labMeta];
-    return {
-      path: labPath(lab.meta.slug),
-      meta: labMeta(
-        lab.meta.slug,
-        headTitle(copy?.title ?? lab.meta.title, copy?.term),
-        copy?.description ?? lab.meta.description,
+const DICTIONARY = { en, tr };
+
+function routesIn(language: Language): Route[] {
+  const t = DICTIONARY[language];
+  const at = (page: string) => ({ page, path: localizedPath(page, language) });
+  return [
+    {
+      ...at("/"),
+      meta: homeMeta(t.home.lede, language),
+      indexed: true,
+    },
+    ...labs.map((lab): Route => {
+      const copy = t.labMeta[lab.meta.slug as keyof typeof t.labMeta];
+      return {
+        ...at(labPath(lab.meta.slug)),
+        meta: labMeta(
+          lab.meta.slug,
+          headTitle(copy?.title ?? lab.meta.title, copy?.term),
+          copy?.description ?? lab.meta.description,
+          language,
+        ),
+        indexed: !lab.meta.draft,
+        lastmod: lab.meta.publishedAt,
+      };
+    }),
+    {
+      ...at(CALCULATOR_PATH),
+      meta: calculatorMeta(
+        CALCULATOR_COPY[language].title,
+        CALCULATOR_COPY[language].description,
+        language,
       ),
-      indexed: !lab.meta.draft,
-      lastmod: lab.meta.publishedAt,
-    };
-  }),
-  {
-    path: CALCULATOR_PATH,
-    meta: calculatorMeta(CALCULATOR_COPY.en.title, CALCULATOR_COPY.en.description),
-    indexed: true,
-    lastmod: "2026-11-10",
-  },
-];
+      indexed: true,
+      lastmod: "2026-11-10",
+    },
+  ];
+}
+
+export const routes: Route[] = [...routesIn("en"), ...routesIn("tr")];
 
 export const siteUrl = SITE_URL;
