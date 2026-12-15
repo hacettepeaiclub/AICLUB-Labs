@@ -103,34 +103,49 @@
         );
       }
       // Runs before the stylesheet paints and before React exists, so a visitor
-      // who chose light never sees a dark frame first. The markup already says
-      // data-theme="dark", which is the default and also the correct answer for
-      // anyone who has not chosen — so this only ever has work to do for
-      // someone who has.
+      // who chose light never sees a dark frame first, and one who reads
+      // Turkish never waits for English first. The markup already says dark and
+      // English, the answers for anyone this finds nothing better for.
       (function () {
+        var theme = null;
+        var lang = null;
         try {
-          var theme = localStorage.getItem("aiclub-labs-theme");
-          if (theme === "light" || theme === "dark") {
-            document.documentElement.setAttribute("data-theme", theme);
-            var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute("content", theme === "light" ? "#f7f8fb" : "#0a0a0f");
-          }
-          var lang = localStorage.getItem("aiclub-labs-language");
-          if (lang === "tr" || lang === "en") document.documentElement.setAttribute("lang", lang);
-          // A Turkish visitor's dictionary is fetched alongside the entry
-          // bundle instead of after it. The address is written in by
-          // tools/prerender.mjs; on the dev server it is left as a
-          // placeholder and nothing is preloaded.
-          var trShell = "__TR_SHELL__";
-          if (lang === "tr" && trShell.indexOf("__") !== 0) {
-            var link = document.createElement("link");
-            link.rel = "modulepreload";
-            link.crossOrigin = "";
-            link.href = trShell;
-            document.head.appendChild(link);
-          }
+          theme = localStorage.getItem("aiclub-labs-theme");
+          lang = localStorage.getItem("aiclub-labs-language");
         } catch (e) {
-          // Storage can be blocked outright; the defaults in the markup stand.
+          // Storage can be blocked outright; the visitor has no stored choice.
+        }
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.setAttribute("data-theme", theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "light" ? "#f7f8fb" : "#0a0a0f");
+        }
+        // With no choice of their own, the first language the browser asks for
+        // that the site speaks. The same rule as `readLanguage` in
+        // src/app/preferences.ts, which a test holds this to.
+        if (lang !== "tr" && lang !== "en") {
+          lang = "en";
+          var wanted = navigator.languages || [navigator.language];
+          for (var i = 0; i < wanted.length; i++) {
+            var code = String(wanted[i]).toLowerCase().split("-")[0];
+            if (code === "tr" || code === "en") {
+              lang = code;
+              break;
+            }
+          }
+        }
+        document.documentElement.setAttribute("lang", lang);
+        // A Turkish visitor's dictionary is fetched alongside the entry
+        // bundle instead of after it. The address is written in by
+        // tools/prerender.mjs; on the dev server it is left as a
+        // placeholder and nothing is preloaded.
+        var trShell = "__TR_SHELL__";
+        if (lang === "tr" && trShell.indexOf("__") !== 0) {
+          var link = document.createElement("link");
+          link.rel = "modulepreload";
+          link.crossOrigin = "";
+          link.href = trShell;
+          document.head.appendChild(link);
         }
       })();
     </script>

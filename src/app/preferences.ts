@@ -13,7 +13,11 @@ export const LANGUAGE_KEY = "aiclub-labs-language";
 export type ThemeName = "dark" | "light";
 export type Language = "en" | "tr";
 
-/** Dark and English are what the collection shipped with; both stay default. */
+/**
+ * Dark is what the collection shipped with. English is what a visitor gets
+ * when neither their own choice nor their browser names a language the site
+ * speaks.
+ */
 export const DEFAULT_THEME: ThemeName = "dark";
 export const DEFAULT_LANGUAGE: Language = "en";
 
@@ -21,6 +25,24 @@ export const isTheme = (value: unknown): value is ThemeName =>
   value === "dark" || value === "light";
 
 export const isLanguage = (value: unknown): value is Language => value === "en" || value === "tr";
+
+/**
+ * The first language the browser asks for that the site speaks.
+ *
+ * In the browser's own order, so someone who lists English before Turkish gets
+ * English. This is a guess, never stored: the visitor's choice in the switcher
+ * is, and it always wins. `index.html` makes the same guess before React
+ * exists; `preferences.test.ts` holds the two to the same answers.
+ */
+export function browserLanguage(): Language {
+  if (typeof navigator === "undefined") return DEFAULT_LANGUAGE;
+  const wanted = navigator.languages ?? [navigator.language];
+  for (const tag of wanted) {
+    const code = String(tag).toLowerCase().split("-")[0];
+    if (isLanguage(code)) return code;
+  }
+  return DEFAULT_LANGUAGE;
+}
 
 /**
  * Read a stored preference.
@@ -39,7 +61,7 @@ function readStored<T>(key: string, guard: (v: unknown) => v is T, fallback: T):
 }
 
 export const readTheme = (): ThemeName => readStored(THEME_KEY, isTheme, DEFAULT_THEME);
-export const readLanguage = (): Language => readStored(LANGUAGE_KEY, isLanguage, DEFAULT_LANGUAGE);
+export const readLanguage = (): Language => readStored(LANGUAGE_KEY, isLanguage, browserLanguage());
 
 export function writePreference(key: string, value: string): void {
   try {

@@ -200,7 +200,8 @@ render WebP. They come from two places:
   (`src/assets/specimens/`): `tools/og-images.mjs`.
 - **The lab's own plate** — the diagram beside its title — for every lab
   without one: `tools/og-plates.mjs` opens the built site and captures it at
-  the card's resolution.
+  the card's resolution. The calculator page's card is made the same way, from
+  the calculator itself.
 
 A lab with neither has no card of its own. The prerender step notices the
 missing file and points that lab's `og:image` at the collection's card,
@@ -216,6 +217,9 @@ npm run build
 npm i -D sharp playwright && npx playwright install chromium
 node tools/og-plates.mjs && npm un sharp playwright
 ```
+
+`node tools/og-plates.mjs <slug>` draws only that lab's card and leaves the
+others as they are.
 
 Then check the result against a validator before announcing anything:
 <https://developers.facebook.com/tools/debug/> and
