@@ -6,6 +6,9 @@
  *     node tools/og-plates.mjs
  *     npm un sharp playwright
  *
+ * With names after it, only those are drawn: `node tools/og-plates.mjs pca
+ * calculator`. Use it when adding a lab, so the other cards stay as they are.
+ *
  * ## Why this exists
  *
  * `og-images.mjs` makes a card from each lab's specimen photograph, and the
@@ -25,6 +28,9 @@
  * It sits on the page's near-black, letterboxed like the photographs, at the
  * same 1200×630 and the same JPEG settings, so a card made here and one made
  * from a photograph are the same kind of file.
+ *
+ * The calculator page is not a lab and has no plate, so its card shows the
+ * calculator itself.
  *
  * Only labs without a specimen photograph get a card here; the rest keep
  * theirs. Output is committed, like the others (see `og-images.mjs`).
@@ -67,26 +73,35 @@ async function main() {
   // The lab list comes from the registry, the way `prerender.mjs` reads it,
   // so a new lab needs no entry here.
   const vite = await createServer({ server: { middlewareMode: true }, appType: "custom" });
-  let slugs;
+  let cards;
   try {
     const { labs } = await vite.ssrLoadModule("/src/labs/registry.ts");
-    slugs = labs
+    cards = labs
       .filter((lab) => !lab.meta.draft)
       .map((lab) => lab.meta.slug)
-      .filter((slug) => !existsSync(path.join(SPECIMENS, `${slug}.webp`)));
+      .filter((slug) => !existsSync(path.join(SPECIMENS, `${slug}.webp`)))
+      .map((slug) => ({
+        name: slug,
+        address: `/labs/${slug}`,
+        subject: "header .plate-frame",
+      }));
+    cards.push({ name: "calculator", address: "/calculator", subject: ".calc-device" });
   } finally {
     await vite.close();
   }
-  if (slugs.length === 0) {
-    console.log("Every lab has a specimen photograph; nothing to draw.");
-    return;
+  const only = process.argv.slice(2);
+  const unknown = only.filter((name) => !cards.some((card) => card.name === name));
+  if (unknown.length > 0) {
+    console.error(`No card to draw for: ${unknown.join(", ")}`);
+    process.exit(1);
   }
+  if (only.length > 0) cards = cards.filter((card) => only.includes(card.name));
 
   const server = await preview({ preview: { port: 0, open: false } });
   const base = server.resolvedUrls.local[0].replace(/\/$/, "");
   const browser = await chromium.launch();
 
-  const open = async (slug, deviceScaleFactor) => {
+  const open = async ({ address, subject }, deviceScaleFactor) => {
     const context = await browser.newContext({
       viewport: { width: 1440, height: 900 },
       deviceScaleFactor,
@@ -94,22 +109,22 @@ async function main() {
       reducedMotion: "reduce",
     });
     const page = await context.newPage();
-    await page.goto(`${base}/labs/${slug}`, { waitUntil: "networkidle" });
+    await page.goto(`${base}${address}`, { waitUntil: "networkidle" });
     // A string, so this Node script needs no browser globals to lint.
     await page.evaluate("document.fonts.ready");
-    return { context, plate: page.locator("header .plate-frame").first() };
+    return { context, plate: page.locator(subject).first() };
   };
 
   try {
-    for (const slug of slugs) {
+    for (const card of cards) {
       // Measured once at 1×, then drawn again at whatever ratio makes it
       // PLATE_HEIGHT device pixels tall.
-      const probe = await open(slug, 1);
+      const probe = await open(card, 1);
       const box = await probe.plate.boundingBox();
       await probe.context.close();
-      if (!box) throw new Error(`/labs/${slug} has no plate in its header`);
+      if (!box) throw new Error(`${card.address} has no ${card.subject}`);
 
-      const { context, plate } = await open(slug, PLATE_HEIGHT / box.height);
+      const { context, plate } = await open(card, PLATE_HEIGHT / box.height);
       const shot = await plate.screenshot({ animations: "disabled" });
       await context.close();
 
@@ -117,16 +132,18 @@ async function main() {
         .resize({ height: PLATE_HEIGHT, kernel: "lanczos3" })
         .png()
         .toBuffer();
-      const card = await sharp({
+      const picture = await sharp({
         create: { width: WIDTH, height: HEIGHT, channels: 3, background: GROUND },
       })
         .composite([{ input: fitted, gravity: "centre" }])
         .jpeg({ quality: 82, progressive: true, chromaSubsampling: "4:4:4" })
         .toBuffer();
 
-      const target = path.join(OUT, `${slug}.jpg`);
-      await writeFile(target, card);
-      console.log(`${path.relative(process.cwd(), target)}  ${(card.length / 1024).toFixed(0)} kB`);
+      const target = path.join(OUT, `${card.name}.jpg`);
+      await writeFile(target, picture);
+      console.log(
+        `${path.relative(process.cwd(), target)}  ${(picture.length / 1024).toFixed(0)} kB`,
+      );
     }
   } finally {
     await browser.close();

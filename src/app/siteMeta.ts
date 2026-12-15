@@ -84,12 +84,12 @@ export function labMeta(slug: string, title: string, description: string): PageM
   };
 }
 
-/** The calculator page: a tool rather than a lab, with the collection's card. */
+/** The calculator page: a tool rather than a lab, with the calculator on its card. */
 export function calculatorMeta(title: string, description: string): PageMeta {
   return {
     title: `${title} — ${SITE_NAME}`,
     description,
-    image: absolute(DEFAULT_OG_IMAGE),
+    image: absolute("/og/calculator.jpg"),
     url: absolute(CALCULATOR_PATH),
     type: "article",
   };
