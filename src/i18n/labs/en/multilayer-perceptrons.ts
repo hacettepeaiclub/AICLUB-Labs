@@ -60,7 +60,7 @@ const copy = {
   },
   descentNote: {
     overshoot:
-      "Overshot. Each step jumps past the bottom and lands further up the far wall, the loss explodes.",
+      "The step is too large: the ball jumps past the bottom to the far wall and never settles.",
     deep: "Settled in the deepest valley. This is what a healthy training run looks like.",
     shallow:
       "Settled, but in the shallow basin on the right. Gradient descent only ever sees the slope under its feet, never the whole landscape.",
@@ -81,7 +81,7 @@ const copy = {
     dataAndArchitecture: "Data and learning",
     drawHint: "Click or drag on the canvas to add points.",
     caption:
-      "Left: what the network predicts everywhere. Right: the same network from the inside, one square per neuron.",
+      "Top: what the network predicts everywhere. Below: the same network from the inside, one square per neuron.",
     draw: "Draw",
     data: "Data",
     noise: "Noise",
@@ -113,6 +113,7 @@ const copy = {
     slideHandle: "The line's position. Arrow keys slide it along its arrow.",
     turnHandle:
       "The arrow's tip: the two weights. Left and right turn it, up and down sharpen or soften it.",
+    formulaOutput: "output",
     weightsAndBias: "Weights and bias",
     caption:
       "Notice what you cannot do: however you move it, the boundary stays a straight line. That is the whole limitation of one neuron, and the reason the next section exists.",
@@ -288,9 +289,10 @@ const copy = {
         bias: "The bias moves the line without turning it. However you set them, it stays straight.",
       },
       handXor: {
-        points: "Four XOR points. Drag the line to put each one on the right side.",
-        mode: "One line can get at most three right. The tour gave you a second line.",
-        score: "How many are right, your best, and the ceiling for this many lines.",
+        points:
+          "160 points spread over the four corners; opposite corners share a class. Drag the line to put as many as you can on the right side.",
+        mode: "One line can get at most 76% of these points right. The tour gave you a second line.",
+        score: "How many are right, your best with one line, and the most one line can reach.",
       },
       layers: {
         pair: "Left, a network with no hidden layer; right, one with a hidden layer. Same XOR data.",

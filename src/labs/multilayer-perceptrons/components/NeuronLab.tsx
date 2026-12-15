@@ -107,7 +107,7 @@ export function NeuronLab() {
           {/* The sum it is actually computing, in the same numbers the sliders
               are setting. */}
           <p className="text-center font-mono text-body-sm text-fg-muted">
-            output = {state.activation}(
+            {n.formulaOutput} = {state.activation}(
             <span className="text-accent">{formatNumber(state.w1, 2)}</span>·x₁ +{" "}
             <span className="text-accent">{formatNumber(state.w2, 2)}</span>·x₂ +{" "}
             <span className="text-data">{formatNumber(state.bias, 2)}</span>)
