@@ -15,7 +15,7 @@ const copy: typeof en = {
   },
   lede: "Aynı kelimeler, aynı vektörler, bir eksen daha. Bulutu döndürmek için sürükle.",
   honesty:
-    "Embedding uzayı böyle görünmez. Uzay 300 boyutludur; döndürdüğün şey, vektörlerin ilk üç temel bileşen (PCA) koordinatlarının perspektifle çizilmiş bir görünümüdür. İlk iki eksen düz haritadakilerle aynıdır; üçüncü eksen açıklanan varyansı artırır (göstergeye bak), ama döndürme ve perspektif ekranda gördüğün uzaklıkları yine değiştirir.",
+    "Embedding (gömme) uzayı böyle görünmez. Uzay 300 boyutludur; döndürdüğün şey, vektörlerin ilk üç temel bileşen (PCA) koordinatlarının perspektifle çizilmiş bir görünümüdür. İlk iki eksen düz haritadakilerle aynıdır; üçüncü eksen açıklanan varyansı artırır (göstergeye bak), ama döndürme ve perspektif ekranda gördüğün uzaklıkları yine değiştirir.",
   compare:
     "Bu bir prototip ve dersten bilerek ayrı tutuldu. Derinlik bulutu bir yer gibi hissettirir; üçüncü eksen daha çok varyans açıklasa da ekrandaki uzaklıklar hâlâ bakış açısına bağlıdır. Bu ödünleşimin öğretmeye değip değmediğini değerlendirmek, prototipi yapmanın amacıdır.",
   error: "Kelime vektörleri yüklenemedi.",

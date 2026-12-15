@@ -654,10 +654,12 @@ Vikipedi "Temel bileşenler analizi" ve "Özdeğer ve özvektör" sayfaları (40
 - **Tanım:** Bir ekseni sabit tutup diğer koordinatları ona orantılı kaydıran
   dönüşümün matrisi. Lab'daki "Kayma" hazır ayarı x yönündeki kaymayı z
   boyunca 1,5 kat ölçeklemeyle birleştirir (engine.ts `shear`).
-- **Tercih:** kayma (düğmede "Kayma"; metinde "kayma matrisi")
+- **Tercih:** kayma (düğmede "Kayma"; metinde ilk geçtiği yerde "kayma
+  (shear) matrisi", sonra "kayma matrisi")
 - **Bağlama bağlı alternatifler:** kesme dönüşümü. İkisi için de okunabilen
-  bir Türkçe ders kaynağı bulunamadı; açık karar.
-- **Kaynak:** İncelenen kaynak yok. Proje önerisi.
+  bir Türkçe ders kaynağı bulunamadı.
+- **Karıştırılmaması gereken:** öteleme (translation).
+- **Kaynak:** İncelenen kaynak yok. Proje sahibinin kararı (2026-12-15).
 
 ---
 
@@ -726,8 +728,8 @@ D2L-TR sözlüklerine (bkz. ilk tablo) ve sitenin önceki kullanımına dayanır
 - **Tanım:** Modelin uyabileceği fonksiyonların esnekliği.
 - **Tercih:** kapasite
 - **Bağlama bağlı alternatifler:** sığım (DLT). Projede kullanma; ML
-  derslerinde "kapasite" daha anlaşılırdır. Açık karar.
-- **Kaynak:** DLT ("capacity: sığım")
+  derslerinde "kapasite" daha anlaşılırdır.
+- **Kaynak:** DLT ("capacity: sığım"). Proje sahibinin kararı (2026-12-15).
 
 ---
 
@@ -749,8 +751,8 @@ Aşağıda "D2L-TR-BÖLÜM" diye anılır.
   geri geçiş", "${n} ileri geçiş".
 - **Bağlama bağlı alternatifler:** geri yayma, ileri yayma (D2L-TR-BÖLÜM);
   geri yayılım (DLT). "Geçiş", tek bir çalıştırmayı (pass) yöntemin adından
-  (propagation) ayırmak için kullanılır; açık karar.
-- **Kaynak:** DLT, D2L-TR-BÖLÜM
+  (propagation) ayırmak için kullanılır.
+- **Kaynak:** DLT, D2L-TR-BÖLÜM. Proje sahibinin kararı (2026-12-15).
 
 ### Hesaplama çizgesi, düğüm
 
@@ -780,8 +782,8 @@ Aşağıda "D2L-TR-BÖLÜM" diye anılır.
 - **Bağlama bağlı alternatifler:** etkinleştirme fonksiyonu (D2L-TR-BÖLÜM,
   "etkinleştirme (aktivasyon) fonksiyonu"); etkilenim fonksiyonu (DLT).
   Projede kullanma: ders anlatımlarında yerleşik olan "aktivasyon"dur ve
-  D2L-TR de onu parantez içinde verir. Açık karar.
-- **Kaynak:** D2L-TR-BÖLÜM, DLT
+  D2L-TR de onu parantez içinde verir.
+- **Kaynak:** D2L-TR-BÖLÜM, DLT. Proje sahibinin kararı (2026-12-15).
 
 ### Gradyan kontrolü, sayısal türev, merkezi fark
 
@@ -821,10 +823,10 @@ Algılayıcılar*), DLT.
 - **Tercih:** bias (özgün adıyla).
 - **Bağlama bağlı alternatifler:** ek girdi (DLT, D2L-TR). İki sözlükte de
   geçer, ama sabit terimi bir girdi gibi anlattığı için lab'ın "doğruyu
-  kaydırır" anlatımıyla uyuşmaz. Açık karar.
+  kaydırır" anlatımıyla uyuşmaz.
 - **Karıştırılmaması gereken:** yanlılık (istatistikte bias; DLT
   "yanlılık"), önyargı.
-- **Kaynak:** DLT, D2L-TR-BÖLÜM
+- **Kaynak:** DLT, D2L-TR-BÖLÜM. Proje sahibinin kararı (2026-12-15).
 
 ### Öğrenme oranı
 
@@ -896,8 +898,8 @@ okunmadı.
 - **Tercih:** alıcı alan
 - **Bağlama bağlı alternatifler:** alım alanı (D2L-TR). Fizyolojideki
   (Hubel ve Wiesel) "receptive field" karşılığı olarak "alıcı alan"
-  tercih edildi; açık karar.
-- **Kaynak:** D2L-TR ("receptive field: alım alanı")
+  tercih edildi.
+- **Kaynak:** D2L-TR ("receptive field: alım alanı"). Proje sahibinin kararı (2026-12-15).
 
 ### Kenar dedektörü
 
@@ -916,10 +918,11 @@ Aşağıda D2L-TR-DİKKAT diye anılır.
 ### Attention
 
 - **Tercih:** attention (tr-style.md "Zorla Türkçeleştirme" kuralındaki örnek).
-  "attention payı" bir kelimenin softmax sonrası ağırlığıdır.
+  "attention payı" bir kelimenin softmax sonrası ağırlığıdır. Lab'da ilk
+  geçtiği yerde Türkçe kaynaklardaki adı eklenir: "attention (dikkat)".
 - **Bağlama bağlı alternatifler:** dikkat, dikkat mekanizması, dikkat
-  ağırlıkları (D2L-TR-DİKKAT). Kaynakta yerleşik olduğu için açık karar.
-- **Kaynak:** tr-style.md; D2L-TR-DİKKAT
+  ağırlıkları (D2L-TR-DİKKAT).
+- **Kaynak:** tr-style.md; D2L-TR-DİKKAT. Proje sahibinin kararı (2026-12-15).
 
 ### Sorgu, anahtar, değer (query, key, value)
 
@@ -942,8 +945,9 @@ Aşağıda D2L-TR-DİKKAT diye anılır.
   attention kafası (head); self-attention; Transformer.
 - **Bağlama bağlı alternatifler:** ölçeklendirilmiş nokta çarpımı dikkati,
   softmaks, özdikkat, kafa (D2L-TR-DİKKAT). "attention" İngilizce kaldığı için
-  "self-attention" da İngilizce kalır; açık karar.
-- **Kaynak:** D2L-TR-DİKKAT
+  "self-attention" da İngilizce kalır; ilk geçtiği yerde "self-attention
+  (özdikkat)" yazılır.
+- **Kaynak:** D2L-TR-DİKKAT. Proje sahibinin kararı (2026-12-15).
 
 ### İzdüşüm matrisi
 
@@ -962,15 +966,16 @@ Aşağıda D2L-TR-DİKKAT diye anılır.
   Projede kullanma; "jeton" i18n.test.ts ile yasak.
 - **Kaynak:** sözlük tablosu; DLT, D2L-TR
 
-### Bayt çifti kodlaması (BPE), birleştirme, alt sözcük
+### Bayt çifti kodlaması (BPE), birleştirme, alt kelime
 
 - **Tanım:** En sık yan yana gelen çifti tek parçaya birleştirip sayımı
   yineleyen yöntem. Her adım bir birleştirmedir (merge); sonunda elde edilen
   parçalar sözlüktür.
-- **Tercih:** bayt çifti kodlaması (BPE); birleştirme; alt sözcük
-  bölütleme (subword segmentation).
+- **Tercih:** bayt çifti kodlaması (BPE); birleştirme; alt kelime
+  bölütleme (subword segmentation). Lablar "kelime" dediği için "alt sözcük"
+  kullanma.
 - **Kullanma:** "birleşim", "kaynaştırma" (aynı işleme ikinci ad).
-- **Kaynak:** Proje kararı; incelenmiş Türkçe kaynak yok. Açık karar.
+- **Kaynak:** İncelenmiş Türkçe kaynak yok. Proje sahibinin kararı (2026-12-15).
 
 ### Derlem, sözlük
 
@@ -992,8 +997,11 @@ Aşağıda D2L-TR-DİKKAT diye anılır.
 
 - **Tercih:** embedding / word embedding (sözlük tablosu; özgün adıyla).
   "embedding uzayı". Kelime vektörü de kullanılabilir.
-- **Bağlama bağlı alternatifler:** gömme, kelime gömme (DLT). Projede kullanma; açık karar.
-- **Kaynak:** sözlük tablosu; DLT ("embedding: gömme")
+  Lab'da ilk geçtiği yerde Türkçe kaynaklardaki adı eklenir: "embedding
+  (gömme)".
+- **Bağlama bağlı alternatifler:** gömme, kelime gömme (DLT). Bu parantez
+  dışında kullanma.
+- **Kaynak:** sözlük tablosu; DLT ("embedding: gömme"). Proje sahibinin kararı (2026-12-15).
 
 ### Kosinüs benzerliği
 
@@ -1039,8 +1047,8 @@ Hafta XI, Ders 1: Sonsal Dağılım ve Beklenen Sonsal Kayıp*, Ankara
 
 - **Tercih:** ileri süreç; ters süreç; ters adım; gürültü giderme (denoising);
   gürültü giderici (denoiser). "diffusion modeli" özgün adıyla kalır.
-- **Bağlama bağlı alternatifler:** gürültü arındırma (D2L-TR). Açık karar.
-- **Kaynak:** D2L-TR ("denoising: gürültü arındırma"); proje kararı.
+- **Bağlama bağlı alternatifler:** gürültü arındırma (D2L-TR).
+- **Kaynak:** D2L-TR ("denoising: gürültü arındırma"). Proje sahibinin kararı (2026-12-15).
 
 ### Tohum (seed), sinyal payı ᾱ
 
@@ -1075,8 +1083,10 @@ Hafta XI, Ders 1: Sonsal Dağılım ve Beklenen Sonsal Kayıp*, Ankara
 
 - **Tercih:** EMA (üstel hareketli ortalama), stop-gradient ve
   joint-embedding predictive architecture (JEPA) özgün adlarıyla kalır;
-  kart terimi "öz-denetimli öğrenme" (self-supervised learning).
-- **Kaynak:** Proje kararı; "öz-denetimli öğrenme" için incelenmiş kaynak yok. Açık karar.
+  kart terimi "öz denetimli öğrenme" (self-supervised learning).
+- **Kaynak:** Yazım için TDK [Güncel Türkçe Sözlük](https://sozluk.gov.tr/),
+  "öz denetim" maddesi (ayrı yazılır). Terimin kendisi için incelenmiş Türkçe
+  kaynak yok. Proje sahibinin kararı (2026-12-15).
 
 ### k en yakın komşu
 

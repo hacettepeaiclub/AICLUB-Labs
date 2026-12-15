@@ -89,7 +89,7 @@ const copy: typeof en = {
   },
 
   honesty:
-    "Bu, öğretim amaçlı küçük bir self-attention modelidir. Yedi özelliği ve üç izdüşüm matrisi bu deney için elle yazıldı; metinden öğrenilmedi. Gerçek bir model, kimsenin adlandırmadığı temsilleri yüzlerce boyutta öğrenir. Buradaki gerçek olan aritmetiktir: bir Transformer'ın yaptığı karşılaştırma, ölçekleme, softmax ve ağırlıklı toplamın aynısı.",
+    "Bu, öğretim amaçlı küçük bir self-attention (özdikkat) modelidir. Yedi özelliği ve üç izdüşüm matrisi bu deney için elle yazıldı; metinden öğrenilmedi. Gerçek bir model, kimsenin adlandırmadığı temsilleri yüzlerce boyutta öğrenir. Buradaki gerçek olan aritmetiktir: bir Transformer'ın yaptığı karşılaştırma, ölçekleme, softmax ve ağırlıklı toplamın aynısı.",
 
   recap: {
     lessons: [

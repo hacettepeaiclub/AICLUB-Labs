@@ -205,7 +205,7 @@ export const journeys: Record<string, { en: Journey; tr: Journey }> = {
       "Softmax normalises the whole row to 100%. Attention weights then mix value vectors; they are coefficients, not proof of what a full language model understands.",
     ],
     tr: [
-      "Kelimelerin toplamı %100 olan aynı attention payını nasıl bölüştüğünü gör.",
+      "Kelimelerin toplamı %100 olan aynı attention (dikkat) payını nasıl bölüştüğünü gör.",
       "Bir kelime seç; sonra “Bir kelimeyi değiştir” ile beşinci kelimeyi değiştir.",
       "Dokunmadığın kelimelerin paylarının da değiştiğine bak.",
       "Diğer puanlar sabitken bir puan yükseliyor. Diğer softmax paylarına ne olur?",
