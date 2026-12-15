@@ -42,7 +42,7 @@ function Word({ word, fused }: { word: CorpusWord; fused: string | null }) {
 /**
  * Section 2 — the merges are made in front of you.
  *
- * Every press of **Merge next pair** calls `trainStep()` on a real trainer.
+ * Every press of **Step** calls `trainStep()` on a real trainer.
  * Nothing is scripted: the pair that fuses is whichever one is commonest in
  * this corpus right now, and the corpus above visibly loses a piece everywhere
  * that pair occurred.
