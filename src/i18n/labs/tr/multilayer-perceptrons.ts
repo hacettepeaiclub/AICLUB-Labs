@@ -55,7 +55,7 @@ const copy: typeof en = {
   },
   layersCaption: {
     solved:
-      "Gizli katmanı olmayan ağ yazı tura düzeyinde takıldı: hiçbir doğru bu dört köşeyi ayıramaz. Gizli katman karar sınırını büker ve noktalar ayrılır.",
+      "Gizli katmanı olmayan ağ, noktaların ancak yarısından biraz fazlasını doğru sınıflayabildi; hiçbir doğru bu dört köşeyi ayıramaz. Gizli katman karar sınırını bükerek iki sınıfı ayırabilir.",
     idle: "İki ağı yan yana eğit ve soldakinin nerede takıldığına bak.",
   },
   layersPanels: {
@@ -69,29 +69,28 @@ const copy: typeof en = {
     },
   },
   descentNote: {
-    overshoot:
-      "Dibi aştı. Her adım dibin ötesine sıçrıyor ve karşı yamaçta daha yükseğe iniyor; kayıp büyüyerek patlıyor.",
-    deep: "En derin vadiye yerleşti. Sağlıklı bir eğitim böyle görünür.",
+    overshoot: "Adım fazla büyük: top dibi aşıp karşı yamaca sıçrıyor ve yakınsamıyor.",
+    deep: "En derin çukura yerleşti. Kayıp en küçük değerini burada alır.",
     shallow:
-      "Yerleşti, ama sağdaki sığ çukura. Gradient descent yalnızca bulunduğu noktadaki eğimi görür, kayıp eğrisinin tamamını görmez.",
-    rolling: "Teğet doğrusuna bak: adımın kullandığı tek bilgi onun eğimidir.",
+      "Top sağdaki sığ çukura yerleşti. Gradient descent yalnızca bulunduğu noktadaki eğimi kullanır; soldaki daha derin çukuru hesaba katmaz.",
+    rolling: "Teğet doğrusuna bak: bir sonraki adımı onun eğimi ve öğrenme oranı belirler.",
   },
   neuronLabel: (w1: string, w2: string, bias: string) =>
     `Tek bir nöronun girdi karesi üzerindeki çıktısı; ağırlıklar ${w1} ve ${w2}, bias ${bias}.`,
   solvedBadge: "Çözüldü",
   notYet: "Henüz değil",
   loopCards: {
-    forward: { headline: "Bir tahmin" },
+    forward: { headline: "Ağın tahmini" },
     loss: { headline: "Ne kadar yanıldı?" },
-    backprop: { headline: "Hangi ağırlık ne kadar sorumlu?" },
-    descent: { headline: "Her ağırlığı yokuş aşağı kaydır" },
+    backprop: { headline: "Her ağırlık kaybı ne kadar etkiliyor?" },
+    descent: { headline: "Ağırlıkları kaybı azaltacak yönde değiştir" },
   },
   playground: {
     currentlyWrong: "Şu an yanlış",
     dataAndArchitecture: "Veri ve öğrenme",
     drawHint: "Nokta eklemek için tuvale tıkla ya da sürükle.",
     caption:
-      "Solda: ağın her noktada tahmin ettiği sınıf. Sağda: aynı ağın içi, her nöron için bir kare.",
+      "Üstte ağın her noktada tahmin ettiği sınıf, altta aynı ağın nöronları var. Her kare bir nöronun çıktısını gösterir.",
     draw: "Çiz",
     data: "Veri",
     noise: "Gürültü",
@@ -123,27 +122,30 @@ const copy: typeof en = {
     slideHandle: "Doğrunun konumu. Ok tuşları onu okun yönünde kaydırır.",
     turnHandle:
       "Okun ucu: iki ağırlık. Sol ve sağ ok tuşları döndürür; yukarı ve aşağı ok tuşları geçişi keskinleştirir ya da yumuşatır.",
+    formulaOutput: "çıktı",
     weightsAndBias: "Ağırlıklar ve bias",
     caption:
-      "Neyi yapamadığına dikkat et: doğruyu nasıl oynatırsan oynat, karar sınırı düz kalır. Tek nöronun bütün sınırı budur ve bir sonraki bölümün nedeni de bu.",
+      "Doğruyu nasıl oynatırsan oynat, karar sınırı düz kalır. Bu yüzden tek bir nöron, yalnızca düz bir sınırla ayrılabilen sınıfları ayırabilir. Sonraki bölümde bunun yetmediği bir örnek var.",
     notes: {
-      tanh: "Çıktıyı −1…1 aralığına sıkıştırır. Yumuşak, simetrik, güvenli bir varsayılan.",
-      relu: "Pozitif değerleri geçirir, negatifleri sıfırlar. Hızlı ve günümüzün varsayılanı.",
-      sigmoid: "Çıktıyı 0…1 aralığına sıkıştırır. Tarihsel bir seçim; eğitimi yavaşlatmaya yatkın.",
+      tanh: "Çıktıyı −1 ile 1 arasına sıkıştırır. Eğrisi yumuşaktır ve 0'a göre simetriktir.",
+      relu: "Pozitif değerleri olduğu gibi geçirir, negatifleri 0 yapar. Hesaplaması kolaydır ve günümüzde sık kullanılır.",
+      sigmoid:
+        "Çıktıyı 0 ile 1 arasına sıkıştırır. Uçlarda türevi çok küçüldüğü için eğitimi yavaşlatabilir.",
     },
-    kicker: "Sonuna kadar yaklaş",
-    title: "Bir nöron sandığından basittir.",
-    lede: "Ne belleği ne mantığı var. Üç sayı ve bir aktivasyon fonksiyonu: alanın bütünü bu birim üzerine kurulur. Nöron iki girdiyi ağırlıklarıyla çarpar, bias'ı ekler ve sonucu bir aktivasyon fonksiyonundan geçirir.",
+    kicker: "Nöron",
+    title: "Tek bir nöron ne hesaplar?",
+    lede: "Nöron iki girdiyi ağırlıklarıyla çarpıp toplar, bias'ı ekler ve sonucu bir aktivasyon fonksiyonundan geçirir. Ağdaki her nöron bu hesabı kendi ağırlıkları ve bias'ıyla yapar.",
     weight1: "x₁ ağırlığı",
     weight2: "x₂ ağırlığı",
     bias: "Bias",
     activation: "Aktivasyon fonksiyonu",
-    note: "Neyi yapamadığına dikkat et: doğruyu nasıl oynatırsan oynat, karar sınırı düz kalır. Tek nöronun bütün sınırı budur ve bir sonraki bölümün nedeni de bu.",
+    note: "Doğruyu nasıl oynatırsan oynat, karar sınırı düz kalır. Bu yüzden tek bir nöron, yalnızca düz bir sınırla ayrılabilen sınıfları ayırabilir. Sonraki bölümde bunun yetmediği bir örnek var.",
     canvasLabel: "Tek bir nöronun girdi karesi üzerindeki çıktısı.",
     activations: {
-      tanh: "Çıktıyı −1…1 aralığına sıkıştırır. Yumuşak, simetrik, güvenli bir varsayılan.",
-      relu: "Pozitif değerleri geçirir, negatifleri sıfırlar. Hızlı ve günümüzün varsayılanı.",
-      sigmoid: "Çıktıyı 0…1 aralığına sıkıştırır. Tarihsel bir seçim; eğitimi yavaşlatmaya yatkın.",
+      tanh: "Çıktıyı −1 ile 1 arasına sıkıştırır. Eğrisi yumuşaktır ve 0'a göre simetriktir.",
+      relu: "Pozitif değerleri olduğu gibi geçirir, negatifleri 0 yapar. Hesaplaması kolaydır ve günümüzde sık kullanılır.",
+      sigmoid:
+        "Çıktıyı 0 ile 1 arasına sıkıştırır. Uçlarda türevi çok küçüldüğü için eğitimi yavaşlatabilir.",
     },
   },
 
@@ -161,25 +163,25 @@ const copy: typeof en = {
     oneHint:
       "Doğruyu sürükle, ucundan tutup döndür. Her noktayı kendi sınıfının tarafına almaya çalış.",
     ceilingReached: (ceiling: string) =>
-      `Tek bir doğrunun ulaşabileceği en iyi sonuç bu: ${ceiling}. Bu karede hiçbir doğru daha iyisini yapamaz. Tek bir nöronun aşamadığı sınır budur.`,
+      `Tek bir doğruyla ulaşılabilecek en iyi sonuç bu: ${ceiling}. Doğruyu nereye koyarsan koy, bu noktalarda daha iyisi olmaz.`,
     twoHint:
-      "Şimdi iki nöron ve yalnızca iki okun da gösterdiği bölgede evet diyen bir çıktı var. Karşılıklı iki köşeyi içine alan bir bant oluştur.",
+      "Şimdi iki nöron ve bir çıktı var. Çıktı, iki okun da gösterdiği bölgeyi bir sınıfa, geri kalanını öbür sınıfa verir. Karşılıklı iki köşeyi içine alan bir bant oluştur.",
     twoBeaten: (ceiling: string) =>
       `Tek bir doğrunun en fazla ulaşabildiği ${ceiling} sonucunu geçtin. İki gizli nöron ve bir çıktı: elle bir gizli katman kurdun.`,
     figures: {
       accuracy: "Doğru tarafta",
       best: "Tek doğruyla en iyin",
       bestHint: "bu ziyarette",
-      ceiling: "Bir doğrunun en iyisi",
+      ceiling: "Tek doğruyla üst sınır",
       ceilingHint: "bütün açılar taranarak bulundu",
     },
   },
   layers: {
     panelLabel: (title: string, accuracy: number, epoch: number) =>
       `${title}: ${epoch} epok sonra XOR noktalarının %${accuracy} kadarı doğru sınıflandı.`,
-    kicker: "Neden katman",
-    title: "Yapay zekâyı yıllarca durduran dört nokta.",
-    lede: "XOR: iki sınıf karşılıklı köşelerde. Tek bir nöron bu sınıfları ayıramaz; 1969'da bu gözlem, alana duyulan ilginin uzun süre azalmasına katkıda bulundu. Çözüm tek bir gizli katmandır.",
+    kicker: "Gizli katman",
+    title: "Tek bir nöron XOR'u neden ayıramaz?",
+    lede: "XOR verisinde aynı sınıfın noktaları karşılıklı köşelerdedir. Tek bir nöron yalnızca düz bir sınır çizebildiği için bu sınıfları ayıramaz; bir gizli katman eklemek yeterlidir. Bu sınırlılığın 1969'da gösterilmesi, sinir ağlarına ilginin uzun süre azalmasında etkili oldu.",
     noHidden: "Gizli katman yok",
     oneHidden: "Tek gizli katman",
     accuracy: "Doğruluk",
@@ -192,9 +194,9 @@ const copy: typeof en = {
 
   descent: {
     slopeHint: "kayıp eğrisinin bu noktadaki türevi",
-    kicker: "Nasıl öğrenir",
-    title: "Yokuş aşağı, her seferinde küçük bir adım.",
-    lede: "Öğrenme bir kavrayış değildir. Eğimli bir yüzeyde, gradyanın tersi yönünde ilerleyen bir top gibidir ve adımlarının büyüklüğü sonucu büyük ölçüde belirler. Öğrenme oranını değiştir ve topun yakınsamasını, salınmasını ya da uzaklaşmasını karşılaştır.",
+    kicker: "Öğrenme",
+    title: "Kayıp adım adım nasıl azalır?",
+    lede: "Top, kayıp eğrisinde gradyanın tersi yönünde adım adım ilerler. Öğrenme oranını değiştir; topun hangi oranda bir çukura yerleştiğini, hangisinde salındığını karşılaştır.",
     learningRate: "Öğrenme oranı",
     roll: "Yuvarla",
     oneStep: "Tek adım",
@@ -209,9 +211,9 @@ const copy: typeof en = {
   },
 
   loop: {
-    kicker: "Döngü",
-    title: "Dört adım, ağ öğrenene kadar tekrar.",
-    lede: "Şimdiye kadar izlediğin her şey bu dört adımdır; saniyede binlerce kez çalışır.",
+    kicker: "Eğitim döngüsü",
+    title: "Eğitimin tekrarlanan dört adımı",
+    lede: "Ağ, eğitim boyunca bu dört adımı art arda tekrarlar.",
     cards: {
       forward: {
         title: "İleri geçiş",
@@ -228,7 +230,7 @@ const copy: typeof en = {
       descent: {
         slopeHint: "geri yayılımın her ağırlık için bulduğu kısmi türev",
         title: "Gradient descent",
-        body: "Her ağırlık, kendi gradyanının tersi yönünde küçük bir adım kaydırılır. Öğrenme oranı gradyanı ölçekleyerek bu adımın büyüklüğünü etkiler. Motor isteğe bağlı bir L2 terimini de destekler; bu lab'daki eğitimlerde o terim sıfırdır. Sonra bu binlerce kez tekrarlanır.",
+        body: "Her ağırlık, kendi kısmi türevinin tersi yönünde küçük bir adım değiştirilir. Adımın büyüklüğünü öğrenme oranı ile bu türevin çarpımı belirler. Sonra dört adım baştan başlar.",
       },
     },
   },
@@ -241,7 +243,7 @@ const copy: typeof en = {
     objectiveLine: (accuracy: string) =>
       `Spiralde, en az 150 epok eğittikten sonra ${accuracy} test doğruluğuna ulaş, hem de olabildiğince az gizli nöronla.`,
     solvedNote: "Çözüldü. Şimdi bir nöron eksilt ve yeniden dene.",
-    noBest: "Henüz yok. Çok nöronla başla, sonra ağ şekli tutamayana kadar azalt.",
+    noBest: "Henüz yok. Çok nöronla başla, sonra hedefe ulaşamayana kadar azalt.",
     bestLine: (neurons: number, accuracy: string, epoch: number) =>
       `En iyi: ${neurons} gizli nöron, ${epoch.toLocaleString("tr-TR")} epok sonra ${accuracy}.`,
     canvasLabel: (neurons: number, accuracy: string, epoch: number) =>
@@ -249,8 +251,8 @@ const copy: typeof en = {
     announceSolved: (neurons: number, accuracy: string) =>
       `${neurons} gizli nöronla, ${accuracy} test doğruluğuyla çözüldü.`,
     kicker: "Görev",
-    title: "Spirali olabildiğince az nöronla ayır.",
-    lede: "Çok nöronla çoğu zaman çözülür; sonuç öğrenme oranına ve rastgele başlangıca da bağlıdır. Asıl soru, ağ şekli tutamaz hâle gelmeden nöron sayısını ne kadar azaltabileceğin.",
+    title: "Spirali olabildiğince az nöronla ayır",
+    lede: "Sonuç nöron sayısına, öğrenme oranına ve rastgele başlangıç ağırlıklarına bağlıdır. Nöron sayısını adım adım azalt ve hedefe hâlâ ulaşan en küçük ağı bul.",
     objective: "Hedef",
     objectiveBody: (accuracy: number) =>
       `Spiralde, en az 150 epok eğittikten sonra %${accuracy} test doğruluğuna ulaş. Sonra aynısını daha az nöronla yap.`,
@@ -274,11 +276,11 @@ const copy: typeof en = {
       "Gizli katmanlar bu sınırı büker; XOR, gizli katman olmadan ayrılamaz",
       "Her gizli nöron kendi özniteliğini öğrenir; sonraki katman bunları birleştirir",
       "Kayıp ağın ne kadar yanıldığını söyler; geri yayılım kaybın her ağırlığa göre kısmi türevini, yani gradyanın bileşenlerini bulur",
-      "Gradient descent her ağırlığı yokuş aşağı kaydırır; öğrenme oranı gradyanı ölçekleyerek adımın büyüklüğünü etkiler",
+      "Gradient descent her ağırlığı kaybı azaltacak yönde değiştirir; öğrenme oranı gradyanı ölçekleyerek adımın büyüklüğünü etkiler",
       "Adım çok küçükse eğitim çok yavaş ilerler, çok büyükse dibi aşar; iki durumda da yöntem kayıp eğrisinin tamamını görmez",
     ],
     footer:
-      "Az önce izlediğin her şey 300 satırlık sade aritmetikti. Günümüzün yapay zekâ modellerinin arkasında da aynı dört adım var, yalnızca çok daha fazla ağırlıkla.",
+      "Bu sayfadaki ağları eğiten kod yaklaşık 300 satır. Günümüzün büyük yapay zekâ modelleri de aynı dört adımla, ama çok daha fazla ağırlıkla eğitilir.",
   },
 
   // The guided tours, one per experiment (components/lab/guide/tours.ts).
@@ -299,10 +301,11 @@ const copy: typeof en = {
         bias: "Bias doğruyu döndürmeden kaydırır. Nasıl ayarlarsan ayarla, doğru düz kalır.",
       },
       handXor: {
-        points: "Dört XOR noktası. Her birini doğru tarafa almak için doğruyu sürükle.",
-        mode: "Tek doğru en fazla üçünü doğru sınıflar. Tur sana ikinci bir doğru verdi.",
+        points:
+          "Karenin dört köşesine dağılmış 160 nokta var; karşılıklı köşeler aynı sınıftan. Doğruyu sürükle ve olabildiğince çok noktayı kendi sınıfının tarafına al.",
+        mode: "Tek bir doğru bu noktaların en fazla %76'sını doğru sınıflar. Tur şimdi ikinci bir doğru ekledi.",
         score:
-          "Kaç noktanın doğru tarafta olduğu, en iyi sonucun ve bu kadar doğruyla ulaşılabilecek en yüksek değer.",
+          "Kaç noktanın doğru tarafta olduğu, tek doğruyla en iyi sonucun ve tek doğruyla ulaşılabilecek üst sınır.",
       },
       layers: {
         pair: "Solda gizli katmanı olmayan bir ağ, sağda bir gizli katmanı olan. Veri aynı: XOR.",
@@ -321,7 +324,7 @@ const copy: typeof en = {
         spiral:
           "İç içe iki sarmal. Çok nöronla çoğu zaman ayrılabilir, ama sonuç ayarlara ve rastgele başlangıca bağlıdır.",
         size: "Katman ve nöron sayısını buradan ayarla: ne kadar az, o kadar iyi.",
-        run: "Eğit ve ağın şekli tutup tutamadığına bak.",
+        run: "Eğit ve test doğruluğunun hedefe ulaşıp ulaşmadığına bak.",
         result: "Test doğruluğu ve kullanılan nöron sayısı.",
       },
     },
@@ -340,7 +343,7 @@ const copy: typeof en = {
       "lavrenko-xor": "Bir üniversite dersi: tek gizli katman XOR'u çözer.",
       "tf-playground": "Tarayıcıda küçük bir ağ eğit ve katmanları kendin ekle.",
       "nielsen-universal": "Yeterince gizli nöronun neden her şekle yaklaşabildiği.",
-      "3b1b-gd": "Ağın, kaybında yokuş aşağı yürüyerek nasıl öğrendiği.",
+      "3b1b-gd": "Gradient descent'in kaybı adım adım nasıl azalttığı.",
       "d2l-mlp-book":
         "Doğrusal katmanların arasına neden doğrusal olmayan bir aktivasyon fonksiyonu gerektiğini açıklar. Bölümdeki denklemleri lab'daki nöronlar ve ağırlıklarla eşleştir.",
     },
