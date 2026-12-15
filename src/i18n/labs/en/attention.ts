@@ -22,13 +22,13 @@ const copy = {
   announce: (word: string, targets: string) => `${word} is looking mostly at ${targets}.`,
   mostlyLookingAt: (word: string) => `“${word}” is mostly looking at`,
   nearTie:
-    "These two are almost level. This little model has no grammar, so it cannot tell which one belongs with the word you picked.",
+    "The two biggest shares are almost level. This little model has no grammar, so it cannot tell which one belongs with the word you picked.",
 
   swapLabel: "Change one word",
   swapHint:
-    "Swap the fifth word and watch what happens to the word you have selected, even though you did not touch it.",
+    "With “it” selected, swap “ball” for “dog”: the share of “cat” falls, though “cat” itself did not change. Swap in “mirror” and nothing moves, because in this model it has the same features as “ball”.",
   dogNote:
-    "Two animals now, and the model split its attention almost evenly between them. It moved, but it still cannot tell which one was tired.",
+    "Two animals now. With “it” selected, attention splits almost evenly between them; the model cannot tell which one was tired.",
 
   reveal: {
     kicker: "How did it decide?",
@@ -37,11 +37,6 @@ const copy = {
   },
 
   trace: {
-    step1: "The word you picked",
-    step1Title: (word: string) => `Start with “${word}”`,
-    step1Note:
-      "Everything below is this one word comparing itself with each of the others, in order.",
-
     step2: "What it is looking for",
     step2Title: (word: string) => `“${word}” asks for this: its query`,
     step2Note:
@@ -52,24 +47,13 @@ const copy = {
     step3Note:
       "Query and key come from two different projections on purpose: what a word offers is not the same as what it wants. That is why attention is more than measuring similarity.",
 
-    step4: "The match",
-    step4Title: (score: string) => `They line up to ${score}`,
-    step4Note: (from: string, to: string) =>
-      `Multiply what “${from}” wants by what “${to}” offers, add it up, and divide by the square root of the number of axes. That last step keeps the numbers in a workable range as the model gets wider.`,
-
-    step5: "Share of 100%",
-    step5Title: (share: number) => `Which becomes ${share}% of the attention`,
-    step5Note:
-      "The shares always add up to 100%, so they are not scores: they are portions. That is the whole reason a new competitor makes every other share smaller, even the ones you were watching.",
-    tableCaption: "Match and share of attention for the strongest few words.",
     colToken: "Word",
     colScore: "Match",
     colShare: "Share",
 
-    step6: "What it becomes",
     step6Title: (word: string) => `“${word}” now carries a blend`,
     step6Note:
-      "Attention is not only about where to look. Each word it looked at contributes its value in proportion to its share, so the word ends up carrying a mixture of what it attended to. That mixture is what the next layer of a real model would receive.",
+      "Attention is not only about where to look. Each word it looked at contributes its value in proportion to its share, so the word ends up carrying a mixture of what it attended to. In a real Transformer, that mixture feeds the steps that follow.",
 
     axes: {
       nounness: "noun-like",
@@ -84,14 +68,13 @@ const copy = {
   recap: {
     lessons: [
       "Attention hands out a fixed 100% of focus across the context, so every word gets a share rather than a yes or a no.",
-      "Changing one word changes the shares of the others, including words you did not touch, because they are all dividing the same 100%.",
+      "When one word's score changes, the shares of the others change too, because they are all dividing the same 100%.",
       "Attention is one mechanism inside a much larger model. It decides where to look and what to mix in; it does not, on its own, understand the sentence.",
     ],
     footer:
       "The words here were given seven hand-written features, so the model can tell a cat from a ball but not a ball from a mirror. Real Transformers stack many heads and many layers to build far richer representations, which is a different and much longer story than the one this page tells.",
   },
   pickLabel: "Word",
-  wholeRowLabel: "Every share, in sentence order",
   mixLabel: "What each one hands over",
 
   figures: {
@@ -107,10 +90,10 @@ const copy = {
 
   scale: {
     kicker: "Why divide at all?",
-    title: "Take the divisor away and the shares collapse.",
+    title: "What happens to the shares without the divisor?",
     lede: "Dividing by the square root of the number of axes is the one step whose effect you cannot see in the answer: the result looks reasonable either way until you change it. So the divisor is yours: turn it down to no division at all, or past what the model uses, and watch the same matches share out the budget differently.",
     collapse:
-      "Skipping it leaves the scores larger, and a softmax over larger numbers is sharper: almost the whole budget goes to one word and the rest round away to nothing. The division is what leaves a distribution there to read at all.",
+      "Without the division the scores lie further apart, and the shares gather on the biggest matches. Where the matches were already close together, the shares barely change.",
     note: "Every bar is recomputed here by the same softmax, on the same matches; the tick on each bar is the share the model actually uses. Only that one is used anywhere else on this page.",
     legend: "Bars: the share at your divisor. Tick: the model's own share, at ÷√d.",
     divisorLabel: "Divide the matches by",
@@ -155,7 +138,7 @@ const copy = {
   mix: {
     kicker: "What the shares are spent on",
     title: "The shares are coefficients, not a verdict.",
-    lede: "Each word that was attended to hands over its value vector in proportion to its share. Add those up and you have what the selected word becomes, which is what the next layer of a real model would receive.",
+    lede: "Each word that was attended to hands over its value vector in proportion to its share. Add those up and you have the selected word's attention output. In a real Transformer, it feeds the steps that follow.",
     tableCaption: "Share and value vector for the three heaviest contributors.",
     outputLabel: "The blended output, axis by axis",
   },
@@ -169,7 +152,7 @@ const copy = {
         sentence:
           "This is the sentence. One word is selected, and every other word shows the share of its attention it gets.",
         pick: "Pick another word and the shares are worked out again, for that word.",
-        swap: "Now change one word of the sentence. The word you picked shifts its attention too, though you did not touch it.",
+        swap: "Here you can change one word of the sentence. With “it” selected, swap “ball” for “dog” and the share of “cat” falls.",
       },
       compare: {
         bars: "Left, what the selected word is looking for: its query. Right, what the word it matches best offers: its key.",
@@ -180,7 +163,7 @@ const copy = {
       scale: {
         shares: "The same matches, turned into shares with the divisor below.",
         divisor:
-          "The tour took the divisor away. Without it, the biggest match takes almost everything.",
+          "The tour took the divisor away. The scores moved further apart, and the shares gathered on the biggest matches.",
         model: "This puts back the divisor the model uses: the square root of the number of axes.",
       },
       softmax: {
@@ -192,7 +175,7 @@ const copy = {
         table:
           "Each word hands over its value vector in proportion to its share; the bars below are the sum.",
         pick: "Pick another word and the blend is made again from its shares.",
-        out: "What the selected word becomes, axis by axis: this is what the next layer receives.",
+        out: "The selected word's attention output, axis by axis. In a real Transformer, it feeds the steps that follow.",
       },
     },
   },

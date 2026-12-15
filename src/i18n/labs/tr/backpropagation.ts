@@ -11,7 +11,7 @@ const copy: typeof en = {
   sources: {
     title: "Kaynaklar",
     backpropagation:
-      "Katmanlı ağları eğitmenin bir yolu olarak geri yayılımı savunur: kaybın her ağırlığa göre türevi katmanlar boyunca geriye doğru hesaplanır. Güncellemenin yönünü bu türevler, büyüklüğünü optimizasyon yöntemi ve adım boyu belirler. Bu sayfadaki ağlar makaledekiler değil, küçük öğretim örnekleridir.",
+      "Katmanlı ağların geri yayılımla eğitilmesinin kaynağıdır: kaybın her ağırlığa göre türevi katmanlar boyunca geriye doğru hesaplanır. Güncellemenin yönünü bu türevler, büyüklüğünü optimizasyon yöntemi ve adım boyu belirler. Bu sayfadaki ağlar makaledekiler değil, küçük öğretim örnekleridir.",
     linnainmaa:
       "Ters mod türev almanın yayımlanmış ilk anlatımı; geri yayılım bu genel yöntemin bir özel durumudur. Türevler, hesaplamanın içinden geriye doğru, her seferinde bir yerel adımla taşınır.",
     griewank:

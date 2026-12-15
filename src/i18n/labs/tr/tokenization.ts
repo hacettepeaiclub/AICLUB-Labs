@@ -12,7 +12,7 @@ const copy: typeof en = {
   sources: {
     title: "Kaynaklar",
     subwordBpe:
-      "Bayt çifti kodlamasını (BPE) bir alt kelime bölütleme yöntemi olarak savunur. Buradaki sözlük bu lab'ın kendi küçük derlemi üzerinde eğitildi; herhangi bir üretim modelinin tokenizer'ı değildir.",
+      "Bir alt kelime bölütleme yöntemi olan bayt çifti kodlamasının (BPE) kaynağıdır. Buradaki sözlük bu lab'ın kendi küçük derlemi üzerinde eğitildi; herhangi bir üretim modelinin tokenizer'ı değildir.",
   },
   honesty:
     "Bu lab için birkaç kilobaytlık metinle eğitilmiş küçük bir BPE tokenizer; herhangi bir GPT modelinin kullandığı tokenizer değildir.",

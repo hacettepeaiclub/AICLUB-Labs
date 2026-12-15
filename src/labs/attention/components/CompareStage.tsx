@@ -56,7 +56,6 @@ export function CompareStage({ attention, words, selected, onSelect }: CompareSt
   return (
     <Stage
       width="full"
-      caption={a.reveal.lede}
       viewport={
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded border border-line/10 bg-ink-950 p-4">
