@@ -17,7 +17,7 @@ export default defineConfig({
   reporter: process.env.CI ? [["github"], ["list"]] : "list",
   use: {
     baseURL: "http://localhost:4173",
-    // Functional checks exclude decorative WebGL and entrance animations.
+    // Functional checks exclude the background video and entrance animations.
     contextOptions: { reducedMotion: "reduce" },
     trace: "retain-on-failure",
   },

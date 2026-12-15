@@ -32,9 +32,6 @@ async function layoutShiftScore(page: Page, path: string) {
       }
     }).observe({ type: "layout-shift", buffered: true });
   });
-  // The WebGL decoration is optional and renders nothing without its chunk;
-  // leaving it out keeps a software-rendered GPU from slowing the run.
-  await page.route(/\/assets\/FaultyTerminal-[^/]+\.js/, (route) => route.abort());
   await page.route("**/cloud.umami.is/**", (route) => route.abort());
   await page.goto(path);
   await expect(page.locator("main h1")).toBeVisible();

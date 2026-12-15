@@ -167,11 +167,9 @@ async function measure(browser, origin, route, profile, { ambient = true } = {})
   await context.addInitScript(() => localStorage.setItem("aiclub-labs-language", "en"));
   await context.addInitScript(observe);
   await context.route("**/cloud.umami.is/**", (r) => r.abort());
-  // --no-ambient: the site-wide WebGL decoration is left out (its chunk fails
-  // and it renders nothing, as it already does when that chunk cannot load).
-  // Headless Chromium here draws WebGL with SwiftShader, on the CPU, so its
-  // cost on this host says little about a real device's GPU.
-  if (!ambient) await context.route(/\/assets\/FaultyTerminal-[^/]+\.js/, (r) => r.abort());
+  // --no-ambient: the background's still and video are left out, so what is
+  // measured is the page alone.
+  if (!ambient) await context.route(/\/assets\/terminal-[^/]+\.web[mp]$/, (r) => r.abort());
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
   if (cpu > 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: cpu });
