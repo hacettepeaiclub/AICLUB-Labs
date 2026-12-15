@@ -47,6 +47,10 @@ async function drag(page: Page, start: Point, end: Point, touch: boolean) {
   }
 }
 
+/** Turkish writes the decimal separator as a comma. */
+const decimal = (text: string, language: string) =>
+  language === "tr" ? text.replaceAll(".", ",") : text;
+
 const labels = [
   {
     language: "en",
@@ -124,11 +128,11 @@ for (const { profile, touch } of [
 
           const line = page.getByRole("slider", { name: copy.line, exact: true });
           const center = await handleCenter(line);
-          await expect(line).toHaveAttribute("aria-valuetext", "b 0.0");
+          await expect(line).toHaveAttribute("aria-valuetext", decimal("b 0.0", copy.language));
           const start = { x: center.x - offset, y: center.y };
           await expectHandleHit(line, start);
           await drag(page, start, { x: start.x - 30, y: start.y }, touch);
-          await expect(line).not.toHaveAttribute("aria-valuetext", "b 0.0");
+          await expect(line).not.toHaveAttribute("aria-valuetext", decimal("b 0.0", copy.language));
         });
 
         for (const weight of [0.4, 0.1]) {
@@ -147,13 +151,13 @@ for (const { profile, touch } of [
 
             const tip = page.getByRole("slider", { name: copy.tip });
             const slide = page.getByRole("slider", { name: copy.line, exact: true });
-            const initialWeights = `w₁ ${weight}, w₂ 0.0`;
+            const initialWeights = `w₁ ${decimal(String(weight), copy.language)}, w₂ ${decimal("0.0", copy.language)}`;
             await expect(tip).toHaveAttribute("aria-valuetext", initialWeights);
             const center = await handleCenter(tip);
             await expectHandleHit(tip, center);
             await drag(page, center, { x: center.x + 30, y: center.y - 25 }, touch);
             await expect(tip).not.toHaveAttribute("aria-valuetext", initialWeights);
-            await expect(slide).toHaveAttribute("aria-valuetext", "b 0.0");
+            await expect(slide).toHaveAttribute("aria-valuetext", decimal("b 0.0", copy.language));
           });
         }
       });

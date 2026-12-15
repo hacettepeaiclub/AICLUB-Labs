@@ -1,5 +1,6 @@
 import { useRef, type KeyboardEvent, type RefObject } from "react";
 import { useDrag, useTouchRadius } from "@/hooks";
+import { useLanguage } from "@/i18n";
 import { cn } from "@/lib/cn";
 import { clip, foot, fromTip, hitArea, through, tip, type Line, type Xy } from "../lines";
 
@@ -107,6 +108,11 @@ function LineGlyph({
   hitRadius: number;
   labels: LineOverlayProps["labels"];
 }) {
+  const { language } = useLanguage();
+  const oneDigit = (value: number) => {
+    const text = value.toFixed(1);
+    return language === "tr" ? text.replace(".", ",") : text;
+  };
   const seg = clip(line);
   const f = foot(line);
   const t = tip(line);
@@ -184,7 +190,7 @@ function LineGlyph({
             role="slider"
             tabIndex={0}
             aria-label={labels.turn(index + 1)}
-            aria-valuetext={`w₁ ${line.w1.toFixed(1)}, w₂ ${line.w2.toFixed(1)}`}
+            aria-valuetext={`w₁ ${oneDigit(line.w1)}, w₂ ${oneDigit(line.w2)}`}
             onKeyDown={nudgeTurn}
             {...turn}
             className="cursor-grab outline-none [&:focus-visible>circle:last-child]:stroke-accent"
@@ -206,7 +212,7 @@ function LineGlyph({
             role="slider"
             tabIndex={0}
             aria-label={labels.slide(index + 1)}
-            aria-valuetext={`b ${line.b.toFixed(1)}`}
+            aria-valuetext={`b ${oneDigit(line.b)}`}
             onKeyDown={nudgeSlide}
             {...slide}
             className="cursor-move outline-none [&:focus-visible>circle:last-child]:stroke-accent"

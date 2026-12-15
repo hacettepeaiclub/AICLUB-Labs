@@ -4,6 +4,7 @@ import { Badge, Segmented } from "@/components/ui";
 import { useT } from "@/i18n";
 import { useLabCopy } from "@/i18n/labs";
 import { cn } from "@/lib/cn";
+import { useFormat } from "@/lib/useFormat";
 import { useNumberFormat } from "./useNumberFormat";
 import { greedyPolicy } from "../engine";
 import {
@@ -36,6 +37,7 @@ export function ChallengeStage() {
   const t = useT();
   const challenge = useLabCopy("reinforcement-learning").challenge;
   const { formatNumber } = useNumberFormat();
+  const { formatPercent } = useFormat();
 
   const [id, setId] = useState<ChallengeId>("cross");
   const [beaten, setBeaten] = useState<Partial<Record<ChallengeId, boolean>>>({});
@@ -154,7 +156,7 @@ export function ChallengeStage() {
             />
             <Figure
               label={challenge.successLabel}
-              value={`${Math.round(attempt.successRate * 100)}%`}
+              value={formatPercent(attempt.successRate)}
               hint={challenge.successHint}
             />
           </>

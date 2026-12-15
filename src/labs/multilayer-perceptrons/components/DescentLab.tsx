@@ -154,9 +154,7 @@ export function DescentLab() {
               className="fill-accent"
             />
           </svg>
-          <p className="mt-3 text-center text-caption text-fg-faint">
-            Click anywhere on the curve to drop the weight somewhere else.
-          </p>
+          <p className="mt-3 text-center text-caption text-fg-faint">{d.placeHint}</p>
         </div>
       }
       readout={

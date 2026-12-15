@@ -192,6 +192,7 @@ const copy = {
     slope: "slope",
     nextStep: "next step",
     steps: "steps",
+    placeHint: "Click anywhere on the curve to drop the weight somewhere else.",
     curveLabel: (w: string, l: string, s: string) =>
       `Loss curve with a ball at weight ${w}, where the loss is ${l} and the slope is ${s}.`,
   },
