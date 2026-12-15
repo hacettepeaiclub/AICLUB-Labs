@@ -11,7 +11,7 @@ const copy: typeof en = {
   sources: {
     title: "Kaynaklar",
     backpropagation:
-      "Bu lab'ın eğitimde kullandığı geri yayılım yöntemini savunur. Buradaki ağ, makalede anlatılan ağ değil, küçük bir öğretim modelidir.",
+      "Bu lab'ın eğitimde kullandığı geri yayılım yönteminin kaynağıdır. Buradaki ağ, makalede anlatılan ağ değil, küçük bir öğretim modelidir.",
   },
   question: "Tek bir gizli katman neyi değiştirir?",
   diagram: {

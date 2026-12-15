@@ -196,8 +196,8 @@ export const journeys: Record<string, { en: Journey; tr: Journey }> = {
   attention: {
     en: [
       "Discover how words compete for a shared attention budget.",
-      "Select a word, then replace one of its neighbours.",
-      "Watch shares change even for words you did not edit.",
+      "With “it” selected, choose “dog” under “Change one word”.",
+      "Watch the share of “cat” fall, though “cat” itself did not change.",
       "One score rises while every other score stays fixed. What happens to the other softmax shares?",
       "They decrease because the shared denominator grows.",
       "They stay fixed because their own scores did not move.",
@@ -206,8 +206,8 @@ export const journeys: Record<string, { en: Journey; tr: Journey }> = {
     ],
     tr: [
       "Kelimelerin toplamı %100 olan aynı attention (dikkat) payını nasıl bölüştüğünü gör.",
-      "Bir kelime seç; sonra “Bir kelimeyi değiştir” ile beşinci kelimeyi değiştir.",
-      "Dokunmadığın kelimelerin paylarının da değiştiğine bak.",
+      "“it” seçiliyken “Bir kelimeyi değiştir” bölümünden “dog” seç.",
+      "“cat” değişmediği hâlde payının düştüğüne bak.",
       "Diğer puanlar sabitken bir puan yükseliyor. Diğer softmax paylarına ne olur?",
       "Ortak payda büyüdüğü için küçülürler.",
       "Kendi puanları değişmediği için aynı kalırlar.",

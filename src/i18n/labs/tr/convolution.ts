@@ -14,7 +14,7 @@ const copy: typeof en = {
       "Bu lab'ın konusu olan kısıtlı ağı tanıtır: ağırlıkları resmin her konumunda ortak kullanılan, geri yayılımla öğrenilen ve el yazısı rakamları okuyan küçük çekirdekler.",
     convArithmetic:
       "Girdi boyutunun, çekirdek boyutunun, dolgunun ve adım kaydırmanın (stride) çıktı boyutunu nasıl belirlediğini, pencerenin hiç ulaşamadığı hücreleri düşüren taban (aşağı yuvarlama) işlemiyle birlikte çıkarır. Dördüncü bölümdeki formül, bu genel durum için verdiği ilişkidir.",
-    vgg: "3×3 katman yığınlarını savunur: iki tanesi 5×5, üç tanesi 7×7 bir bölgeyi görür ve bunu tek bir büyük çekirdeğin gerektireceğinden daha az ağırlıkla yapar.",
+    vgg: "3×3 katman yığınlarının kaynağıdır: iki katman 5×5, üç katman 7×7 bir bölgeyi görür ve bunu tek bir büyük çekirdekten daha az ağırlıkla yapar.",
     alexnet:
       "Derin bir ağın ilk katmanının fotoğraflardan kendi kendine öğrendiği çekirdekleri gösterir: çoğu belirli bir yöndeki kenarlara ya da renge yanıt verir.",
     hubelWiesel:

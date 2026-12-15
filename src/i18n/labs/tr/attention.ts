@@ -12,13 +12,13 @@ const copy: typeof en = {
   sources: {
     title: "Kaynaklar",
     transformer:
-      "Bu lab'ın hesapladığı ölçeklenmiş nokta çarpımı attention'ını savunur. Lab tek bir attention kafasını elle kurar; makalenin tanıttığı mimarinin tamamını uygulamaz.",
+      "Bu lab'daki ölçeklenmiş nokta çarpımı attention'ının kaynağıdır. Lab tek bir attention kafası (head) kullanır; makaledeki mimarinin tamamını uygulamaz.",
   },
 
   hero: {
     title: "Bu kelime nereye bakıyor?",
     question:
-      "Her kelime diğerlerine bakıyor. Bir kelime seç ve attention'ının cümledeki kelimelere nasıl dağıldığına bak.",
+      "Attention (dikkat), her kelime için cümledeki bütün kelimelere bir pay verir. Bir kelime seç ve payların nasıl dağıldığına bak.",
   },
 
   sentenceLabel: "Cümle. Nereye baktığını görmek için bir kelime seç.",
@@ -31,78 +31,60 @@ const copy: typeof en = {
   announce: (word: string, targets: string) => `“${word}” en çok şunlara bakıyor: ${targets}.`,
   mostlyLookingAt: (word: string) => `“${word}” en çok şunlara bakıyor:`,
   nearTie:
-    "Bu ikisi neredeyse başa baş. Bu küçük modelin dil bilgisi yok; seçtiğin kelimeyle hangisinin ilişkili olduğunu ayırt edemez.",
+    "En büyük iki pay birbirine çok yakın. Bu küçük model dil bilgisi kurallarını bilmez; seçtiğin kelimenin hangisiyle ilişkili olduğunu ayırt edemez.",
 
   swapLabel: "Bir kelimeyi değiştir",
   swapHint:
-    "Beşinci kelimeyi değiştir ve seçili kelimenin paylarına bak; o kelimeye dokunmadığın hâlde payları değişir.",
+    "“it” seçiliyken “ball” yerine “dog” koy: “cat” değişmediği hâlde payı düşer. “mirror” koyarsan paylar değişmez, çünkü bu modelde “ball” ile aynı özellikleri taşır.",
   dogNote:
-    "Cümlede artık iki hayvan var ve model attention'ını ikisi arasında neredeyse eşit böldü. Paylar değişti, ama model hâlâ hangisinin yorgun olduğunu ayırt edemiyor.",
+    "Cümlede artık iki hayvan var. “it” seçiliyken attention ikisi arasında neredeyse eşit bölünür; model hangisinin yorgun olduğunu ayırt edemez.",
 
   reveal: {
     kicker: "Nasıl karar verdi?",
-    title: "Tek bir sayı, baştan sona.",
-    lede: "Bu bölüm yukarıda seçili kelimeyi izler. Seçili kelimeyi ya da değiştirdiğin kelimeyi değiştirdiğinde buradaki her adım da değişir, çünkü aynı hesaptır, ikinci bir kopyası değil.",
+    title: "Bir puan nasıl hesaplanır?",
+    lede: "Bu bölüm yukarıda seçtiğin kelimeyi kullanır. Başka bir kelime seçersen buradaki sorgu, anahtar ve puan da değişir.",
   },
 
   trace: {
-    step1: "Seçtiğin kelime",
-    step1Title: (word: string) => `“${word}” ile başla`,
-    step1Note:
-      "Aşağıdaki her adım, bu kelimenin kendisini sırayla diğer kelimelerle karşılaştırmasıdır.",
-
-    step2: "Ne aradığı",
-    step2Title: (word: string) => `“${word}” bunu arıyor: sorgusu (query)`,
+    step2: "Aranan özellikler",
+    step2Title: (word: string) => `“${word}” kelimesinin sorgusu (query)`,
     step2Note:
-      "Sağa uzanan çubuk, kelimenin aradığı bir özelliktir; sola uzanan, özellikle aramadığı bir özellik. Bu modelde özellikler okunabilsin diye elle adlandırıldı; gerçek bir modelin sorgu bileşenleri böyle okunamaz. Burada yalnızca adlandırılmış üç bileşen gösterilir; eşleşme hesabına bütün bileşenler girer.",
+      "Sorguda sağa uzanan çubuk, diğer kelimede bulunursa puanı artıran özelliği; sola uzanan, puanı düşüren özelliği gösterir. Bu modelde özellikler okunabilsin diye elle adlandırıldı; gerçek bir modelin sorgu bileşenleri böyle okunamaz. Burada yalnızca adlandırılmış üç bileşen gösterilir; eşleşme hesabına bütün bileşenler girer.",
 
-    step3: "Diğer kelimenin sunduğu",
-    step3Title: (word: string) => `“${word}” bunu sunuyor: anahtarı (key)`,
+    step3: "Sunulan özellikler",
+    step3Title: (word: string) => `“${word}” kelimesinin anahtarı (key)`,
     step3Note:
-      "Sorgu ve anahtar bilerek iki ayrı izdüşümle hesaplanır: bir kelimenin sunduğu, aradığıyla aynı değildir. Attention'ın iki kelimenin benzerliğini ölçmekten fazlası olmasının nedeni budur.",
+      "Sorgu ve anahtar iki ayrı izdüşümle hesaplanır, çünkü bir kelimenin aradığı özellikler kendi özellikleriyle aynı olmayabilir. Bu yüzden puan, iki kelimenin ne kadar benzediğini göstermez.",
 
-    step4: "Eşleşme",
-    step4Title: (score: string) => `Puan: ${score}`,
-    step4Note: (from: string, to: string) =>
-      `“${from}” kelimesinin sorgusunu “${to}” kelimesinin anahtarıyla bileşen bileşen çarp, topla ve sorgu ile anahtar vektörlerinin boyutunun (d) kareköküne böl. Bu son adım, model genişledikçe sayıların yönetilebilir bir aralıkta kalmasını sağlar.`,
-
-    step5: "%100'den payı",
-    step5Title: (share: number) => `Bu da attention'ın %${share} kadarı demek`,
-    step5Note:
-      "Payların toplamı her zaman %100'dür; bu yüzden paylar puan değil, bölüşümdür. Yeni bir rakibin, izlediğin kelimeler dahil diğer bütün payları küçültmesinin nedeni budur.",
-    tableCaption:
-      "En büyük paylı birkaç kelime için puan (√d'ye bölünmüş eşleşme) ve attention payı.",
     colToken: "Kelime",
     colScore: "Puan",
     colShare: "Pay",
 
-    step6: "Neye dönüştüğü",
-    step6Title: (word: string) => `“${word}” artık bir karışım taşıyor`,
+    step6Title: (word: string) => `“${word}” için ağırlıklı toplam`,
     step6Note:
-      "Attention yalnızca nereye bakılacağıyla ilgili değildir. Bakılan her kelime, kendi değer (value) vektörünü payı oranında katar; seçili kelime sonunda baktıklarının bir karışımını taşır. Gerçek bir modelde sonraki katmana giden bu karışımdır.",
+      "Attention önce payları hesaplar, sonra değer (value) vektörlerini bu paylarla toplar. Gerçek bir Transformer'da bu sonuç, sonraki işlemlerin girdisi olur.",
 
     axes: {
-      nounness: "ad gibi",
+      nounness: "ad",
       animacy: "canlı",
-      verbness: "eylem gibi",
+      verbness: "eylem",
     },
   },
 
   honesty:
-    "Bu, öğretim amaçlı küçük bir self-attention (özdikkat) modelidir. Yedi özelliği ve üç izdüşüm matrisi bu deney için elle yazıldı; metinden öğrenilmedi. Gerçek bir model, kimsenin adlandırmadığı temsilleri yüzlerce boyutta öğrenir. Buradaki gerçek olan aritmetiktir: bir Transformer'ın yaptığı karşılaştırma, ölçekleme, softmax ve ağırlıklı toplamın aynısı.",
+    "Bu, öğretim amaçlı küçük bir self-attention (özdikkat) modelidir. Yedi özelliği ve üç izdüşüm matrisi bu deney için elle yazıldı; metinden öğrenilmedi. Gerçek bir model, yüzlerce boyutlu temsilleri metinden öğrenir ve bu boyutların hazır adları yoktur. Hesap adımları ise aynıdır: karşılaştırma, ölçekleme, softmax ve ağırlıklı toplam.",
 
   recap: {
     lessons: [
-      "Attention, bağlamdaki kelimelere toplamı sabit %100 olan bir pay dağıtır; her kelime evet ya da hayır yerine bir pay alır.",
-      "Bir kelimeyi değiştirmek, dokunmadığın kelimeler dahil diğerlerinin paylarını da değiştirir, çünkü hepsi aynı %100'ü bölüşür.",
-      "Attention, çok daha büyük bir modelin içindeki tek bir mekanizmadır. Nereye bakılacağını ve neyin karıştırılacağını belirler; tek başına cümleyi anlamaz.",
+      "Attention her kelimeye bir pay verir ve payların toplamı %100'dür. Hiçbir kelime tümüyle seçilmez ya da elenmez.",
+      "Bir kelimenin puanı değişince diğer kelimelerin payları da değişir, çünkü hepsi aynı %100'ü bölüşür.",
+      "Attention, büyük bir modelin parçalarından yalnızca biridir. Hangi kelimenin ne kadar katkı yapacağını belirler; tek başına cümleyi anlamaz.",
     ],
     footer:
-      "Buradaki kelimelere elle yazılmış yedi özellik verildi; model bu yüzden kediyi toptan ayırabilir ama topu aynadan ayıramaz. Gerçek Transformer'lar çok sayıda kafayı ve katmanı üst üste koyarak çok daha zengin temsiller kurar; bu, bu sayfanın anlattığından farklı ve çok daha uzun bir konudur.",
+      "Kelimelere elle yazılmış yedi özellik verildi; bu yüzden model “cat” ile “ball” kelimelerini ayırt edebilir, “ball” ile “mirror” kelimelerini edemez. Gerçek Transformer'lar çok sayıda kafa ve katman kullanır; bu lab onları kapsamaz.",
   },
   pickLabel: "Kelime",
-  wholeRowLabel: "Bütün paylar, cümle sırasıyla",
-  mixLabel: "Her kelimenin kattığı",
+  mixLabel: "Paylar ve değer vektörleri",
 
   figures: {
     selected: "Seçili",
@@ -110,28 +92,27 @@ const copy: typeof en = {
     sharesTotal: "Payların toplamı",
     matchedWith: "En çok baktığı",
     rawMatch: "Ham eşleşme",
-    score: "Bölündükten sonra",
+    score: "Puan",
     divisor: "Bölen",
     peakWith: "En büyük pay",
   },
 
   scale: {
     kicker: "Neden bölüyoruz?",
-    title: "Böleni kaldır, paylar tek kelimede toplansın.",
-    lede: "Sorgu ve anahtar vektörlerinin boyutunun karekökü √d'ye bölmek, etkisini sonuçta göremediğin tek adımdır: sen değiştirene kadar sonuç her iki durumda da makul görünür. Bu yüzden bölen senin elinde: kaydırıcıyla bölmeyi tamamen kaldır ya da modelin kullandığı değerin ötesine çıkar ve aynı eşleşmelerin payları nasıl farklı bölüştüğüne bak.",
+    title: "Böleni kaldırınca paylar nasıl değişir?",
+    lede: "Eşleşmeler, sorgu ve anahtar vektörlerinin boyutunun kareköküne (√d) bölünür. Böleni kaydırıcıyla değiştir: 1'e indirince bölme kalkar, modelin değerini aşınca paylar birbirine yaklaşır.",
     collapse:
-      "Bölmeyi atlamak puanları büyük bırakır ve büyük sayılar üzerindeki softmax daha keskindir: payın neredeyse tamamı tek bir kelimeye gider, geri kalanlar yuvarlanınca sıfıra iner. Okunabilir bir dağılım bırakan bu bölmedir.",
-    note: "Buradaki her çubuk, aynı eşleşmeler üzerinde aynı softmax ile yeniden hesaplanır; her çubuktaki çentik, modelin gerçekte kullandığı paydır. Sayfanın geri kalanında yalnızca o kullanılır.",
+      "Bölme yapılmayınca puanlar arasındaki farklar büyür ve pay, en büyük eşleşmelerde toplanır. Eşleşmeler zaten birbirine yakınsa paylar pek değişmez.",
+    note: "Çubuklar, aynı eşleşmelerden seçtiğin bölenle hesaplanan payları gösterir. Sayfanın diğer bölümleri modelin kendi bölenini kullanır.",
     legend: "Çubuk: seçtiğin bölendeki pay. Çentik: modelin ÷√d ile verdiği pay.",
-    divisorLabel: "Ham eşleşmeleri şuna böl",
+    divisorLabel: "Bölen",
     divisorValue: (value: string) => `÷${value}`,
     noneMark: "÷1, bölme yok",
-    modelMark: (root: string) => `÷${root}, modelinki`,
-    atModel: "Bu, modelin kendi böleni √d: diğer bütün bölümlerin çizdiği satır.",
+    modelMark: (root: string) => `÷${root}, modelin böleni`,
+    atModel: "Modelin kullandığı bölen bu: √d. Diğer bölümlerdeki paylar da bununla hesaplanır.",
     sharper:
-      "Daha az bölmek eşleşmeleri birbirinden uzak bırakır ve softmax keskinleşir: önde olan daha büyük pay alır, diğerleri daha küçük.",
-    flatter:
-      "Daha çok bölmek eşleşmeleri birbirine yaklaştırır ve paylar eşit bölüşüme doğru düzleşir: önde olan öne çıkmaz olur.",
+      "Bölen küçüldükçe puanlar arasındaki farklar büyür: en büyük pay artar, küçük paylar azalır.",
+    flatter: "Bölen büyüdükçe puanlar birbirine yaklaşır ve paylar eşitlenmeye başlar.",
     peakNowHint: "seçtiğin bölende",
     peakModelLabel: "Modelin en büyük payı",
     peakModelHint: "÷√d iken",
@@ -145,27 +126,26 @@ const copy: typeof en = {
 
   softmax: {
     kicker: "Puanlardan paylara",
-    title: "On puan, tek bir %100.",
-    lede: "Softmax, puanlardan (√d'ye bölünmüş eşleşmelerden) oluşan satırı toplamı %100 olan bir pay satırına çevirir. Hiçbir şey atılmaz, hiçbir kelime seçilmez: her kelime bir pay alır ve paylar ancak birbirinden alınarak büyüyebilir. Puanlar artık senin elinde: herhangi birini sürükle.",
+    title: "On puan, toplamı %100 olan paylara dönüşür",
+    lede: "Softmax, puanları toplamı %100 olan paylara çevirir. Her kelime bir pay alır; birinin payı büyürse diğerlerinin toplam payı küçülür. Puanları sürükleyerek değiştir.",
     caption:
-      "Her hareketinde bütün paylar, satırın tamamından, modelin kullandığı softmax ile yeniden hesaplanır. Sürüklediğin puanlar varsayımsaldır; modelin kendi değerleri işaretli kalır.",
-    dragHint:
-      "Herhangi bir kelimenin puanını sürükle. Birini yükselt ve dokunmadıkların dahil diğer bütün payların düştüğüne bak.",
+      "Bir puanı değiştirdiğinde bütün paylar modelin kullandığı softmax ile yeniden hesaplanır. Çentikler modelin kendi değerlerinde kalır.",
+    dragHint: "Bir kelimenin puanını sürükleyerek yükselt ve diğer bütün payların düştüğüne bak.",
     reset: "Modelin puanlarına dön",
     legend: "Çentikler modelin kendi puanını ve payını gösterir.",
-    pickAnother: "Başka bir kelime için sor",
+    pickAnother: "Başka bir kelime seç",
     scoreHandle: (word: string) => `“${word}” için puan`,
     scoreValue: (value: string) => `puan ${value}`,
-    touchedLabel: "Değiştirdiğin puan",
-    touchedHint: "senin elinle",
+    touchedLabel: "Elle değiştirilen",
+    touchedHint: "puan sayısı",
     announce: (word: string, share: string) =>
       `En büyük pay artık “${word}” kelimesinde: ${share}.`,
   },
 
   mix: {
-    kicker: "Paylar neye harcanır",
-    title: "Paylar bir hüküm değil, katsayıdır.",
-    lede: "Bakılan her kelime, kendi değer (value) vektörünü payı oranında katar. Bunları topladığında seçili kelimenin neye dönüştüğünü bulursun; gerçek bir modelde sonraki katmana giden budur.",
+    kicker: "Paylar ne işe yarar?",
+    title: "Paylar, ağırlıklı toplamın katsayılarıdır",
+    lede: "Her kelimenin değer (value) vektörü payıyla çarpılır ve sonuçlar toplanır. Bu toplam, seçili kelimenin attention çıktısıdır. Gerçek bir Transformer'da bu sonuç, sonraki işlemlerin girdisi olur.",
     tableCaption:
       "En büyük paylı üç kelime için pay ve değer vektörü. Toplama bütün kelimeler katılır; tabloda yalnızca bu üçü gösterilir.",
     outputLabel: "Karışımın sonucu: bütün kelimelerin katkısıyla hesaplanır, gösterilen üç eksende",
@@ -173,13 +153,13 @@ const copy: typeof en = {
 
   tour: {
     intro:
-      "Bir cümledeki her kelime diğer bütün kelimeleri tartar. Önce bir kelime seç: sayfa onun attention'ının nereye gittiğini gösterir ve cümleyi değiştirebilirsin.",
+      "Önce bir kelime seç: sayfa, attention'ın kelimelere nasıl dağıldığını gösterir. Sonra cümlenin bir kelimesini değiştirebilirsin.",
     stages: {
       sentence: {
         sentence:
           "Cümle bu. Bir kelime seçili; diğer her kelimenin altında, seçili kelimenin attention'ından aldığı pay yazıyor.",
         pick: "Başka bir kelime seç; paylar bu kez o kelime için yeniden hesaplanır.",
-        swap: "Şimdi cümlenin bir kelimesini değiştir. Seçtiğin kelimeye dokunmadığın hâlde onun payları da değişir.",
+        swap: "Burada cümlenin bir kelimesini değiştirebilirsin. “it” seçiliyken “ball” yerine “dog” koyarsan “cat” kelimesinin payı düşer.",
       },
       compare: {
         bars: "Solda seçili kelimenin sorgusu, sağda en iyi eşleştiği kelimenin anahtarı. Yalnızca üç bileşen çizili; hesaba bütün bileşenler girer.",
@@ -189,7 +169,8 @@ const copy: typeof en = {
       },
       scale: {
         shares: "Aynı ham eşleşmeler, aşağıdaki bölenle paylara çevrilmiş hâlde.",
-        divisor: "Tur böleni kaldırdı. Bölen olmayınca en büyük eşleşme neredeyse bütün payı alır.",
+        divisor:
+          "Tur böleni kaldırdı. Puanlar arasındaki farklar büyüdü ve pay, en büyük eşleşmelerde toplandı.",
         model:
           "Bu, modelin kullandığı böleni geri koyar: sorgu ve anahtar vektörlerinin boyutunun karekökü, √d.",
       },
@@ -202,7 +183,7 @@ const copy: typeof en = {
         table:
           "Her kelime değer vektörünü payı oranında katar; alttaki çubuklar bunların toplamıdır.",
         pick: "Başka bir kelime seç; karışım onun paylarıyla yeniden hesaplanır.",
-        out: "Seçili kelimenin eksen eksen neye dönüştüğü: sonraki katmana giden budur.",
+        out: "Seçili kelimenin attention çıktısı, eksen eksen. Gerçek bir Transformer'da bu sonuç, sonraki işlemlerin girdisi olur.",
       },
     },
   },
@@ -217,8 +198,8 @@ const copy: typeof en = {
       "3b1b-attention":
         "Mekanizmanın tamamı adım adım: bir kelimenin ne aradığı, diğerlerinin ne sunduğu ve nasıl karşılaştırıldıkları.",
       "sq-attention": "Aynı fikir, elle izlenebilecek küçük sayılarla.",
-      "d2l-attention": "Ölçeklenmiş nokta çarpımı ve böleni, açıkça yazılmış hâliyle.",
-      "sq-softmax": "Softmax'ın herhangi bir puan dizisini toplamı 1 olan paylara neden çevirdiği.",
+      "d2l-attention": "Ölçeklenmiş nokta çarpımının ve böleninin formülleri.",
+      "sq-softmax": "Softmax'ın puanları neden toplamı 1 olan paylara çevirdiği.",
       "3b1b-transformers":
         "Attention'ı çevreleyen Transformer: attention'dan önce ve sonra ne olduğu.",
       "karpathy-gpt": "Attention kafası dahil, sıfırdan yazılmış küçük bir GPT.",

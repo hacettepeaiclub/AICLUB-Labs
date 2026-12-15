@@ -271,8 +271,8 @@ export const tr: Translation = {
     attention: {
       title: "Where the Model Looks",
       term: "Attention",
-      figure: "cümlesinin geri kalanına bakan bir kelime; en kalın yay, en çok baktığı yer.",
-      description: "Bir kelime seç ve modelin cümlenin hangi kısmına dayandığına bak.",
+      figure: "cümledeki diğer kelimelere bakan bir kelime; en kalın yay en büyük payı gösterir.",
+      description: "Bir kelime seç ve modelin en çok hangi kelimelere baktığını gör.",
     },
     "gradient-descent": {
       title: "The Size of a Step",
