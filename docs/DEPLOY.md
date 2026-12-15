@@ -231,15 +231,16 @@ maskable icons — is made by `tools/icons.mjs` from
 one logo; change that file and regenerate:
 
 ```bash
-npm i -D sharp && npm run icons && npm un sharp
+npm i --no-save sharp && npm run icons
 ```
 
-The tab icon is `favicon.svg`: the deer alone, no ground, white when the
-browser is dark and navy when it is light (`prefers-color-scheme` inside the
-SVG). `favicon.ico` is the navy fallback for whatever does not draw SVG. At
-those sizes the mark is a solid silhouette, because its strands are thinner
-than a pixel. Home-screen icons cannot be transparent, so they are the white
-deer on the site's own near-black. The tool explains each choice.
+The tab icon is `favicon.svg`: the deer alone, no ground, phosphor green when
+the browser is dark and dark green when it is light (`prefers-color-scheme`
+inside the SVG). `favicon.ico` is for whatever does not draw SVG: the
+phosphor-green deer on the site's near-black, so it reads on any background.
+At those sizes the mark is a solid silhouette, because its strands are thinner
+than a pixel. Home-screen icons cannot be transparent, so they are on the same
+near-black, with every strand drawn. The tool explains each choice.
 
 A search engine caches a site's icon and refreshes it on its own schedule.
 To see what Google currently holds:
