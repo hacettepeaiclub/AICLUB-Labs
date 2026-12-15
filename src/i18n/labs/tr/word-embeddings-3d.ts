@@ -36,7 +36,7 @@ const copy: typeof en = {
   recap: {
     lessons: [
       "Üçüncü eksen açıklanan varyansı artırır; ne kadar arttığını “Açıklanan varyans” göstergesinde gör. Yine de bu, 300 boyutun yalnızca üçüdür.",
-      "Derinlik bulutu bir yer gibi hissettirir; bu his, bilgi verse de vermese de ikna edicidir.",
+      "Üç boyutlu görünüm, bulutu gerçek bir yer gibi gösterir. Bu, ekranda gördüğün uzaklıkların doğru olduğu anlamına gelmez.",
       "Kelimeler, vektörler ve en yakın kelimeler düz haritadakiyle aynıdır; değişen yalnızca görünüm.",
     ],
   },

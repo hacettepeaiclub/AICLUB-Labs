@@ -34,8 +34,6 @@ const copy: typeof en = {
   gridRole: "Yol arama ızgarası",
   spaceKey: "Boşluk",
   steps: (n: number) => `${n} adım`,
-  gridLabel: (walls: number, mud: number, state: string) =>
-    `Düzenlenebilir ızgara. Engel: ${walls}. Çamurlu hücre: ${mud}. ${state}`,
   gridHelp:
     "Çizmek için ızgaranın üzerinde sürükle. Izgara odaktayken yön tuşları imleci hareket ettirir, Boşluk boyar.",
   gridHelpFull: {
@@ -107,7 +105,6 @@ const copy: typeof en = {
       algorithm: string,
     ) =>
       `${title}. ${cols} sütun ve ${rows} satır. Hedef yol maliyeti ${cost}. En fazla ${budget} hücre işle. Seçili algoritma ${algorithm}.`,
-    bothAtOnce: "İkisi birden",
     beaten: (done: number, total: number) => `${total} görevden ${done} tanesi tamamlandı`,
     costMustBe: "Hedef yol maliyeti",
     exploredAtMost: "İşlenen hücre sınırı",

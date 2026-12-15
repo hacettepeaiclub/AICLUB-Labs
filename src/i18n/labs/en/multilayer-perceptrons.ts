@@ -88,14 +88,12 @@ const copy = {
     activation: "Activation",
     learningRate: "Learning rate",
     train: "Train",
-    pause: "Pause",
     clearPoints: "Clear",
     newSample: "New sample",
     insideTitle: "The network, from the inside",
     insideBody:
       "Same network, second view. Every square is one neuron’s own answer across the whole input square: the features the layer before it built, and what the next layer has to work with.",
     canvasLabel: "Decision surface with the training data drawn on top.",
-    playPause: "Space",
   },
 
   stats: {
@@ -114,7 +112,6 @@ const copy = {
     turnHandle:
       "The arrow's tip: the two weights. Left and right turn it, up and down sharpen or soften it.",
     formulaOutput: "output",
-    weightsAndBias: "Weights and bias",
     caption:
       "Notice what you cannot do: however you move it, the boundary stays a straight line. That is the whole limitation of one neuron, and the reason the next section exists.",
     notes: {
@@ -131,11 +128,6 @@ const copy = {
     activation: "Activation",
     note: "Notice what you cannot do: however you move it, the boundary stays a straight line. That is the whole limitation of one neuron, and the reason the next section exists.",
     canvasLabel: "The output of a single neuron across the input square.",
-    activations: {
-      tanh: "Squashes to −1…1. Smooth, symmetric, a safe default.",
-      relu: "Passes positives through, flattens negatives. Fast and the modern default.",
-      sigmoid: "Squashes to 0…1. Historic, and prone to stalling.",
-    },
   },
 
   handXor: {
@@ -170,13 +162,8 @@ const copy = {
     kicker: "Why layers",
     title: "Four dots that broke AI for a decade.",
     lede: "XOR: two classes arranged in opposite corners. A single neuron cannot separate them, and in 1969 that observation nearly ended the field. One hidden layer is the whole fix.",
-    noHidden: "No hidden layer",
-    oneHidden: "One hidden layer",
     accuracy: "Accuracy",
     trainBoth: "Train both networks",
-    trainBothShort: "Train both",
-    pauseBoth: "Pause both",
-    startOver: "Start over",
     caption: "Run them side by side and watch where the left one gives up.",
   },
 
@@ -186,8 +173,6 @@ const copy = {
     title: "Downhill, one small step at a time.",
     lede: "Learning is not insight. It is a ball on a slope, moving against the gradient, and the size of its steps decides everything.",
     learningRate: "Learning rate",
-    roll: "Roll",
-    oneStep: "One step",
     weight: "weight",
     loss: "loss",
     slope: "slope",
@@ -241,21 +226,14 @@ const copy = {
     kicker: "The challenge",
     title: "Beat the spiral with as few neurons as you can.",
     lede: "Anyone can solve it with sixteen. The interesting question is how far down you can go before the network stops being able to hold the shape.",
-    objective: "Objective",
-    objectiveBody: (accuracy: number) =>
-      `Reach ${accuracy}% test accuracy on the spiral. Then do it again with fewer neurons.`,
     hiddenLayers: "Hidden layers",
     neuronsPerLayer: "Neurons per layer",
     learningRate: "Learning rate",
     train: "Train",
-    pause: "Pause",
-    newAttempt: "New attempt",
     yourBest: "Your best",
     none: "Nothing yet.",
     best: (neurons: number, epoch: number) =>
       `${neurons} neurons, solved at epoch ${epoch.toLocaleString("en-US")}.`,
-    totalNeurons: (n: number) => `${n} neurons`,
-    solvedAnnounce: (neurons: number) => `Solved with ${neurons} neurons.`,
   },
 
   recap: {

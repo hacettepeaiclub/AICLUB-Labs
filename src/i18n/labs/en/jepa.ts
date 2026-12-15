@@ -163,8 +163,6 @@ const copy = {
     steps: "Steps",
     loss: "Loss",
     separation: "Kinds apart vs. offsets apart",
-    kindGuess: "All evaluated patches",
-    times: (x: number) => `×${x.toFixed(1)}`,
     announceDone: (percent: number) =>
       `Training complete. ${percent}% of all evaluated patches were named correctly.`,
     caption:

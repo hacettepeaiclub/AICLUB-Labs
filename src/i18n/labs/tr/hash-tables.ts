@@ -225,7 +225,7 @@ const copy: typeof en = {
       "Yanıtlar bu lab'daki hash fonksiyonu ve tablo işlemleri çalıştırılarak kontrol edilir.",
     announce: (solved: number, total: number) => `${total} görevden ${solved} tanesi çözüldü.`,
     pickLabel: "Görev",
-    reset: "İlerlememi unut",
+    reset: "İlerlememi sıfırla",
     solvedLabel: "Çözülen",
     collide: {
       tab: "Çakıştır",

@@ -79,20 +79,7 @@ const copy: typeof en = {
       "Daha büyük değer daha küçük değerden önce gelirse bu çift bir tersliktir. Eklemeli sıralama her terslik için bir kaydırma yapar. Taşıma sayacı, kaydırmaları ve bir değeri farklı konuma yazan son ekleme işlemlerini birlikte sayar.",
   },
   challenge: {
-    architecture: "Mimari",
-    neuronsUsed: "Kullanılan nöron",
-    testAccuracy: "Test doğruluğu",
     target: "Hedef",
-    objectiveLine: (accuracy: string) =>
-      `Spiralde olabildiğince az gizli nöronla ${accuracy} test doğruluğuna ulaş.`,
-    solvedNote: "Çözüldü. Şimdi bir nöron eksiltip yeniden dene.",
-    noBest: "Henüz yok. Nöron sayısını artır, sonra hedefi karşılayan en küçük sayıyı bul.",
-    bestLine: (neurons: number, accuracy: string, epoch: number) =>
-      `En iyi: ${neurons} gizli nöron, ${epoch.toLocaleString("tr-TR")} epok sonra ${accuracy}.`,
-    canvasLabel: (neurons: number, accuracy: string, epoch: number) =>
-      `Spiral görevi: ${neurons} gizli nöron, ${epoch} epok sonra ${accuracy} test doğruluğu.`,
-    announceSolved: (neurons: number, accuracy: string) =>
-      `${neurons} gizli nöronla, ${accuracy} test doğruluğunda çözüldü.`,
     kicker: "Görevler",
     title: "İşlem sınırını aşmadan sırala",
     lede: "Her görevde bir başlangıç dizisi ve işlem sınırı var. Sayaçta belirtilen karşılaştırma veya taşıma sınırını aşmadan diziyi sırala.",
@@ -108,8 +95,6 @@ const copy: typeof en = {
     editsUsed: (used: number, max: number) => `${max} düzenlemeden ${used} tanesi kullanıldı.`,
     finished: (comparisons: number, moves: number) =>
       `${comparisons} karşılaştırma ve ${moves} taşıma ile bitti.`,
-    budgetValue: (budget: number, unit: string) => `${budget} ${unit}`,
-    editsLeft: (used: number, max: number) => `${max} düzenlemeden ${used} tanesi kullanıldı`,
     units: { comparisons: "karşılaştırma", moves: "taşıma" },
     puzzles: {
       "which-one-cares": {

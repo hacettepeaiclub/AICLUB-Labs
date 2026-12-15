@@ -16,7 +16,6 @@ const copy: typeof en = {
     sliderLabel: "İşaretli kareye girme ödülü",
     sliderValue: (value: string) => `İşaretli kareye girme ödülü ${value}`,
     hint: "Ödülü kaydırıcıdan değiştir. Her değişiklikte Q tablosu sıfırdan öğrenilir.",
-    wow: "Kareye tekrar tekrar girmenin getirisi, kapıya gidip turu bitirmenin getirisini aşabilir.",
     behaviour: {
       avoided: "Kareye basmamak için uzun yoldan dolandı ve kapıya ulaştı.",
       passed: "Yolu üzerinde kareye basarak geçti ve kapıya ulaştı.",
@@ -34,7 +33,6 @@ const copy: typeof en = {
 
     scrubber: "Tamamlanan eğitim turu",
     episode: (n: number) => `${n}. tur`,
-    scrubberValue: (episode: number, total: number) => `${total} turun ${episode}. turundan sonra`,
     episodeLabel: "Eğitim turu",
 
     mapLabel: (episode: number) =>
@@ -47,12 +45,6 @@ const copy: typeof en = {
     noAction: "hiçbir yere: burası kapı",
     bestAction: "en iyi",
     selectedTitle: (row: number, col: number) => `Satır ${row}, sütun ${col}`,
-    chain: (row: number, col: number, action: string, value: string) =>
-      `Satır ${row}, sütun ${col}. En yüksek Q-değerine sahip hamleyle ajan ${action} gider. Bu hamlenin Q-değeri ${value}.`,
-
-    unexploredLabel: "Rotanın uğramadığı kareler",
-    unexploredHint: "en yüksek Q-değerli hamleler izlenirken",
-
     propagation:
       "Kaydırıcıyı başa çek ve turları sırayla ilerlet. Kapı ödülü önce kapıya götüren hamlenin Q-değerini değiştirir. Sonraki turlarda bu değer, kapıya komşu karelere götüren hamlelerin hesabına girer.",
 

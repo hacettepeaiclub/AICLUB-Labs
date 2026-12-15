@@ -76,8 +76,6 @@ const copy = {
     won: "you won the car",
     lost: "you did not win the car",
     promptPick: "Pick a door.",
-    promptDecide: (opened: number, other: number) =>
-      `The host opened door ${opened} and it was a goat. Keep your door, or take door ${other}?`,
     resultLine: (strategy: string, result: string) =>
       `You chose to ${strategy.toLowerCase()}, ${result}.`,
     again: "Play again",
@@ -349,7 +347,6 @@ const copy = {
       b: "a small incision, no open surgery",
     },
     // The staged reveal: one group, then the other, then the total.
-    stepSmallTitle: "Start with the easier cases",
     stepLargeButton: "Now show the large stones",
     stepOverallButton: "Add the two groups together",
     seenBoth: "Same winner in both groups.",

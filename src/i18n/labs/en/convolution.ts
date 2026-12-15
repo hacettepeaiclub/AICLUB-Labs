@@ -15,7 +15,7 @@ const copy = {
   },
 
   cellLabel: (row: number, column: number) => `Weight, row ${row}, column ${column}`,
-  invalidWeight: "Every cell needs a number: try 1, -2, 0.5 or 1/9.",
+  invalidWeight: "Every cell needs a number between −99 and 99: try 1, -2, 0.5 or 1/9.",
   kernelWord: "Kernel",
 
   // 1 ----------------------------------------------------------------------
@@ -113,7 +113,7 @@ const copy = {
     moveLabel: "Move the plus",
     move: { left: "Move left", up: "Move up", down: "Move down", right: "Move right" },
     caption:
-      "A window that holds exactly the plus scores 9, the most any window can. The X, the block and the bar all score less. Because the same 25 weights are used at every position, the peak follows the plus cell for cell, wherever it goes.",
+      "A window that holds exactly the plus scores 9, the most any window can. The X, the block and the bar all score less. Because the same 25 weights are used at every position, the peak follows the plus cell for cell, as long as no other shape gets into its window.",
     figures: {
       peak: "Strongest",
       peakAt: (x: number, y: number) => `at column ${x}, row ${y}`,
@@ -143,12 +143,12 @@ const copy = {
         ? "The stride does not divide evenly: the last row and column of the padded input are never under the window."
         : `The stride does not divide evenly: the last ${n} rows and columns of the padded input are never under the window.`,
     caption:
-      "Dashed cells are the zero padding. Click an output cell to see the window that made it. Cells marked in amber are never read: the formula rounds down, and so does every framework.",
+      "Dashed cells are the zero padding. Click an output cell to see the window that made it. When the stride does not divide evenly, the cells left over at the edge are marked in amber and never read. When the kernel is smaller than the stride, the cells between windows are not read either.",
     labels: { n: "Input n", k: "Kernel k", p: "Padding p", s: "Stride s" },
     figures: {
       output: "Output",
       windows: "Windows",
-      unreached: "Never read",
+      unreached: "Unread at the edge",
       unreachedHint: "cells of the padded input",
     },
     announce: (o: number) => `The output is ${o} by ${o}.`,
@@ -169,7 +169,7 @@ const copy = {
     stridesLabel: "Stride of each layer",
     strideButton: (l: number, s: number) => `Layer ${l}: stride ${s}`,
     caption:
-      "Each layer adds two cells to what the top can see, times the product of the strides below it. Two 3×3 layers see 5×5 with 18 weights; one 5×5 kernel would need 25. Deep networks are built from small kernels for exactly this reason.",
+      "Each layer adds two cells to what the top can see, times the product of the strides below it. Two 3×3 layers see 5×5 with 18 weights; one 5×5 kernel would need 25. This is one reason deep networks are built from small kernels.",
     figures: {
       field: "Receptive field",
       fieldHint: "of one cell at the top",
@@ -200,7 +200,7 @@ const copy = {
     curve: "Loss, log scale",
     curveLabel: "The loss after every step, on a logarithmic scale.",
     found: (steps: number) =>
-      `Found it in ${steps} steps. The weights are the hidden kernel: nobody told them what an edge is.`,
+      `Found it in ${steps} steps. The weights match the hidden kernel to every digit shown. Training used only the picture and the target output, never the kernel itself.`,
     ready: "Nine random weights. Press Train and watch them move.",
     searching: "Every step moves all nine weights against the gradient of the error.",
     train: "Train",
@@ -232,7 +232,7 @@ const copy = {
     shift: {
       tab: "Shift",
       task: "Move the whole picture one cell to the right.",
-      hint: "The output is padded to the same size, so every pixel has a place to go.",
+      hint: "The output stays the same size: the rightmost column leaves the picture, and the column that opens on the left is filled with zeros.",
       input: "Picture",
       goal: "Goal",
       solved:
@@ -267,7 +267,7 @@ const copy = {
         silent: "Never above 0 on the horizontal line",
       },
       solved:
-        "Solved. Some column of your kernel adds up to more than 0, and no row adds up to more than 0. A detector for one orientation is exactly that.",
+        "Solved. Some column of your kernel adds up to more than 0, and no row adds up to more than 0. That holds for these two pictures.",
       notYet: "Not yet: check the two conditions.",
     },
   },
@@ -280,10 +280,10 @@ const copy = {
       "The same weights at every position means a pattern is found wherever it is, with a tiny fraction of the weights",
       "Output size is ⌊(n + 2p − k)/s⌋ + 1: padding keeps it, stride shrinks it",
       "Stacked small kernels see far: each layer widens the receptive field",
-      "Kernels are not designed by hand: gradient descent finds them from examples",
+      "In a convolutional network, kernels are not designed by hand: gradient descent finds them from examples",
     ],
     footer:
-      "Convolutional networks, from the 1989 reader of handwritten zip codes to the models that recognise photographs, are layers of exactly this sum, with more channels and many more kernels.",
+      "This sum is at the heart of convolutional networks, from the 1989 reader of handwritten zip codes to the models that recognise photographs. Real networks have many more channels and kernels, and nonlinear steps between the layers.",
   },
 
   // The guided tours, one per experiment (components/lab/guide/tours.ts).
@@ -308,13 +308,14 @@ const copy = {
       shift: {
         shapes: "A plus, and three decoys. The kernel is the shape it looks for.",
         move: "Move the plus with these arrows. The tour moved it one cell to the right.",
-        peak: "The strongest output moved with it, cell for cell: the same weights are used at every position.",
+        peak: "The strongest output moved one cell with it, because the same weights are used at every position.",
       },
       size: {
         grid: "The input with its padding dashed, and the output. Click an output cell to see the window that made it.",
         stride:
           "Four sliders: input, kernel, padding and stride. The tour made the window jump further.",
-        count: "The output shrank. Cells marked in amber are never read: the formula rounds down.",
+        count:
+          "A longer stride makes the output smaller. When it does not divide evenly, the cells left over at the edge are marked in amber.",
       },
       depth: {
         stack:

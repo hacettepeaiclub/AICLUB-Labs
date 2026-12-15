@@ -20,7 +20,6 @@ const copy = {
 
   explore: {
     title: "Explore the universe",
-    neighboursTitle: "Nearest words",
     announce: (word: string, gloss: string) => `Selected ${word}, ${gloss}.`,
     selectedLabel: "Selected",
     nearestLabel: "Nearest, cosine",
