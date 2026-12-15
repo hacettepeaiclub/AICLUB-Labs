@@ -257,6 +257,13 @@
   .ambient-terminal[data-mode="hero"] {
     opacity: 1;
   }
+  .ambient-picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
   /* One continuous viewport scrim, rather than a hero-sized dark rectangle. */
   .ambient::after {
     content: "";

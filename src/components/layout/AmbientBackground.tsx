@@ -1,66 +1,102 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useTheme } from "@/app/ThemeProvider";
+import darkLandscape from "@/assets/background/terminal-dark-landscape.webm";
+import darkLandscapeStill from "@/assets/background/terminal-dark-landscape.webp";
+import darkPortrait from "@/assets/background/terminal-dark-portrait.webm";
+import darkPortraitStill from "@/assets/background/terminal-dark-portrait.webp";
+import lightLandscape from "@/assets/background/terminal-light-landscape.webm";
+import lightLandscapeStill from "@/assets/background/terminal-light-landscape.webp";
+import lightPortrait from "@/assets/background/terminal-light-portrait.webm";
+import lightPortraitStill from "@/assets/background/terminal-light-portrait.webp";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-// Optional decoration must not take down the page if its chunk fails.
-const FaultyTerminal = lazy(() =>
-  import("@/components/backgrounds/FaultyTerminal").catch(() => ({ default: () => <></> })),
-);
+/** Recorded by `tools/background-video/render.mjs`; each still is its video's first frame. */
+const SCENES = {
+  dark: {
+    landscape: { video: darkLandscape, still: darkLandscapeStill },
+    portrait: { video: darkPortrait, still: darkPortraitStill },
+  },
+  light: {
+    landscape: { video: lightLandscape, still: lightLandscapeStill },
+    portrait: { video: lightPortrait, still: lightPortraitStill },
+  },
+};
+
+/** Past this shape the mark sits beside the heading instead of behind it. */
+const LANDSCAPE = "(min-aspect-ratio: 11/10)";
+
+/** The visitor has asked their browser to spend less data. */
+const savesData = () =>
+  (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 
 export function AmbientBackground() {
   const { pathname } = useLocation();
   const { theme } = useTheme();
   const reduced = useReducedMotion();
-  const [ready, setReady] = useState(false);
+  const [shape, setShape] = useState<"landscape" | "portrait" | null>(null);
   const hero = pathname === "/";
-  // Freeze every lab route, including its loading/paused state. This covers
-  // independent canvas and CSS loops without coupling the labs to decoration.
-  const paused = pathname.startsWith("/labs/");
 
   useEffect(() => {
-    // Let the page and existing fog paint before requesting the WebGL chunk.
+    const query = window.matchMedia(LANDSCAPE);
+    const update = () => setShape(query.matches ? "landscape" : "portrait");
+    query.addEventListener("change", update);
+    // Let the page and existing fog paint before requesting the picture.
     let second = 0;
     const first = requestAnimationFrame(() => {
-      second = requestAnimationFrame(() => setReady(true));
+      second = requestAnimationFrame(update);
     });
     return () => {
+      query.removeEventListener("change", update);
       cancelAnimationFrame(first);
       cancelAnimationFrame(second);
     };
   }, []);
 
+  const scene = shape && !reduced ? SCENES[theme][shape] : null;
+
   return (
     <div aria-hidden className="ambient pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div className="ambient-terminal" data-mode={hero ? "hero" : "ambient"}>
-        {ready && !reduced && (
-          <Suspense fallback={null}>
-            <FaultyTerminal
-              tint={theme === "light" ? "#52705B" : "#A7EF9E"}
-              lightMode={theme === "light"}
-              glyphs="blocks"
-              scale={1.5}
-              digitSize={1.2}
-              timeScale={hero ? 0.5 : 0.035}
-              brightness={theme === "light" ? 0.45 : 0.75}
-              glow={theme === "light" ? 0.25 : 0.5}
-              persistence={0.5}
-              mouseStrength={0.5}
-              mouseGlow={0.6}
-              curvature={0.1}
-              vignette={0.25}
-              clickEffect={hero ? "glitch" : "none"}
-              mouseReact={hero}
-              glitchAmount={hero ? 1 : 0}
-              flickerAmount={hero ? 1 : 0}
-              pageLoadAnimation={false}
-              dpr={hero ? 1.5 : 1}
-              pause={paused}
-            />
-          </Suspense>
-        )}
+        {scene && <Terminal key={scene.still} {...scene} moving={hero} />}
       </div>
       <i className="ambient-fog" />
     </div>
+  );
+}
+
+/**
+ * The still, and on the home page its video over it. Every other page keeps
+ * the still alone, so nothing moves behind a lab or downloads for one. The
+ * video is asked for after the still has arrived and shows once it plays;
+ * where it cannot (no VP9, autoplay refused), the still simply stays.
+ */
+function Terminal({ video, still, moving }: { video: string; still: string; moving: boolean }) {
+  const [loaded, setLoaded] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const wanted = loaded && moving && !savesData();
+
+  useEffect(() => {
+    if (!wanted) setPlaying(false);
+  }, [wanted]);
+
+  return (
+    <>
+      <img src={still} alt="" onLoad={() => setLoaded(true)} className="ambient-picture" />
+      {wanted && (
+        <video
+          src={video}
+          autoPlay
+          muted
+          loop
+          playsInline
+          disablePictureInPicture
+          tabIndex={-1}
+          onPlaying={() => setPlaying(true)}
+          className="ambient-picture"
+          style={{ visibility: playing ? "visible" : "hidden" }}
+        />
+      )}
+    </>
   );
 }

@@ -80,7 +80,7 @@ async function main() {
       await context.addInitScript(() => localStorage.setItem("aiclub-labs-language", "en"));
       await context.addInitScript(observeShifts);
       await context.route("**/cloud.umami.is/**", (r) => r.abort());
-      if (!ambient) await context.route(/\/assets\/FaultyTerminal-[^/]+\.js/, (r) => r.abort());
+      if (!ambient) await context.route(/\/assets\/terminal-[^/]+\.web[mp]$/, (r) => r.abort());
       const page = await context.newPage();
       const cdp = await context.newCDPSession(page);
       if (phone) {

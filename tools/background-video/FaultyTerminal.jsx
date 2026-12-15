@@ -4,7 +4,7 @@
 
 import { useEffect, useRef } from "react";
 import "./FaultyTerminal.css";
-import logoUrl from "@/assets/terminal-logo-mask.png";
+import logoUrl from "./terminal-logo-mask.png";
 
 const INTRO_SECONDS = 2;
 const MAX_CLICKS = 4;
