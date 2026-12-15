@@ -27,8 +27,6 @@ const copy = {
   gridRole: "Pathfinding grid",
   spaceKey: "Space",
   steps: (n: number) => `${n} steps`,
-  gridLabel: (walls: number, mud: number, state: string) =>
-    `Editable grid. Walls: ${walls}. Mud cells: ${mud}. ${state}`,
   gridHelp: "Drag on the grid to draw. With it focused, arrow keys move and Space paints.",
   gridHelpFull: {
     drag: "Drag on the grid to draw or erase. Drag",
@@ -102,7 +100,6 @@ const copy = {
       algorithm: string,
     ) =>
       `${title}: a fixed ${cols} by ${rows} maze. Reach the goal at the optimal cost of ${cost} while settling no more than ${budget} cells. Current algorithm: ${algorithm}.`,
-    bothAtOnce: "Both at once",
     beaten: (done: number, total: number) => `${done} of ${total} beaten`,
     costMustBe: "cost must be",
     exploredAtMost: "explored at most",

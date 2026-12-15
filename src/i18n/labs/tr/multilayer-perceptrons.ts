@@ -97,14 +97,12 @@ const copy: typeof en = {
     activation: "Aktivasyon fonksiyonu",
     learningRate: "Öğrenme oranı",
     train: "Eğit",
-    pause: "Duraklat",
     clearPoints: "Temizle",
     newSample: "Yeni örneklem",
     insideTitle: "Ağın içi",
     insideBody:
       "Aynı ağın ikinci bir görünümü. Her kare, bir nöronun bütün girdi karesine verdiği yanıtı gösterir: önceki katmanın ürettiği öznitelikler ve sonraki katmanın kullanacağı girdiler.",
     canvasLabel: "Karar yüzeyi ve üzerine çizilmiş eğitim verisi.",
-    playPause: "Boşluk",
   },
 
   stats: {
@@ -123,7 +121,6 @@ const copy: typeof en = {
     turnHandle:
       "Okun ucu: iki ağırlık. Sol ve sağ ok tuşları döndürür; yukarı ve aşağı ok tuşları geçişi keskinleştirir ya da yumuşatır.",
     formulaOutput: "çıktı",
-    weightsAndBias: "Ağırlıklar ve bias",
     caption:
       "Doğruyu nasıl oynatırsan oynat, karar sınırı düz kalır. Bu yüzden tek bir nöron, yalnızca düz bir sınırla ayrılabilen sınıfları ayırabilir. Sonraki bölümde bunun yetmediği bir örnek var.",
     notes: {
@@ -141,12 +138,6 @@ const copy: typeof en = {
     activation: "Aktivasyon fonksiyonu",
     note: "Doğruyu nasıl oynatırsan oynat, karar sınırı düz kalır. Bu yüzden tek bir nöron, yalnızca düz bir sınırla ayrılabilen sınıfları ayırabilir. Sonraki bölümde bunun yetmediği bir örnek var.",
     canvasLabel: "Tek bir nöronun girdi karesi üzerindeki çıktısı.",
-    activations: {
-      tanh: "Çıktıyı −1 ile 1 arasına sıkıştırır. Eğrisi yumuşaktır ve 0'a göre simetriktir.",
-      relu: "Pozitif değerleri olduğu gibi geçirir, negatifleri 0 yapar. Hesaplaması kolaydır ve günümüzde sık kullanılır.",
-      sigmoid:
-        "Çıktıyı 0 ile 1 arasına sıkıştırır. Uçlarda türevi çok küçüldüğü için eğitimi yavaşlatabilir.",
-    },
   },
 
   handXor: {
@@ -182,13 +173,8 @@ const copy: typeof en = {
     kicker: "Gizli katman",
     title: "Tek bir nöron XOR'u neden ayıramaz?",
     lede: "XOR verisinde aynı sınıfın noktaları karşılıklı köşelerdedir. Tek bir nöron yalnızca düz bir sınır çizebildiği için bu sınıfları ayıramaz; bir gizli katman eklemek yeterlidir. Bu sınırlılığın 1969'da gösterilmesi, sinir ağlarına ilginin uzun süre azalmasında etkili oldu.",
-    noHidden: "Gizli katman yok",
-    oneHidden: "Tek gizli katman",
     accuracy: "Doğruluk",
     trainBoth: "İki ağı da eğit",
-    trainBothShort: "İkisini eğit",
-    pauseBoth: "İkisini duraklat",
-    startOver: "Baştan başla",
     caption: "İki ağı yan yana eğit ve soldakinin nerede takıldığına bak.",
   },
 
@@ -198,8 +184,6 @@ const copy: typeof en = {
     title: "Kayıp adım adım nasıl azalır?",
     lede: "Top, kayıp eğrisinde gradyanın tersi yönünde adım adım ilerler. Öğrenme oranını değiştir; topun hangi oranda bir çukura yerleştiğini, hangisinde salındığını karşılaştır.",
     learningRate: "Öğrenme oranı",
-    roll: "Yuvarla",
-    oneStep: "Tek adım",
     weight: "ağırlık",
     loss: "kayıp",
     slope: "eğim",
@@ -253,21 +237,14 @@ const copy: typeof en = {
     kicker: "Görev",
     title: "Spirali olabildiğince az nöronla ayır",
     lede: "Sonuç nöron sayısına, öğrenme oranına ve rastgele başlangıç ağırlıklarına bağlıdır. Nöron sayısını adım adım azalt ve hedefe hâlâ ulaşan en küçük ağı bul.",
-    objective: "Hedef",
-    objectiveBody: (accuracy: number) =>
-      `Spiralde, en az 150 epok eğittikten sonra %${accuracy} test doğruluğuna ulaş. Sonra aynısını daha az nöronla yap.`,
     hiddenLayers: "Gizli katman",
     neuronsPerLayer: "Katman başına nöron",
     learningRate: "Öğrenme oranı",
     train: "Eğit",
-    pause: "Duraklat",
-    newAttempt: "Yeni deneme",
     yourBest: "En iyin",
     none: "Henüz yok.",
     best: (neurons: number, epoch: number) =>
       `${neurons} nöron, ${epoch.toLocaleString("tr-TR")}. epokta çözüldü.`,
-    totalNeurons: (n: number) => `${n} nöron`,
-    solvedAnnounce: (neurons: number) => `${neurons} nöronla çözüldü.`,
   },
 
   recap: {

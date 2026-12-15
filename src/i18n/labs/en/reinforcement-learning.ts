@@ -14,7 +14,6 @@ const copy = {
     sliderLabel: "What is the marked square worth to the robot?",
     sliderValue: (value: string) => `The marked square is worth ${value}`,
     hint: "Drag it. The route is worked out again from scratch every time you move it.",
-    wow: "You never told it to stop. You told it the square was worth more than the door.",
     behaviour: {
       avoided: "It walked the long way round to keep off the square, and reached the door.",
       passed: "It crossed the square on its way and reached the door.",
@@ -33,7 +32,6 @@ const copy = {
 
     scrubber: "How much practice it has had",
     episode: (n: number) => `attempt ${n}`,
-    scrubberValue: (episode: number, total: number) => `After attempt ${episode} of ${total}`,
     episodeLabel: "Attempts so far",
 
     mapLabel: (episode: number) =>
@@ -46,12 +44,6 @@ const copy = {
     noAction: "nowhere: this is the door",
     bestAction: "best",
     selectedTitle: (row: number, col: number) => `Row ${row}, column ${col}`,
-    chain: (row: number, col: number, action: string, value: string) =>
-      `Standing at row ${row}, column ${col}, the robot has four moves it could make and a number for each one. It keeps the largest (${value}, by moving ${action}) because that move led somewhere better the last time it tried. Repeat that a few hundred times and the numbers stop changing.`,
-
-    unexploredLabel: "Squares its route skips",
-    unexploredHint: "it stopped going there",
-
     propagation:
       "Scrub back to the very beginning. For the first dozen attempts nothing is worth anything: the robot is wandering, and every move it makes costs it a little. Then it stumbles into the door, one square near the door turns positive, and over the next handful of attempts that good news spreads outward across the room, one square at a time. That spread is the whole of the learning.",
 

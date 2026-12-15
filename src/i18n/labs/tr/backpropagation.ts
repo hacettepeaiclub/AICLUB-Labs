@@ -58,7 +58,7 @@ const copy: typeof en = {
   // 2 ----------------------------------------------------------------------
   zoom: {
     kicker: "Sayının anlamı",
-    title: "Eğriye, teğetinden ayırt edilemeyene kadar yaklaş.",
+    title: "Eğriye yaklaştıkça teğete benzer",
     lede: "Bir ağırlık dışındaki bütün ağırlıkları sabit tut; kayıp o ağırlığın bir fonksiyonu, yani bir eğri olur. Eğrinin bir noktasına yaklaş ve eğrinin teğet doğrusuna nasıl yaklaştığına bak.",
     caption:
       "Kesikli doğrunun eğimi, geri yayılımın bu ağırlık için bulduğu kısmi türev ∂L/∂w₁₁'dir; ağırlık gradyanının bir bileşenidir. Uzaktan bakınca teğet eğriye pek uymaz; yaklaştıkça aradaki fark küçülür, çünkü teğet eğrinin o noktadaki yerel doğrusal yaklaşımıdır. Kısmi türev bu eğimdir: yalnızca bu ağırlık değiştiğinde kaybın ne hızla değiştiği. Eğri boyunca ilerlemek için grafiği sürükle.",
@@ -82,7 +82,7 @@ const copy: typeof en = {
   // 3 ----------------------------------------------------------------------
   chain: {
     kicker: "Zincir kuralı",
-    title: "İlk kadranı çevir, sonuncuya bak.",
+    title: "Yerel türevler çarpılır",
     lede: "Beş kadran birbirine bağlı; her biri bir öncekiyle döner. Her bağlantı komşusunu kendi oranıyla çevirir ve oranlar çarpılır.",
     caption:
       "Bir bağlantının üzerindeki sayı, o kadranın önceki kadrana göre yerel türevidir: önceki kadran çok az döndüğünde ne kadar döndüğü. Bu sayıların çarpımı, şu anki x için d′(x)'tir; son dönüşte ölçülen Δd ÷ Δx, dönüş küçüldükçe bu değere yaklaşır. Geri yayılım bu çarpmayı uzak uçtan başlayarak yapar.",
@@ -104,8 +104,8 @@ const copy: typeof en = {
 
   // 4 ----------------------------------------------------------------------
   ledger: {
-    kicker: "Hesap sende",
-    title: "Geri geçişi sen yap.",
+    kicker: "Adım adım geri geçiş",
+    title: "Gradyanları kendin hesapla",
     lede: "Gerçek bir kayıp: tek bir nöron, karesel hatası ve ağırlığı küçük tutan bir ceza terimi. İleri hesaplamanın değerleri yazılı. Gradyanları sen dolduracaksın; sıra önemlidir.",
     caption:
       "Bir düğümün gradyanı, onu okuyan bütün düğümlerden geri akan katkıların toplamıdır; bu yüzden o düğümlerin hepsi bilinmeden hesaplanamaz. Geri yayılımın kayıptan ağırlıklara doğru ilerlemesinin ve iki düğümün okuduğu w'nin iki katkıyı toplamasının nedeni budur.",
@@ -137,7 +137,7 @@ const copy: typeof en = {
   // 5 ----------------------------------------------------------------------
   cost: {
     kicker: "Neden geri yayılım",
-    title: "Tek geri geçiş, ağırlık başına iki geçişe karşı.",
+    title: "Geri yayılım neden daha az geçiş yapar?",
     lede: "Gradyanı bulmanın daha basit bir yolu var: her ağırlığı biraz değiştir, ağı yeniden çalıştır ve kayıptaki değişime bak. Bu yöntemi geri yayılımla bu tarayıcıda gerçekten yarıştır.",
     caption:
       "İki sütun da aynı gradyanı hesaplar: sayısal yöntem yaklaşık, geri yayılım tam değeri verir. Yarış, iki sonuç birbirine çok yakın olduğu için anlamlıdır. Sayısal yöntem her ağırlık için ağı iki kez çalıştırır, bu yüzden geçiş sayısı ağırlık sayısıyla büyür. Geri yayılım, ağırlık sayısı ne olursa olsun bir ileri ve bir geri geçiş ister. Süreler ve aralarındaki oran senin cihazına bağlıdır; değişmeyen, geçiş sayılarıdır.",
@@ -163,7 +163,7 @@ const copy: typeof en = {
   // 6 ----------------------------------------------------------------------
   depth: {
     kicker: "Nerede bozulur",
-    title: "Ağı uzat, gradyanın nasıl söndüğüne bak.",
+    title: "Katman ekledikçe gradyan nasıl değişir?",
     lede: "Her katmanında tek nöron olan bir zincir. Katman eklemek için son katmanı sağa sürükle ve gradyanın ne kadarının hâlâ başa ulaştığına bak.",
     caption:
       "Her katman gradyanın büyüklüğünü |w × aktivasyon fonksiyonunun eğimi| ile çarpar. Sigmoid'in eğimi en çok dörtte birdir; bu yüzden w = 1 iken on katman gradyanın büyüklüğünü en az altı büyüklük mertebesi küçültür ve ilk katmanların öğrenmesi çok zorlaşır. ReLU'nun eğimi sinyal pozitifken 1'dir, yani katman başına çarpan w olur: gradyan yalnızca w = 1 iken değişmeden geçer, 1'den büyük bir w ise onu büyütür: gradyan patlar.",
@@ -190,7 +190,7 @@ const copy: typeof en = {
   // 7 ----------------------------------------------------------------------
   challenge: {
     kicker: "Hata ayıklama",
-    title: "Birinin geri geçişi yanlış. Nerede olduğunu bul.",
+    title: "Geri geçişteki hatayı bul",
     lede: "Bu sayfadaki üç hesaplama çizgesi; her birinin geri geçişinde bir hata var. Elinde uygulamada kullanılan araç var: gradyan kontrolü.",
     caption:
       "Bir parametreyi kontrol etmek, geri geçişin bulduğu gradyanı, o parametreyi biraz değiştirip kaybı ölçerek bulunan değerle karşılaştırır. Hangi parametrelerin ve nasıl tutmadığı hatanın yerini gösterir. Yanlış bir düğümü seçersen yalnızca hatanın orada olmadığını öğrenirsin.",

@@ -175,8 +175,6 @@ const copy: typeof en = {
     steps: "Adım",
     loss: "Kayıp",
     separation: "Dokular arası / doku içi ortalama uzaklık",
-    kindGuess: "Tüm değerlendirilen parçalar",
-    times: (x: number) => `×${x.toFixed(1).replace(".", ",")}`,
     announceDone: (percent: number) =>
       `Eğitim tamamlandı. Değerlendirilen tüm parçaların %${percent} kadarı doğru adlandırıldı.`,
     caption:

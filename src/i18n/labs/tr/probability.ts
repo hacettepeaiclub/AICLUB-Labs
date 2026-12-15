@@ -78,8 +78,6 @@ const copy: typeof en = {
     won: "arabayı kazandın",
     lost: "arabayı kazanamadın",
     promptPick: "Bir kapı seç.",
-    promptDecide: (opened: number, other: number) =>
-      `Sunucu ${opened}. kapıyı açtı ve arkasından keçi çıktı. İlk seçtiğin kapıda kalmak mı istersin, ${other}. kapıya geçmek mi?`,
     resultLine: (strategy: string, result: string) => `${strategy} dedin, ${result}.`,
     again: "Yeniden oyna",
     announceOpened: (n: number) => `Sunucu ${n}. kapıyı açtı. Arkasından keçi çıktı.`,
@@ -335,7 +333,6 @@ const copy: typeof en = {
       a: "büyük olan ameliyat",
       b: "küçük bir kesi, açık ameliyat yok",
     },
-    stepSmallTitle: "Kolay vakalarla başlayalım",
     stepLargeButton: "Şimdi büyük taşları göster",
     stepOverallButton: "İki grubu topla",
     seenBoth: "İki grupta da aynı tedavinin başarı oranı daha yüksek.",
@@ -507,9 +504,9 @@ const copy: typeof en = {
   recap: {
     lessons: [
       "Monty Hall oyununda kapı değiştirerek kazanma olasılığı 2/3’tür. Bu sonuç, sunucunun her turda keçi göstermesine bağlıdır.",
-      'Bir ipucu hangi sonuçların mümkün kaldığını değiştirir ve hangilerinin kalacağına cümlenin kuruluşu karar verir. "En az biri erkek" ile "ilki erkek" farklı kümeler bırakır.',
-      "Tutma meselesi kişilerle değil çiftlerle ilgilidir. Yirmi üç kişi 253 çift oluşturur; aynı doğum gününün hissedildiğinden çok daha erken gelmesinin nedeni budur.",
-      "Grupları toplamak, gruplar aynı biçimde doldurulmamışsa içlerindeki karşılaştırmayı tersine çevirebilir.",
+      'Bir ipucu, hangi sonuçların mümkün kaldığını değiştirir. "En az biri erkek" ile "ilki erkek" ipuçlarından geriye farklı kümeler kalır.',
+      "Ortak doğum gününde kişi sayısına değil, çift sayısına bak. Yirmi üç kişi 253 çift oluşturur; ortak doğum günü bu yüzden beklenenden daha küçük gruplarda görülür.",
+      "Gruplar farklı oranlarda dolduysa, toplam sonuç grupların içindeki karşılaştırmayı tersine çevirebilir.",
     ],
     footer:
       "Her sonucu kendi varsayımlarıyla değerlendir. Hesaplanan olasılıklar, rastgele denemeler ve fizik simülasyonunun sonuçları birbirinin yerine kullanılmaz. İpucunun veriliş biçimi sonucu değiştiriyorsa bu koşul deneyde ayrıca belirtilir.",

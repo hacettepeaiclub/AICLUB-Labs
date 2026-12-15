@@ -22,13 +22,13 @@ const copy: typeof en = {
   },
 
   cellLabel: (row: number, column: number) => `Ağırlık, satır ${row}, sütun ${column}`,
-  invalidWeight: "Her hücreye bir sayı gerekiyor: 1, -2, 0,5 ya da 1/9 dene.",
+  invalidWeight: "Her hücreye −99 ile 99 arasında bir sayı yaz: 1, -2, 0,5 ya da 1/9 gibi.",
   kernelWord: "Çekirdek",
 
   // 1 ----------------------------------------------------------------------
   slide: {
     title: "Kayan bir pencere",
-    question: "Dokuz ağırlık bir resmin üzerinde kayıyor. Geride ne bırakıyorlar?",
+    question: "Dokuz ağırlıklı bir pencere resmin üzerinde kayar. Her konumda ne hesaplar?",
     input: "Resim",
     kernel: "Çekirdek",
     output: "Çıktı",
@@ -55,9 +55,9 @@ const copy: typeof en = {
 
   // 2 ----------------------------------------------------------------------
   kernels: {
-    kicker: "Dokuz sayı",
-    title: "Ağırlıkları değiştir, çekirdeğin gördüğü değişsin.",
-    lede: "Aynı kayan toplam, bu kez daha büyük bir resimde. Hazır bir çekirdek seç ya da ağırlıkları kendin yaz; sonra resmin üzerine çiz ve çıktıda nelerin belirdiğine bak.",
+    kicker: "Dokuz ağırlık",
+    title: "Ağırlıklar değişince çıktı nasıl değişir?",
+    lede: "Aynı hesap, bu kez daha büyük bir resimde. Hazır bir çekirdek seç ya da ağırlıkları kendin yaz. Resmin üzerine çizip çıktının nasıl değiştiğine de bakabilirsin.",
     input: "Resim",
     output: "Çıktı",
     inputLabel:
@@ -78,13 +78,13 @@ const copy: typeof en = {
       identity: "Ortadaki tek bir 1, altındaki pikseli kopyalar: çıktı resmin kendisidir.",
       blur: "Dokuz tane 1/9, her pikselin komşularıyla ortalamasını alır. Ağırlıkların toplamı 1 olduğu için düz alanlar parlaklığını korur.",
       sharpen:
-        "Pikselin kendisi, artı dört komşusundan ne kadar farklı olduğu. Ağırlıkların toplamı 1 olduğu için düz alanlar olduğu gibi kalır, kenarlar dikleşir.",
+        "Piksele, dört komşusuyla arasındaki farkları ekler. Ağırlıkların toplamı 1 olduğu için düz alanlar değişmez, kenarlar belirginleşir.",
       vertical:
-        "Sağ sütun eksi sol sütun. Parlaklığın soldan sağa değiştiği yerlere yanıt verir; karenin üst ve alt kenarlarında sessiz kalır.",
+        "Sağ sütundan sol sütunu çıkarır. Parlaklığın soldan sağa değiştiği yerlerde 0'dan farklı sonuç verir; karenin üst ve alt kenarlarında, köşeler dışında, sonuç 0'dır.",
       horizontal:
-        "Alt satır eksi üst satır: aynı dedektörün çeyrek tur döndürülmüş hâli. Bu kez yanıt vermediği kenarlar sol ve sağ kenarlardır.",
+        "Alt satırdan üst satırı çıkarır. Dikey kenar dedektörünün çeyrek tur döndürülmüş hâlidir; bu kez sol ve sağ kenarlarda sonuç 0'dır.",
       outline:
-        "Piksel, sekiz komşusunun hepsiyle karşılaştırılır. Ağırlıkların toplamı 0 olduğu için düz olan her şey kaybolur, geriye yalnızca dış hatlar kalır.",
+        "Pikseli sekiz komşusuyla karşılaştırır. Ağırlıkların toplamı 0 olduğu için düz alanlar 0 olur, geriye dış hatlar kalır.",
       custom:
         "Kendi çekirdeğin. Ağırlıkların toplamına bak: düz bir alan tam olarak bu sayıyla çarpılır.",
     },
@@ -104,9 +104,9 @@ const copy: typeof en = {
 
   // 3 ----------------------------------------------------------------------
   shift: {
-    kicker: "Resmin her yerinde",
-    title: "Şekli taşı, yanıt da onunla birlikte taşınır.",
-    lede: "Bu çekirdek, aradığı şeklin kendisi: artının olduğu yerde artı bir, çevresinde eksi bir. Artıyı taşı ve çıktının en büyük olduğu yere bak.",
+    kicker: "Aynı ağırlıklar, her konum",
+    title: "Şekil taşınınca çıktı da taşınır",
+    lede: "Bu çekirdek artı şeklini arar: şeklin üzerinde 1, çevresinde −1 ağırlıkları var. Artıyı taşı ve çıktıdaki en büyük değerin yerine bak.",
     input: "Resim",
     detector: "Çekirdek",
     output: "Çıktı",
@@ -122,7 +122,7 @@ const copy: typeof en = {
     moveLabel: "Artıyı taşı",
     move: { left: "Sola taşı", up: "Yukarı taşı", down: "Aşağı taşı", right: "Sağa taşı" },
     caption:
-      "Yalnızca artıyı içeren bir pencere 9 alır; bu, herhangi bir pencerenin alabileceği en yüksek değerdir. X, blok ve çubuk daha düşük alır. Her konumda aynı 25 ağırlık kullanıldığı için, 5×5 pencereye başka bir şeklin pikselleri girmediği sürece en büyük değer artıyı hücre hücre izler. Artı bir şeklin üzerine gelirse pencere 9'dan az alabilir.",
+      "Pencerede yalnızca artı varsa çıktı 9 olur; bu, olabilecek en yüksek değerdir. X, blok ve çubuk daha düşük değer verir. Her konumda aynı 25 ağırlık kullanıldığı için en büyük değer artıyla birlikte taşınır. Pencereye başka bir şeklin pikselleri girerse değer 9'un altına düşebilir.",
     figures: {
       peak: "En büyük yanıt",
       peakAt: (x: number, y: number) => `sütun ${x}, satır ${y}`,
@@ -137,27 +137,27 @@ const copy: typeof en = {
 
   // 4 ----------------------------------------------------------------------
   size: {
-    kicker: "Pencereleri saymak",
+    kicker: "Çıktı boyutu",
     title: "Çıktı ne kadar büyük?",
-    lede: "Dört sayı belirler: girdi, çekirdek, kenardaki dolgu ve pencerenin her seferinde ne kadar sıçradığını söyleyen adım kaydırma (stride). Bunları değiştir ve pencereleri say.",
+    lede: "Çıktı boyutunu dört sayı belirler: girdi, çekirdek, kenarlara eklenen dolgu ve pencerenin her seferinde kaç hücre ilerlediğini gösteren adım kaydırma (stride). Bunları değiştir ve çıktının boyutuna bak.",
     input: "Girdi ve dolgu",
     output: "Çıktı",
     inputLabel: (n: number, p: number) =>
       `${n} × ${n} hücrelik bir girdi ve çevresinde ${p} hücrelik sıfır dolgusu. Çerçeveli kare, seçilen çıktı hücresinin penceresidir.`,
     outputLabel: (o: number, x: number, y: number) =>
       `Çıktı, ${o} × ${o}. Sütun ${x}, satır ${y} seçili. Bir hücreye tıkla ya da ok tuşlarını kullan.`,
-    noFit: "Çekirdek, dolgulu girdiden büyük: koyacak yer yok, dolayısıyla çıktı da yok.",
+    noFit: "Çekirdek, dolgulu girdiden büyük. Pencere sığmadığı için çıktı yok.",
     leftover: (n: number) =>
       n === 1
         ? "Adım tam bölünmüyor: dolgulu girdinin son satırı ve sütunu hiçbir zaman pencerenin altına girmiyor."
         : `Adım tam bölünmüyor: dolgulu girdinin son ${n} satırı ve sütunu hiçbir zaman pencerenin altına girmiyor.`,
     caption:
-      "Kesikli hücreler sıfır dolgudur. Bir çıktı hücresine tıklayınca onu üreten pencereyi görürsün. Turuncu işaretli hücreler hiç okunmaz: formül aşağı yuvarlar, kütüphaneler de öyle yapar.",
+      "Kesikli hücreler sıfır dolgudur. Bir çıktı hücresine tıklayınca onu üreten pencereyi görürsün. Adım kaydırma tam bölünmezse kenarda kalan hücreler turuncu görünür ve okunmaz. Çekirdek adımdan küçükse pencerelerin arasındaki hücreler de okunmaz.",
     labels: { n: "Girdi n", k: "Çekirdek k", p: "Dolgu p", s: "Adım kaydırma s" },
     figures: {
       output: "Çıktı",
       windows: "Pencere",
-      unreached: "Hiç okunmayan",
+      unreached: "Kenarda okunmayan",
       unreachedHint: "dolgulu girdinin hücresi",
     },
     announce: (o: number) => `Çıktı ${o} × ${o}.`,
@@ -165,20 +165,20 @@ const copy: typeof en = {
 
   // 5 ----------------------------------------------------------------------
   depth: {
-    kicker: "Katman üstüne katman",
-    title: "Küçük pencereler üst üste binince uzağı görür.",
-    lede: "Tek bir 3×3 katman yan yana üç hücre görür. Üstüne bir katman daha koyarsan, onun her hücresi alttaki üç hücrenin gördüğünü görür. En üstte bir hücre seç ve girdiye kadar neye bağlı olduğunu izle.",
+    kicker: "Üst üste katmanlar",
+    title: "Katman ekledikçe alıcı alan genişler",
+    lede: "3×3 çekirdekli bir katmanın her hücresi, yan yana üç girdi hücresine bağlıdır. Üstüne bir katman daha koyunca bu sayı beşe çıkar. En üstten bir hücre seç ve hangi girdilere bağlı olduğuna bak.",
     inputName: "Girdi",
     layerName: (l: number) => `Katman ${l}`,
     diagramLabel: (count: number, chosen: number, top: number, size: number) =>
       `16 girdilik bir satırın üzerinde 3'e 3 çekirdekli ${count} katman. Tepedeki ${top} hücreden ${chosen}. hücre seçili; yan yana ${size} girdiye bağlı. Başka birini seçmek için sol ve sağ ok tuşlarını kullan.`,
     edgeNote:
-      "Bu hücrenin alanının bir kısmı resmin dışında, sıfır dolgusunun üzerinde kalıyor; bu yüzden yanan gerçek girdi sayısı alanın genişliğinden az.",
+      "Bu hücrenin alıcı alanının bir kısmı sıfır dolgusuna denk geliyor; bu yüzden işaretli girdi sayısı alanın genişliğinden az.",
     layersLabel: "Katman",
     stridesLabel: "Her katmanın adım kaydırması",
     strideButton: (l: number, s: number) => `Katman ${l}: adım kaydırma ${s}`,
     caption:
-      "Her katman, en üstün görebildiği alana iki hücre ekler; bu iki hücre, altındaki katmanların adım kaydırmalarının çarpımıyla büyür. Adım kaydırma 1 iken ve her katmanda tek çekirdek varken, iki 3×3 katman 18 ağırlıkla 5×5 görür; tek bir 5×5 çekirdek 25 ağırlık isterdi. Derin ağların küçük çekirdeklerden kurulmasının nedeni budur.",
+      "Her katman alıcı alanı iki hücre genişletir; alttaki katmanlarda adım kaydırma 2 ise bu artış katlanır. Adım kaydırma 1 iken iki 3×3 katman 18 ağırlıkla 5×5 bir alan görür; tek bir 5×5 çekirdek 25 ağırlık ister. Derin ağlarda küçük çekirdeklerin tercih edilmesinin bir nedeni budur.",
     figures: {
       field: "Alıcı alan",
       fieldHint: "en üstteki tek bir hücrenin",
@@ -186,16 +186,16 @@ const copy: typeof en = {
       weightsHint: (count: number) =>
         count === 1 ? "tek bir 3×3 çekirdek" : `${count} tane 3×3 çekirdek`,
       single: "Tek çekirdekle",
-      singleHint: (size: number) => `aynı uzağı görmek için ${size}×${size}`,
+      singleHint: (size: number) => `aynı alan için ${size}×${size}`,
     },
     announce: (size: number) => `Alıcı alan ${size} × ${size}.`,
   },
 
   // 6 ----------------------------------------------------------------------
   learn: {
-    kicker: "Kimse tasarlamıyor",
-    title: "Çekirdeği ağırlıklar kendisi bulsun.",
-    lede: "Bu resmin üzerinde gizli bir çekirdek çalıştırıldı; çıktısını görüyorsun, ağırlıklarını görmüyorsun. Dokuz rastgele sayıdan başla ve aradaki farkı gradient descent kapatsın.",
+    kicker: "Eğitimle bulunan ağırlıklar",
+    title: "Çekirdek örneklerden öğrenilir",
+    lede: "Hedef, resme gizli bir çekirdek uygulanarak elde edildi. Dokuz rastgele ağırlıkla başla; gradient descent, çıktıyı hedefe yaklaştıracak biçimde ağırlıkları değiştirir.",
     input: "Resim",
     goal: "Hedef",
     current: "Şimdiki",
@@ -211,7 +211,7 @@ const copy: typeof en = {
     curve: "Kayıp, log ölçek",
     curveLabel: "Her adımdan sonraki kayıp, logaritmik ölçekte.",
     found: (steps: number) =>
-      `${steps} adımda buldu. Ağırlıklar artık gösterilen hassasiyette gizli çekirdekle aynı: kenarın ne olduğunu onlara kimse söylemedi.`,
+      `${steps} adımda bulundu. Ağırlıklar, gösterilen hassasiyette gizli çekirdekle aynı. Eğitimde çekirdeğin kendisi değil, yalnızca resim ve hedef çıktı kullanıldı.`,
     ready: "Dokuz rastgele ağırlık. “Eğit” düğmesine bas ve ağırlıkların nasıl değiştiğine bak.",
     searching: "Her adım, dokuz ağırlığın hepsini hatanın gradyanının tersi yönünde kaydırır.",
     train: "Eğit",
@@ -223,7 +223,7 @@ const copy: typeof en = {
     reveal: "Gizli çekirdeği şimdi göster",
     secondaryLabel: "Başka bir gizli çekirdek seç",
     caption:
-      "Bu resimde hata, tek bir dibi olan bir çanaktır ve gizli çekirdek o diptedir; lab güvenli bir adım boyu seçtiği için gradient descent rastgele başlangıçlardan bu dibe yaklaşır. Kayıp çok küçüldüğünde (10⁻¹⁰'un altında) durur; en çok 3.000 adım atar. Ağların girdileriyle yaptığı gibi, önce resmin ortalama parlaklığı çıkarılır; bu, uyumun nerede biteceğini değil, ne kadar hızlı ilerleyeceğini değiştirir.",
+      "Bu resimde kaybın tek bir minimumu vardır ve gizli çekirdek oradadır. Gradient descent bu yüzden farklı rastgele başlangıçlardan aynı çekirdeğe yaklaşır. Eğitim, kayıp 10⁻¹⁰'un altına inince ya da 3.000 adımda durur. Hesaptan önce resmin ortalama parlaklığı çıkarılır; bu, sonucu değil hızı değiştirir.",
     figures: { steps: "Adım", loss: "Kayıp" },
     announceDone: (steps: number) =>
       `${steps} adımda gizli çekirdeğe gösterilen hassasiyette ulaşıldı.`,
@@ -231,15 +231,15 @@ const copy: typeof en = {
 
   // 7 ----------------------------------------------------------------------
   challenge: {
-    kicker: "Sıra sende",
-    title: "Elle bulunacak üç çekirdek.",
-    lede: "Her görev bir cevap değil, bir davranış ister. Bu davranışı gösteren her çekirdek geçer.",
+    kicker: "Görevler",
+    title: "Çekirdekle üç görev",
+    lede: "Her görevde çıktının sağlaması gereken bir koşul var. Koşulu sağlayan her çekirdek kabul edilir.",
     pickLabel: "Görev",
     yours: "Çıktın",
     reset: "İlerlememi sıfırla",
     solvedLabel: "Çözülen",
     caption:
-      "Her değerlendirme, çekirdeğini gösterilen resimlerin üzerinde, sayfanın geri kalanıyla aynı aritmetikle çalıştırır. Cevap anahtarı yok.",
+      "Çekirdeğin, gösterilen resimlere uygulanır ve çıktının koşulu sağlayıp sağlamadığına bakılır.",
     announce: (solved: number, total: number) => `${total} görevden ${solved} tanesi çözüldü.`,
     shift: {
       tab: "Kaydır",
@@ -247,14 +247,15 @@ const copy: typeof en = {
       hint: "Çıktı girdiyle aynı boyutta kalır: en sağdaki sütun resmin dışına çıkar ve soldan açılan sütun sıfırla dolar.",
       input: "Resim",
       goal: "Hedef",
-      solved: "Çözüldü. Solda tek bir 1: her çıktı solundaki pikseli okur ve bu, resmi sağa taşır.",
+      solved:
+        "Çözüldü. Soldaki 1 sayesinde her çıktı hücresi, solundaki pikselin değerini alır; böylece resim sağa kayar.",
       notYet: "Henüz değil: çıktın hedefle eşleşmiyor.",
       mirrored:
-        "Bu, resmi sola taşıdı. Bir evrişim katmanı çekirdeği ters çevirmeden, yazıldığı gibi yerleştirir (matematikte buna çapraz korelasyon denir); bu yüzden 1'in öbür tarafa gitmesi gerekiyor.",
+        "Resim sola kaydı. Evrişim katmanı çekirdeği ters çevirmeden uygular (matematikte buna çapraz korelasyon denir). 1'i karşı tarafa yaz.",
     },
     flat: {
       tab: "Düz",
-      task: "Düz olan her alanı 0 yap, ama karenin kenarına yine de yanıt ver.",
+      task: "Düz alanlarda çıktı 0 olsun, karenin kenarında ise 0'dan farklı olsun.",
       hint: "Düz bir alanın hangi sayıyla çarpıldığını düşün.",
       input: "Resim",
       rules: {
@@ -262,12 +263,12 @@ const copy: typeof en = {
         edgeSeen: "Kenarda bir yerde 0'dan farklı",
       },
       solved:
-        "Çözüldü. Ağırlıklarının toplamı sıfır; bu yüzden düzlük birbirini götürür ve geriye yalnızca değişim kalır. Her kenar dedektörünün bu özelliği vardır.",
+        "Çözüldü. Ağırlıkların toplamı sıfır; bu yüzden düz alanlarda çarpımlar birbirini götürür. Kenar dedektörlerinin ortak özelliği budur.",
       notYet: "Henüz değil: iki koşula bak.",
     },
     vertical: {
       tab: "Dikey",
-      task: "Dikey bir çizgiye yanıt ver, yatay olana hiç verme.",
+      task: "Dikey çizgide çıktı 0'ın üstüne çıksın, yatay çizgide hiç çıkmasın.",
       hint: "Dikey çizgide bir yerde 0'ın üstünde, yatay çizgide hiçbir yerde 0'ın üstünde değil.",
       vertical: "Dikey çizgi",
       horizontal: "Yatay çizgi",
@@ -278,60 +279,61 @@ const copy: typeof en = {
         silent: "Yatay çizgide hiçbir yerde 0'ın üstünde değil",
       },
       solved:
-        "Çözüldü. Bu iki deneme resminde çekirdeğin dikey çizgide 0'ın üstünde bir yanıt verdi, yatay çizgide hiçbir yerde 0'ın üstüne çıkmadı. Bu, iki koşulu bu resimlerde sağladığını gösterir; her durumda tek bir yöne duyarlı olduğunu kanıtlamaz.",
+        "Çözüldü. Çekirdeğinin en az bir sütununun toplamı 0'dan büyük, hiçbir satırının toplamı 0'dan büyük değil. Sonuç bu iki resim için geçerlidir.",
       notYet: "Henüz değil: iki koşula bak.",
     },
   },
 
   recap: {
     lessons: [
-      "Evrişim, küçük bir çekirdeği girdinin üzerinde kaydırır; her çıktı, altındaki piksellerin ağırlıklı toplamıdır",
-      "Neyin bulunacağını ağırlıklar belirler: aynı aritmetik bulanıklaştırır, keskinleştirir ya da kenarları bulur",
-      "Düz bir parçada çıktı, parlaklık çarpı ağırlıkların toplamıdır; bu yüzden kenar dedektörlerinin toplamı sıfırdır",
-      "Her konumda aynı ağırlıkların kullanılması, bir desenin nerede olursa olsun, çok daha az ağırlıkla bulunması demektir",
-      "Çekirdek dolgulu girdiye sığıyorsa çıktı boyutu ⌊(n + 2p − k)/s⌋ + 1'dir: dolgu boyutu artırır, adım kaydırma küçültür",
-      "Üst üste konmuş küçük çekirdekler uzağı görür: her katman alıcı alanı genişletir",
-      "Çekirdekler elle tasarlanmaz: gradient descent onları örneklerden bulur",
+      "Evrişim, küçük bir çekirdeği girdinin üzerinde kaydırır; her çıktı, pencerenin altındaki piksellerin ağırlıklı toplamıdır.",
+      "Çıktıda neyin belireceğini ağırlıklar belirler: aynı hesap bulanıklaştırabilir, keskinleştirebilir ya da kenarları bulabilir.",
+      "Düz bir alanda çıktı, parlaklık ile ağırlıkların toplamının çarpımıdır; bu yüzden kenar dedektörlerinin ağırlık toplamı sıfırdır.",
+      "Her konumda aynı ağırlıklar kullanılır; bu sayede bir örüntü resmin neresinde olursa olsun az sayıda ağırlıkla bulunur.",
+      "Çekirdek dolgulu girdiye sığıyorsa çıktı boyutu ⌊(n + 2p − k)/s⌋ + 1'dir: dolgu boyutu artırır, adım kaydırma küçültür.",
+      "Katmanlar üst üste eklendikçe alıcı alan genişler.",
+      "Evrişimli ağlarda çekirdekler elle yazılmaz, eğitim sırasında örneklerden öğrenilir.",
     ],
     footer:
-      "Evrişimli ağlar, 1989'da el yazısı posta kodlarını okuyan ağdan fotoğrafları tanıyan modellere kadar, tam olarak bu toplamın katmanlarından oluşur; yalnızca kanal ve çekirdek sayısı çok daha fazladır.",
+      "1989'da el yazısı posta kodlarını okuyan ağdan bugünkü fotoğraf tanıma modellerine kadar evrişimli ağların temelinde bu hesap vardır. Gerçek ağlarda çok daha fazla kanal ve çekirdek, katmanların arasında da doğrusal olmayan işlemler bulunur.",
   },
 
   // The guided tours, one per experiment (components/lab/guide/tours.ts).
   tour: {
     intro:
-      "Dokuz ağırlık küçük bir resmin üzerinde kayar ve geride yeni bir resim bırakır. Pencereyi her seferinde bir hücre ilerletirsin.",
+      "Dokuz ağırlıklı bir pencere küçük bir resmin üzerinde kayar ve yeni bir resim üretir. Pencereyi birer hücre ilerletirsin.",
     stages: {
       slide: {
         picture:
-          "Solda T harfinin 9×9'luk resmi ve üzerinde 3×3'lük pencere. Ortada dokuz ağırlık. Sağda ağırlıkların geride bıraktığı çıktı.",
+          "Solda T harfinin 9×9'luk resmi ve 3×3'lük pencere, ortada dokuz ağırlık, sağda çıktı var.",
         step: "Her basışta pencere bir hücre kayar ve çıktının bir hücresi hesaplanır.",
         cell: "O hücre dokuz çarpımın toplamı: her ağırlık, altındaki pikselle çarpılır. Toplamın tamamı yukarıda yazıyor.",
         fill: "Kalanını tek seferde doldur. Sonra resimdeki piksellere tıklayıp açıp kapat; çıktı da onlarla değişir.",
       },
       kernels: {
-        picture: "Soldaki resmin üzerine çiz; sağda çekirdeğin ondan neyi yakaladığı görünür.",
+        picture: "Soldaki resmin üzerine çiz; sağdaki çıktı da değişir.",
         preset: "Başka bir çekirdek seç; çıktı yeniden hesaplanır.",
         type: "Ya da çekirdeğe kendi ağırlıklarını yaz. Tur ilk hücreye 2 yazdı.",
         sum: "Ağırlıkların toplamı, düz bir bölgenin çarpıldığı sayıdır. Kenar dedektörlerinin toplamı sıfırdır.",
       },
       shift: {
-        shapes: "Bir artı işareti ve üç yanıltıcı şekil. Çekirdek, aradığı şeklin kendisidir.",
+        shapes: "Resimde bir artı ve üç başka şekil var. Çekirdek artıyı arar.",
         move: "Artıyı bu oklarla taşı. Tur onu bir hücre sağa taşıdı.",
-        peak: "5×5 pencereye başka bir şeklin pikselleri girmediği sürece en büyük çıktı da onunla birlikte hücre hücre kaydı; çünkü her konumda aynı ağırlıklar kullanılıyor.",
+        peak: "En büyük değer de artıyla birlikte bir hücre kaydı, çünkü her konumda aynı ağırlıklar kullanılıyor.",
       },
       size: {
         grid: "Kesikli dolgusuyla girdi ve çıktı. Bir çıktı hücresine tıklayınca onu üreten pencere görünür.",
         stride:
-          "Dört kaydırıcı: girdi, çekirdek, dolgu ve adım kaydırma. Tur, pencerenin daha uzağa sıçramasını sağladı.",
-        count: "Çıktı küçüldü. Turuncu işaretli hücreler hiç okunmaz: formül aşağı yuvarlar.",
+          "Dört kaydırıcı: girdi, çekirdek, dolgu ve adım kaydırma. Tur, adım kaydırmayı artırdı.",
+        count:
+          "Adım kaydırma artınca çıktı küçülür. Adım tam bölünmezse kenarda kalan hücreler turuncu görünür.",
       },
       depth: {
         stack:
-          "Üst üste 3×3'lük katmanlar. En üstten bir hücre seç ve girdiye kadar neyi gördüğünü izle.",
+          "Üst üste 3×3'lük katmanlar. En üstten bir hücre seç ve hangi girdilere bağlı olduğuna bak.",
         layers: "Bu kaydırıcıyla katman ekle. Tur hepsini ekledi.",
         field:
-          "Her katman en üstün gördüğü alanı genişletir, hem de tek bir büyük çekirdeğin gerektireceğinden daha az ağırlıkla.",
+          "Katman ekledikçe alıcı alan genişler. Aynı alanı tek bir büyük çekirdekle görmek daha çok ağırlık ister.",
       },
       learn: {
         panels:
@@ -340,9 +342,9 @@ const copy: typeof en = {
         loss: "Atılan adımlar ve kayıp. Kayıp çok küçüldüğünde ağırlıklar, gösterilen hassasiyette gizli çekirdekle aynı olur.",
       },
       challenge: {
-        pick: "Elle kurman gereken üç davranış. Buradan birini seç.",
+        pick: "Üç görev var. Buradan birini seç.",
         type: "Çekirdeğe ağırlık yaz; her değişiklik resimler üzerinde denenir. Tur 1 yazdı.",
-        solved: "Doğru davranan her çekirdek geçer. Cevap anahtarı yok.",
+        solved: "Koşulu sağlayan her çekirdek kabul edilir.",
       },
     },
   },
@@ -355,9 +357,9 @@ const copy: typeof en = {
       size: "Dolgu, adım kaydırma ve çıktı boyutu",
     },
     notes: {
-      "ng-edge": "3×3'lük bir kenar çekirdeğinin resim üzerinde toplam toplam kaydırılması.",
+      "ng-edge": "3×3'lük bir kenar çekirdeğinin resim üzerinde adım adım uygulanması.",
       "sq-cnn": "Resim sınıflandıran bir ağda çekirdeklerin yeri.",
-      "ng-why-conv": "Parametre paylaşımı ve neden bu kadar az ağırlık gerektirdiği.",
+      "ng-why-conv": "Parametre paylaşımı ve ağırlık sayısını neden azalttığı.",
       "cs231n-conv": "Katmanın tamamı: paylaşım, alıcı alan, derinlik.",
       "ng-padding": "Dolgu ve lab'ın kullandığı çıktı boyutu formülü.",
       "ng-stride": "Adım kaydırma ve aşağı yuvarlama.",

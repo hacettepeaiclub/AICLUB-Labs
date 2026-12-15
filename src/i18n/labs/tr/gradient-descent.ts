@@ -26,7 +26,6 @@ const copy: typeof en = {
     curvatureValue: (value: string) => `Koşul sayısı ${value}`,
     optimizer: "Yöntem",
     resetPoint: "Başlangıç noktasına dön",
-    aboutThisSurface: "Bu yüzey hakkında",
     stepSizeAndScale: "Adım boyu",
   },
 

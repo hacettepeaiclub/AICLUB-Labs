@@ -249,7 +249,7 @@ export const journeys: Record<string, { en: Journey; tr: Journey }> = {
       "On a flat patch every input has the same value, so the weighted sum is brightness times the sum of the weights. This is why a zero-sum edge filter suppresses flat regions.",
     ],
     tr: [
-      "Kayan pencereyi, çıktıda ortaya çıkardığı örüntüyle ilişkilendir.",
+      "Çekirdeğin ağırlıklarının çıktıyı nasıl belirlediğini gör.",
       "“Bir adım kaydır” düğmesiyle çekirdeği resim üzerinde ilerlet ve tek bir çıktı hücresinin hesabına bak.",
       "Gördüğün her çıktı değerini, onu oluşturan dokuz çarpımla eşleştir.",
       "Bir çekirdeğin ağırlıklarının toplamı sıfır. Tamamen düz bir bölgenin içinde çıktı ne olur?",

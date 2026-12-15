@@ -77,20 +77,7 @@ const copy = {
       "An inversion is a pair in the wrong order. This insertion sort shifts once for every inversion in the array it was given, so one value far from home can cost more than several small mistakes. Moves counts those shifts plus the one write that lands each relocated value, which is why it sits a little above Disorder.",
   },
   challenge: {
-    architecture: "Architecture",
-    neuronsUsed: "Neurons used",
-    testAccuracy: "Test accuracy",
     target: "Target",
-    objectiveLine: (accuracy: string) =>
-      `Reach ${accuracy} test accuracy on the spiral: using as few hidden neurons as you can.`,
-    solvedNote: "Solved. Now take a neuron away and try again.",
-    noBest: "Nothing yet. Start with plenty of neurons, then take them away until it breaks.",
-    bestLine: (neurons: number, accuracy: string, epoch: number) =>
-      `Best: ${neurons} hidden neurons, at ${accuracy} after ${epoch.toLocaleString("en-US")} epochs.`,
-    canvasLabel: (neurons: number, accuracy: string, epoch: number) =>
-      `Spiral challenge: ${neurons} hidden neurons, ${accuracy} test accuracy after ${epoch} epochs.`,
-    announceSolved: (neurons: number, accuracy: string) =>
-      `Solved with ${neurons} hidden neurons at ${accuracy} test accuracy.`,
     kicker: "The challenge",
     title: "Cheaper depends on what you count.",
     lede: "Three fixed arrays, three budgets, and the budget is not always about the same number.",
@@ -105,8 +92,6 @@ const copy = {
     editsUsed: (used: number, max: number) => `${used} of ${max} edits used.`,
     finished: (comparisons: number, moves: number) =>
       `Finished with ${comparisons} comparisons and ${moves} moves.`,
-    budgetValue: (budget: number, unit: string) => `${budget} ${unit}`,
-    editsLeft: (used: number, max: number) => `${used} of ${max} edits used`,
     units: { comparisons: "comparisons", moves: "moves" },
     puzzles: {
       "which-one-cares": {

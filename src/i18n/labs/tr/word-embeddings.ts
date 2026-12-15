@@ -28,7 +28,6 @@ const copy: typeof en = {
 
   explore: {
     title: "Kelime haritası",
-    neighboursTitle: "En yakın kelimeler",
     announce: (word: string, gloss: string) => `${word} seçildi, ${gloss}.`,
     selectedLabel: "Seçili",
     nearestLabel: "En yakın (kosinüs benzerliği)",

@@ -26,7 +26,6 @@ const copy = {
     curvatureValue: (value: string) => `Condition number ${value}`,
     optimizer: "Optimizer",
     resetPoint: "Recentre",
-    aboutThisSurface: "About this surface",
     stepSizeAndScale: "Step size",
   },
 
