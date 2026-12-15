@@ -9,13 +9,15 @@ const copy = {
   honesty:
     "A small BPE tokenizer trained for this lab on a few kilobytes of text, not the tokenizer any GPT model uses.",
   nothingToTokenize: "Nothing to tokenize yet.",
+  /** How the strip reads whitespace aloud. */
+  spoken: { space: "space", newline: "newline", tab: "tab" },
   stripSummary: (label: string, count: number, list: string) =>
     `${label}. ${count} tokens: ${list}`,
 
   guess: {
     sectionLabel: "Guess the cuts",
     heading: "Where do you think this gets cut?",
-    lede: "A language model never sees this sentence as letters, and never quite sees it as words either. Before we say what it does see: mark the places you think it breaks the sentence apart. Then reveal.",
+    lede: "Language models usually read text neither letter by letter nor word by word, but in pieces. Before we say which pieces: mark the places you think this sentence is broken apart. Then reveal.",
     stripLabel: (sentence: string) =>
       `The sentence “${sentence}”. Mark where you think it gets cut. Use left and right arrows to move, space to place or remove a cut.`,
     cellLabel: (character: string, position: number) =>
@@ -34,7 +36,9 @@ const copy = {
     resultOne: (matched: boolean) =>
       `You marked 1 cut, and it ${matched ? "is" : "is not"} one of them.`,
     resultMany: (guessed: number, matched: number) =>
-      `You marked ${guessed} cuts, and ${matched} ${matched === 1 ? "of them is" : "of them are"} real.`,
+      guessed === 0
+        ? "You marked no cuts."
+        : `You marked ${guessed} cuts, and ${matched} ${matched === 1 ? "of them is" : "of them are"} real.`,
     resultTail: (actual: number, tokens: number) =>
       `It made ${actual} cuts in all, leaving ${tokens} pieces.`,
     explain:
@@ -76,11 +80,9 @@ const copy = {
   train: {
     kicker: "Where the pieces come from",
     title: "Nobody chose those pieces.",
-    lede: "They were counted. Here is a corpus small enough to watch: press Merge and the commonest neighbouring pair in it fuses into one piece, everywhere it occurs. Then the counting starts again.",
+    lede: "They were counted. Here is a corpus small enough to watch: press Step and the commonest neighbouring pair in it fuses into one piece, everywhere it occurs. Then the counting starts again.",
     corpusLabel: "The corpus it is reading",
-    mergeNext: "Merge next pair",
     trainAll: "Train all",
-    training: "Training…",
     untouched: (base: number, tokens: number) =>
       `Right now every piece is a single character: ${base} of them, and the corpus costs ${tokens} tokens. Merge the commonest pair and watch what happens.`,
     merged: (
@@ -122,7 +124,7 @@ const copy = {
       `Training the tokenizer… ${done} of ${total} merges.`,
     ready: "The tokenizer has finished training. Drag the merges slider.",
     explain:
-      "At zero merges every character is its own token, because the tokenizer knows nothing but letters. Drag right and watch “·ev · ler · imiz · den” become “·ev · lerimiz · den” and then “·evlerimiz · den”. Those pieces are Turkish suffixes, and nothing in the algorithm knows what a suffix is: they are simply the neighbours that kept turning up together.",
+      "At zero merges every character is its own token, because the tokenizer knows nothing but letters. Drag right and watch “·ev · ler · imiz · den” become “·ev · lerimiz · den” and then “·evlerimiz · den”. Here “ev” is the root, and “ler”, “imiz” and “den” are Turkish suffixes. Nothing in the algorithm knows what a root or a suffix is: they are simply the neighbours that kept turning up together.",
     jumpTo: "Jump to",
   },
 
@@ -138,7 +140,7 @@ const copy = {
     englishCorpus: "a few kilobytes of English prose",
     turkishCorpus: "a few kilobytes of Turkish prose",
     tokens: "tokens",
-    cheaper: "Cheaper here: this is a language it has read.",
+    cheaper: "Cheaper here.",
     ratio: (ratio: string) =>
       `Same characters, same algorithm, same number of merges, and one of them costs ${ratio}× what the other does. The difference is entirely in what each one was given to read.`,
     sampleLoaded: (label: string, words: number, characters: number) =>
@@ -160,22 +162,8 @@ const copy = {
   },
 
   challenge: {
-    architecture: "Architecture",
-    neuronsUsed: "Neurons used",
-    testAccuracy: "Test accuracy",
-    target: "Target",
-    objectiveLine: (accuracy: string) =>
-      `Reach ${accuracy} test accuracy on the spiral: using as few hidden neurons as you can.`,
-    solvedNote: "Solved. Now take a neuron away and try again.",
-    noBest: "Nothing yet. Start with plenty of neurons, then take them away until it breaks.",
-    bestLine: (neurons: number, accuracy: string, epoch: number) =>
-      `Best: ${neurons} hidden neurons, at ${accuracy} after ${epoch.toLocaleString("en-US")} epochs.`,
-    canvasLabel: (neurons: number, accuracy: string, epoch: number) =>
-      `Spiral challenge: ${neurons} hidden neurons, ${accuracy} test accuracy after ${epoch} epochs.`,
-    announceSolved: (neurons: number, accuracy: string) =>
-      `Solved with ${neurons} hidden neurons at ${accuracy} test accuracy.`,
     kicker: "The challenge",
-    title: "One budget. Two ways to miss it.",
+    title: "Two puzzles, two token budgets.",
     lede: "In the first puzzle the tokenizer is fixed and the sentence is yours. In the second the sentence is fixed and the tokenizer is yours. Only one of them can be solved by trying harder.",
     budgetBadge: (budget: number) => `budget ${budget} tokens`,
     rewriteLabel: "Rewrite it",
@@ -198,14 +186,14 @@ const copy = {
         brief:
           "Keep every one of the required words, and get the same sentence under the budget. You may change anything else about how it is written.",
         lesson:
-          "Nothing about the meaning changed. Capitals are pieces the tokenizer never learned, and a doubled space is a token of its own.",
+          "Lower case and single spaces take it from 67 tokens to 17, because here every capital and every extra space is a token of its own. Getting inside the budget also means dropping words that are not required.",
       },
       "feed-it-the-right-words": {
         title: "Feed it the right words",
         brief:
           "This sentence cannot be edited. Choose what the tokenizer read, and how long it trained, until the sentence fits the budget.",
         lesson:
-          "Training the English tokenizer harder never got there. It is not about effort: a tokenizer can only be cheap in a language it has actually read.",
+          "Even with every merge learned, the English tokenizer splits this sentence into 29 tokens. The one trained on Turkish fits the budget. For this sentence, what decides it is the training text.",
       },
     },
     verdict: {
@@ -231,7 +219,7 @@ const copy = {
       "How many merges it has learned decides what counts as one token, and the gains arrive early",
       "A leading space belongs to the word after it, so spacing and capitals have a price",
       "The same sentence costs wildly different amounts depending on what the tokenizer was trained on",
-      "Turkish suffixes become single tokens only for a tokenizer that has actually read Turkish",
+      "The suffixes “ler”, “imiz” and “den” became single tokens in the tokenizer trained on Turkish; the one trained on English splits them into smaller pieces",
     ],
     footer:
       "Real models are trained this way too, on far more text and on raw bytes rather than characters, which is why a language that is scarce in the training data stays expensive to write in, long after the model has learned to speak it.",
@@ -249,7 +237,7 @@ const copy = {
       },
       train: {
         corpus: "A corpus small enough to read. Right now every piece is a single character.",
-        merge: "Merge: the commonest neighbouring pair fuses into one piece, everywhere it occurs.",
+        merge: "Step: the commonest neighbouring pair fuses into one piece, everywhere it occurs.",
         figures: "Merges so far, the size of the vocabulary, and what the corpus costs in tokens.",
         all: "Or train it all the way at once.",
       },
@@ -265,7 +253,7 @@ const copy = {
         bill: "What the same text costs each of them. Each is cheap at what it has read.",
       },
       challenge: {
-        puzzle: "Two puzzles, one budget. Pick the puzzle above.",
+        puzzle: "Two puzzles, each with its own budget. Pick the puzzle above.",
         verdict: "The verdict updates as you work: tokens used against the budget.",
         figures: "Tokens and budget. Only one of the two puzzles can be solved by trying harder.",
       },

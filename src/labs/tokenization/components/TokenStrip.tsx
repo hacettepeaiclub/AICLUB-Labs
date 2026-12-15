@@ -26,8 +26,12 @@ function visible(text: string): ReactNode {
 }
 
 /** What a token reads as out loud, for the strip's text alternative. */
-const spoken = (text: string): string =>
-  text.replace(/\n/g, "newline").replace(/\t/g, "tab").replace(/ /g, "space ").trim() || "space";
+const spoken = (text: string, words: { space: string; newline: string; tab: string }): string =>
+  text
+    .replace(/ /g, `${words.space} `)
+    .replace(/\n/g, words.newline)
+    .replace(/\t/g, words.tab)
+    .trim() || words.space;
 
 export interface TokenStripProps {
   tokens: readonly Token[];
@@ -55,7 +59,7 @@ export interface TokenStripProps {
  */
 export function TokenStrip({ tokens, label, muted, size = "md", className }: TokenStripProps) {
   const copy = useLabCopy("tokenization");
-  const summary = tokens.map((token) => spoken(token.text)).join(" / ");
+  const summary = tokens.map((token) => spoken(token.text, copy.spoken)).join(" / ");
 
   return (
     <div

@@ -185,7 +185,7 @@ export const journeys: Record<string, { en: Journey; tr: Journey }> = {
     tr: [
       "Tokenizer'ın okuduğu derlemin, öğrendiği parçaları nasıl belirlediğini gör.",
       "İlk cümlenin nerelerden kesileceğini işaretle, sonra “Sonucu göster” düğmesine bas.",
-      "“Sıradaki çifti birleştir” ile sık bir çiftin tek bir tokene dönüşmesine bak.",
+      "“Adımla” düğmesine bas ve sık geçen bir çiftin tek tokene dönüşmesine bak.",
       "Bir ifade A tokenizer'ında az token tutuyor. B'de de az tutmak zorunda mı?",
       "Hayır: iki tokenizer'ın derlemleri ve öğrendiği birleştirmeler farklı olabilir.",
       "Evet: her kelime her zaman tek bir tokendir.",
