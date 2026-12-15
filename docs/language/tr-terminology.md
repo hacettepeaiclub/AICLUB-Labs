@@ -220,9 +220,12 @@ proje sahibi tarafından onaylandı.
 
 ## Sitenin diğer terimleri
 
-Aşağıdakiler önceki editoryal geçişten (`docs/EDITORIAL.md`) gelir. Kaynak
-incelemesi bu yöntemle henüz yapılmadı; ilgili lab ele alındığında her madde
-yukarıdaki biçimde yeniden yazılacak.
+Bu tablo önceki editoryal geçişten (`docs/EDITORIAL.md`) gelir ve hızlı
+başvuru içindir. Terimlerin ayrıntıları aşağıdaki lab bölümlerindedir; tablo
+ile bir bölüm ayrışırsa o lab için bölüm geçerlidir. "Kayıp" ve "ağırlık"
+terimlerinin henüz kendi maddesi yok. Kaynak olarak yalnızca bu tabloyu
+gösteren maddelerin (örneğin derlem) Türkçe kaynak incelemesi de henüz
+yapılmadı.
 
 | Kavram | Terim | Not |
 | --- | --- | --- |
