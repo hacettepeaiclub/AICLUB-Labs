@@ -40,7 +40,7 @@ const copy: typeof en = {
     rotateNote:
       "Döndürme matrisi, ekseni dışındaki her yönü çevirir. Ekseni yerinde bırakır ve 1 ile çarpar, yani uzunluğunu da değiştirmez. Diğer iki özdeğeri karmaşık sayıdır; uzayda bunları gösteren bir yön yoktur.",
     caption:
-      "Sıfırdan farklı bir u için Au = λu ise u bir özvektördür: matris u'yu yalnızca λ sayısıyla çarpar. λ özdeğerdir; 1'den büyükse u uzar, 0 ile 1 arasındaysa kısalır, negatifse yönü ters döner ama doğrultusu aynı kalır. Buradaki dört matristen simetrik olan ile simetrik olmayan, doğrultusunu korudukları üç ayrı doğru verir; kayma matrisi iki, döndürme matrisi yalnızca eksenini verir.",
+      "Sıfırdan farklı bir u için Au = λu ise u bir özvektördür: matris u'yu yalnızca λ sayısıyla çarpar. λ özdeğerdir; 1'den büyükse u uzar, 0 ile 1 arasındaysa kısalır, negatifse yönü ters döner ama doğrultusu aynı kalır. Buradaki dört matristen simetrik olan ile simetrik olmayan, doğrultusunu korudukları üç ayrı doğru verir; kayma (shear) matrisi iki, döndürme matrisi yalnızca eksenini verir.",
     matrixEntries: (r1: string, r2: string, r3: string) =>
       `Matris, satır satır: ${r1}; ${r2}; ${r3}.`,
   },

@@ -203,6 +203,7 @@ const copy: typeof en = {
     slope: "eğim",
     nextStep: "sonraki ağırlık",
     steps: "adım",
+    placeHint: "Ağırlığı değiştirmek için eğride başka bir yere tıkla.",
     curveLabel: (w: string, l: string, s: string) =>
       `Kayıp eğrisi; top ${w} ağırlığında, kayıp ${l}, eğim ${s}.`,
   },

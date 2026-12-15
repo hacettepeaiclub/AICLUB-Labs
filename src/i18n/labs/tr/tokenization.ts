@@ -12,7 +12,7 @@ const copy: typeof en = {
   sources: {
     title: "Kaynaklar",
     subwordBpe:
-      "Bayt çifti kodlamasını (BPE) bir alt sözcük bölütleme yöntemi olarak savunur. Buradaki sözlük bu lab'ın kendi küçük derlemi üzerinde eğitildi; herhangi bir üretim modelinin tokenizer'ı değildir.",
+      "Bayt çifti kodlamasını (BPE) bir alt kelime bölütleme yöntemi olarak savunur. Buradaki sözlük bu lab'ın kendi küçük derlemi üzerinde eğitildi; herhangi bir üretim modelinin tokenizer'ı değildir.",
   },
   honesty:
     "Bu lab için birkaç kilobaytlık metinle eğitilmiş küçük bir BPE tokenizer; herhangi bir GPT modelinin kullandığı tokenizer değildir.",
@@ -282,7 +282,7 @@ const copy: typeof en = {
       "cp-glitch": "Bir tokenizer'ın öğrendiği tuhaf tokenler ve bunların modele etkisi.",
       "petrov-unfair": "Aynı metin dillere göre çok farklı sayıda token tutar.",
       "slp-tokens":
-        "Ücretsiz taslak bölüm Unicode'u, alt sözcükleri ve BPE'yi anlatır. Türkçe örneklerinden yararlanarak token ile kelimenin neden farklı olduğunu incele. PDF, İngilizce.",
+        "Ücretsiz taslak bölüm Unicode'u, alt kelimeleri ve BPE'yi anlatır. Türkçe örneklerinden yararlanarak token ile kelimenin neden farklı olduğunu incele. PDF, İngilizce.",
     },
   },
 };

@@ -2,6 +2,7 @@ import { useId } from "react";
 import { Figure, Stage } from "@/components/lab";
 import { useLabCopy } from "@/i18n/labs";
 import { useDebouncedValue } from "@/hooks";
+import { useFormat } from "@/lib/useFormat";
 import { HASH_BITS } from "../hashUtils";
 import { BitGrid } from "./BitGrid";
 import { DigestPanel } from "./DigestPanel";
@@ -55,7 +56,7 @@ export function AvalancheStage({
   const t = useLabCopy("cryptographic-hashing");
   const helpId = useId();
   const settled = useDebouncedValue(changedCount);
-  const percent = Math.round((changedCount / HASH_BITS) * 100);
+  const { formatPercent } = useFormat();
   const settledPercent = Math.round((settled / HASH_BITS) * 100);
 
   return (
@@ -139,7 +140,7 @@ export function AvalancheStage({
           />
           <Figure
             label={t.figures.percentChanged}
-            value={prev ? `${percent}%` : "—"}
+            value={prev ? formatPercent(changedCount / HASH_BITS) : "—"}
             hint={t.figures.expectedHalf}
           />
           <Figure

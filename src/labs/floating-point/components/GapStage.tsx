@@ -235,7 +235,7 @@ export function GapStage() {
             setPower(p);
           }}
           format={(p) => decimal(shortest(atPower(p)))}
-          valueText={(p) => t.sliderValue(p.toFixed(1))}
+          valueText={(p) => t.sliderValue(decimal(p.toFixed(1)))}
         />
       }
       secondary={

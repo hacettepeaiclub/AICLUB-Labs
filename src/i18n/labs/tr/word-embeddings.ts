@@ -42,7 +42,7 @@ const copy: typeof en = {
     selectedLabel: (word: string, gloss: string) => `${word}, ${gloss}. Seçili`,
     pending: "Kelimelerin nereye düştüğü hesaplanıyor…",
     linksNote:
-      "Çizgiler seçili kelimeyi yanda listelenen sekiz kelimeye bağlar. Yalnızca okumayı kolaylaştırır, modelin parçası değildir: embedding uzayında bağlantı yoktur, yalnızca uzaklıklar vardır.",
+      "Çizgiler seçili kelimeyi yanda listelenen sekiz kelimeye bağlar. Yalnızca okumayı kolaylaştırır, modelin parçası değildir: embedding (gömme) uzayında bağlantı yoktur, yalnızca uzaklıklar vardır.",
     pinnedLabel: (word: string, gloss: string) =>
       `${word} (${gloss}), karşılaştırma için tutuluyor`,
     compareLabel: (a: string, b: string, score: string) =>

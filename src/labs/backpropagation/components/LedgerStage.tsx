@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Figure, Stage } from "@/components/lab";
 import { Button } from "@/components/ui";
+import { useLanguage } from "@/i18n";
 import { useLabCopy } from "@/i18n/labs";
 import { cn } from "@/lib/cn";
 import {
@@ -59,6 +60,7 @@ const FILLABLE = GRAPH.nodes.map((n) => n.op !== "const");
  * against the numeric gradient.
  */
 export function LedgerStage() {
+  const { language } = useLanguage();
   const { formatValue } = useNumberFormat();
   const lab = useLabCopy("backpropagation");
   const t = lab.ledger;
@@ -89,7 +91,11 @@ export function LedgerStage() {
   const complete = filled === total;
   const numericW = useMemo(() => numericGradient(GRAPH, LEDGER_PARAMS, "w"), []);
 
-  const name = (i: number) => GRAPH.nodes[i]?.name ?? "";
+  /** A node's name; "0.1·w²" carries a number, so Turkish writes "0,1·w²". */
+  const name = (i: number) => {
+    const text = GRAPH.nodes[i]?.name ?? "";
+    return language === "tr" ? text.replace(".", ",") : text;
+  };
   /** How node i's adjoint is made: one term per reader. */
   const terms = (i: number) =>
     (READERS[i] ?? []).map((r) => {

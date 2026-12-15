@@ -228,7 +228,7 @@ export const tr: Translation = {
     },
     jepa: {
       title: "The Missing Piece",
-      term: "Öz-denetimli öğrenme",
+      term: "Öz denetimli öğrenme",
       figure: "gizli bir parçanın dört sayılık temsili, görünen komşularından tahmin ediliyor.",
       description:
         "Bir resmin bir kısmını gizle ve modelin, gizli parçanın temsilini görünen komşularından tahmin etmeyi nasıl öğrendiğine bak.",

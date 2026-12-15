@@ -1,6 +1,7 @@
 import { Figure, Stage, Transport } from "@/components/lab";
 import { Button, Segmented } from "@/components/ui";
 import { useLabCopy } from "@/i18n/labs";
+import { useFormat } from "@/lib/useFormat";
 import { useNumberFormat } from "./useNumberFormat";
 import { greedyPolicy } from "../engine";
 import { SMOOTHING_WINDOW, curve, smooth } from "../view";
@@ -35,6 +36,7 @@ export interface TrainStageProps {
 export function TrainStage({ run }: TrainStageProps) {
   const copy = useLabCopy("reinforcement-learning");
   const { formatNumber } = useNumberFormat();
+  const { formatPercent } = useFormat();
   const train = copy.train;
 
   const rewards = run.history.map((episode) => episode.totalReward);
@@ -143,7 +145,7 @@ export function TrainStage({ run }: TrainStageProps) {
           />
           <Figure
             label={train.successLabel}
-            value={`${Math.round(successRate * 100)}%`}
+            value={formatPercent(successRate)}
             hint={train.successHint(recent.length)}
           />
           <Figure label={train.stepsLabel} value={lastEpisode ? String(lastEpisode.steps) : "—"} />

@@ -180,7 +180,7 @@ export function RulerStage() {
                   textAnchor="middle"
                   className="fill-fg-muted font-mono text-[11px]"
                 >
-                  {p.label}
+                  {decimal(p.label)}
                 </text>
               </g>
             ))}
