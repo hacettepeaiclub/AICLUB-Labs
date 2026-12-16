@@ -306,6 +306,12 @@ export const tr: Translation = {
       figure: "şu ana kadarki kelimeler ve sıradaki kelimenin adayları, olasılıklarıyla.",
       description: "Küçük bir dil modeliyle cümle yaz ve yüzdelerin nereden geldiğini gör.",
     },
+    "linear-regression": {
+      title: "The Line That Misses Least",
+      term: "Doğrusal regresyon",
+      figure: "noktaların arasından geçen bir doğru ve her noktadaki artığın karesi.",
+      description: "Dokuz noktaya elle bir doğru uydur ve en iyi doğruyu neyin belirlediğini gör.",
+    },
     "gradient-descent": {
       title: "The Size of a Step",
       term: "Gradient descent",

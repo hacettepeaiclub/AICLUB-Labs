@@ -14,6 +14,8 @@ import { SOURCES, formatSource, type SourceId } from "./sources";
 
 /** Exactly what each register returned, field by field. */
 const VERIFIED: Record<SourceId, { year: number | null; doi: string | null; mustSay: string }> = {
+  openIntro: { year: 2019, doi: null, mustSay: "Çetinkaya-Rundel" },
+  anscombe: { year: 1973, doi: "10.1080/00031305.1973.10478966", mustSay: "Anscombe" },
   shannon: { year: 1948, doi: "10.1002/j.1538-7305.1948.tb01338.x", mustSay: "Shannon" },
   katz: { year: 1987, doi: "10.1109/TASSP.1987.1165125", mustSay: "Katz" },
   neuralLm: { year: 2003, doi: null, mustSay: "Bengio" },

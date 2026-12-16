@@ -372,6 +372,12 @@ export const en = {
       description:
         "Write a sentence with a tiny language model and see where its percentages come from.",
     },
+    "linear-regression": {
+      title: "The Line That Misses Least",
+      term: "Linear regression",
+      figure: "a line through a handful of points, and the square of what it misses at each.",
+      description: "Fit a line through nine points by hand and see what makes one line the best.",
+    },
     "gradient-descent": {
       title: "The Size of a Step",
       term: "Gradient descent",

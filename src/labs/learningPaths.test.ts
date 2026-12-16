@@ -53,7 +53,7 @@ describe("where a path is entered", () => {
 describe("the path a lab was opened from", () => {
   it("is read from the link, with the lab's place and the one after it", () => {
     const step = pathStep(pathState("ai"), "gradient-descent");
-    expect(step?.index).toBe(2);
+    expect(step?.index).toBe(3);
     expect(step?.next?.meta.slug).toBe("backpropagation");
   });
 

@@ -62,6 +62,7 @@ describe("register in labs already moved to 'sen'", () => {
     "convolution",
     "attention",
     "language-model",
+    "linear-regression",
     "tokenization",
     "word-embeddings",
     "word-embeddings-3d",

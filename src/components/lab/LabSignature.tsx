@@ -432,6 +432,50 @@ function Shape({ slug }: { slug: string }) {
         </g>
       );
     }
+    case "linear-regression": {
+      // Points, the line among them, and the square of each miss.
+      const line = (x: number) => 33 - x * 0.45;
+      const points = [
+        [9, 24],
+        [19, 28],
+        [30, 14],
+        [41, 18],
+        [51, 7],
+      ] as const;
+      return (
+        <g fill="none" strokeWidth={0.6}>
+          {points.map(([x, y]) => {
+            const side = Math.abs(line(x) - y);
+            return (
+              <rect
+                key={x}
+                x={x}
+                y={Math.min(y, line(x))}
+                width={side}
+                height={side}
+                className={inert}
+              />
+            );
+          })}
+          <path
+            d={`M2 ${line(2)} L58 ${line(58)}`}
+            strokeWidth={1.4}
+            pathLength={1}
+            className={`${structure} sig-draw`}
+          />
+          {points.map(([x, y], i) => (
+            <circle
+              key={x}
+              cx={x}
+              cy={y}
+              r={1.6}
+              className="fill-data stroke-none sig-pop"
+              style={at(0.3 + i * 0.08)}
+            />
+          ))}
+        </g>
+      );
+    }
     case "gradient-descent": {
       return (
         <g fill="none" strokeWidth={0.6}>

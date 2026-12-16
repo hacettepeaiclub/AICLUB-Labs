@@ -175,6 +175,61 @@ export const TOURS: Tours = {
       },
     ],
   },
+  "linear-regression": {
+    fit: [
+      { id: "squares", target: { part: "viewport" } },
+      {
+        id: "tilt",
+        target: { part: "primary", select: "input[type=range]", nth: 1 },
+        action: { kind: "slide", to: 0.4 },
+      },
+      { id: "reveal", target: { part: "primary", select: "button" }, action: { kind: "click" } },
+    ],
+    pull: [
+      { id: "points", target: { part: "viewport" } },
+      {
+        id: "edge",
+        target: { part: "primary", select: "label", nth: 2 },
+        action: { kind: "click" },
+      },
+      {
+        id: "move",
+        target: { part: "primary", select: "input[type=range]" },
+        action: { kind: "slide", to: 0.1 },
+      },
+    ],
+    quartet: [
+      { id: "numbers", target: { part: "figures" } },
+      {
+        id: "fourth",
+        target: { part: "primary", select: "label", nth: 3 },
+        action: { kind: "click" },
+      },
+      {
+        id: "residuals",
+        target: { part: "primary", select: "label", nth: 5 },
+        action: { kind: "click" },
+      },
+    ],
+    sample: [
+      { id: "one", target: { part: "primary", select: "button" }, action: { kind: "click" } },
+      {
+        id: "many",
+        target: { part: "primary", select: "button", nth: 1 },
+        action: { kind: "click" },
+      },
+      { id: "spread", target: { part: "figures" } },
+    ],
+    map: [
+      { id: "map", target: { part: "viewport", select: "svg" } },
+      {
+        id: "tilt",
+        target: { part: "primary", select: "input[type=range]", nth: 1 },
+        action: { kind: "slide", to: 0.6 },
+      },
+      { id: "lowest", target: { part: "primary", select: "button" }, action: { kind: "click" } },
+    ],
+  },
   "language-model": {
     write: [
       { id: "options", target: { part: "viewport" } },

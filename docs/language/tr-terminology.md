@@ -991,6 +991,56 @@ Aşağıda D2L-TR-DİKKAT diye anılır.
 
 ---
 
+## linear-regression
+
+Kısaltmalar: **REG-1** Ankara Üniversitesi, *Bölüm 1: Basit Doğrusal Regresyon*
+([Açık ders](https://acikders.ankara.edu.tr/mod/resource/view.php?id=10932));
+**REG-13** Ankara Üniversitesi, *Bölüm 13: Regresyon*
+([Açık ders](https://acikders.ankara.edu.tr/mod/resource/view.php?id=149575));
+**BİYOMETRİ-4** *ZZT201 Biyometri, 4. Hafta* (kaynak kitap: *Temel Biyometri*, 2013)
+([Açık ders](https://acikders.ankara.edu.tr/mod/resource/view.php?id=102812)).
+
+### Doğrusal regresyon, eğim, kesim noktası
+
+- **Tanım:** y değerini a + b·x ile veren doğruyu veriden bulmak. Eğim (b), x
+  bir birim artınca doğrunun ne kadar yükseldiği; kesim noktası (a), doğrunun
+  x = 0'daki değeridir.
+- **Tercih:** doğrusal regresyon, eğim, kesim noktası.
+- **Kaynak:** REG-1 ("kesim noktası", "eğim"); REG-13 doğrunun "y eksenini
+  kestiği nokta" der.
+
+### Artık
+
+- **Tanım:** Gözlenen değer eksi doğrunun verdiği değer: e = y − ŷ. Doğrunun
+  üstündeki noktada artıdır.
+- **Tercih:** artık; grafiği "artık grafiği".
+- **Karıştırılmaması gereken:** hata terimi (ε), modelin görülmeyen rastgele
+  parçasıdır; artık, uydurulan doğrudan hesaplanır. REG-13 ikisine de "hata
+  terimi" der, REG-1 ayırır.
+- **Kaynak:** REG-1.
+
+### En küçük kareler, kareler toplamı
+
+- **Tanım:** Artıkların kareleri toplamını en küçük yapan doğruyu seçme yöntemi.
+- **Tercih:** en küçük kareler; kareler toplamı.
+- **Kaynak:** REG-1, REG-13.
+
+### R²
+
+- **Tanım:** y değerlerindeki değişimin doğrunun açıkladığı payı.
+- **Tercih:** R². Adı (determinasyon katsayısı) lab metninde kullanılmaz.
+- **Kaynak:** REG-13; BİYOMETRİ-4 "doğruluk derecesi" der.
+
+### Aykırı değer, doğruyu döndürmek
+
+- **Tanım:** Aykırı değer, noktaların genel gidişinden uzak düşen gözlemdir.
+  Bir noktanın eğime etkisi, x ortalamasına uzaklığıyla orantılıdır (leverage).
+- **Tercih:** aykırı değer. "Leverage" için terim kullanılmaz; ne yaptığı
+  söylenir: nokta doğruyu döndürür ya da kaydırır.
+- **Kaynak:** Proje kararı; İncelenmiş Türkçe kaynak yok.
+
+---
+
 ## language-model
 
 ### Dil modeli, sıradaki kelime, aday
