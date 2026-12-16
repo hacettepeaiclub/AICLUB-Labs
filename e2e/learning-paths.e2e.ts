@@ -40,7 +40,7 @@ test("a path leads from its card to its end, one lab after another", async ({ pa
 test("a lab opened from the list keeps the collection's own order", async ({ page }) => {
   await open(page, "en");
   await page.locator('#labs a[href="/labs/tokenization/"]').click();
-  await expect(after(page).locator('a[href="/labs/gradient-descent/"]')).toBeVisible();
+  await expect(after(page).locator('a[href="/labs/linear-regression/"]')).toBeVisible();
   await expect(after(page)).not.toContainText("2 / 4");
 });
 
@@ -53,7 +53,7 @@ test("a path goes on from the first lab not opened yet", async ({ page }) => {
     "language-model",
   ]);
   const paths = page.getByRole("region", { name: "Nereden başlamalı?" });
-  await expect(paths.getByText("1 / 5 açıldı")).toBeVisible();
+  await expect(paths.getByText("1 / 6 açıldı")).toBeVisible();
   await expect(
     paths.getByRole("link", { name: "Yola devam et: Yapay zekâya sıfırdan başla" }),
   ).toHaveAttribute("href", "/tr/labs/multilayer-perceptrons/");

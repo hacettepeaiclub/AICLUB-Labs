@@ -24,6 +24,8 @@ export const LEARNING_PATHS = [
     labs: [
       "generalization",
       "multilayer-perceptrons",
+      // The error as a valley, and then the walk down it.
+      "linear-regression",
       "gradient-descent",
       "backpropagation",
       "convolution",

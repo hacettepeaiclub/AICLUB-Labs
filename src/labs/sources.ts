@@ -36,6 +36,22 @@ export interface Source {
 }
 
 export const SOURCES = {
+  openIntro: {
+    authors: "Diez, D. M., Çetinkaya-Rundel, M., & Barr, C. D.",
+    title: "OpenIntro Statistics, 4th edition",
+    venue: "OpenIntro (free textbook)",
+    year: 2019,
+    doi: null,
+    url: "https://www.openintro.org/book/os/",
+  },
+  anscombe: {
+    authors: "Anscombe, F. J.",
+    title: "Graphs in Statistical Analysis",
+    venue: "The American Statistician, 27(1), 17–21",
+    year: 1973,
+    doi: "10.1080/00031305.1973.10478966",
+    url: null,
+  },
   shannon: {
     authors: "Shannon, C. E.",
     title: "A Mathematical Theory of Communication",

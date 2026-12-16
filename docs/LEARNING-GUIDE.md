@@ -53,7 +53,7 @@ Araştırma tarihi: 16 Ekim 2026.
 
 ## 4. Lab lab kaynaklar
 
-Toplam 94 kaynak: 57 video, 12 üniversite dersi kaydı, 10 kitap bölümü, 9 makale, 4 ders notu/belge, 2 etkileşimli sayfa. Bu liste `src/labs/learning.ts` ile aynıdır; uygulamadaki tek kaynak odur.
+Toplam 129 kaynak: 65 video, 14 üniversite dersi kaydı, 24 kitap bölümü, 15 makale, 8 ders notu/belge, 3 etkileşimli sayfa. Bu liste `src/labs/learning.ts` ile aynıdır; uygulamadaki tek kaynak odur.
 
 ### Attention
 
@@ -69,6 +69,19 @@ Toplam 94 kaynak: 57 video, 12 üniversite dersi kaydı, 10 kitap bölümü, 9 m
    - **[Video]** [Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M), 3Blue1Brown (27:14). Etrafındaki transformer: attention'dan önce ve sonra ne olduğu.
    - **[Video]** [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY), Andrej Karpathy (1:56:20). Attention katmanı dahil, sıfırdan yazılan küçük bir GPT.
    - **[Makale]** [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/), Jay Alammar (2018). Mimarinin açıklamalı çizimlerle anlatımı.
+
+### Doğrusal regresyon
+
+1. **Artıklar ve en küçük kareler**
+   - **[Video]** [The Main Ideas of Fitting a Line to Data](https://www.youtube.com/watch?v=PaFPbb66DxQ), StatQuest (9:22). Artıkların karelerinin neden toplandığı ve en iyi doğrunun nasıl bulunduğu.
+   - **[Etkileşimli]** [Seeing Theory: Regression Analysis](https://seeing-theory.brown.edu/regression-analysis/index.html), Brown Üniversitesi. Anscombe'un dört veri kümesi, sürüklenebilen noktalarla.
+
+2. **R², aykırı değerler ve artık grafikleri**
+   - **[Video]** [R-squared, Clearly Explained!!!](https://www.youtube.com/watch?v=bMccdk8EdGo), StatQuest (11:01). R² değerinin neyi ölçtüğü.
+   - **[Kitap]** [OpenIntro Statistics, 4th ed.: ch. 8 Introduction to linear regression](https://www.openintro.org/book/os/), Diez, Çetinkaya-Rundel, Barr (2019). Lab'daki konuların tamamı; aykırı değerler 8.3'te.
+
+3. **Bir tahmin olarak eğim**
+   - **[Video]** [Linear Regression, Clearly Explained!!!](https://www.youtube.com/watch?v=7ArmBVF2dCs), StatQuest (27:27). En küçük kareler, R² ve p-değeri.
 
 ### Dil modelleri
 

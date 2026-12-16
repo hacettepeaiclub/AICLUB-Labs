@@ -6,6 +6,7 @@ import { lazy } from "react";
 import type { LabEntry, LabLoader, LabMeta } from "./types";
 import { attentionMeta } from "./attention/meta";
 import { languageModelMeta } from "./language-model/meta";
+import { linearRegressionMeta } from "./linear-regression/meta";
 import { backpropagationMeta } from "./backpropagation/meta";
 import { cacheLocalityMeta } from "./cache-locality/meta";
 import { convolutionMeta } from "./convolution/meta";
@@ -64,6 +65,7 @@ export const labs: LabEntry[] = [
   entry(generalizationMeta, () => import("./generalization")),
   entry(attentionMeta, () => import("./attention")),
   entry(languageModelMeta, () => import("./language-model")),
+  entry(linearRegressionMeta, () => import("./linear-regression")),
   entry(backpropagationMeta, () => import("./backpropagation")),
   entry(convolutionMeta, () => import("./convolution")),
   entry(wordEmbeddingsMeta, () => import("./word-embeddings")),
@@ -119,6 +121,8 @@ const LAB_ORDER = [
   "sorting",
   "graph-search",
   "tokenization",
+  // What is being made small, before how it is made small.
+  "linear-regression",
   "gradient-descent",
   "multilayer-perceptrons",
   "generalization",

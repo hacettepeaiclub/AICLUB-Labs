@@ -598,6 +598,41 @@ export const RESOURCES = {
     length: "9:45",
     url: "https://www.youtube.com/watch?v=6_Cuz0QqRWc",
   },
+  "sq-fit-line": {
+    kind: "video",
+    title:
+      "The Main Ideas of Fitting a Line to Data (The Main Ideas of Least Squares and Linear Regression.)",
+    by: "StatQuest with Josh Starmer",
+    length: "9:22",
+    url: "https://www.youtube.com/watch?v=PaFPbb66DxQ",
+  },
+  "sq-linreg": {
+    kind: "video",
+    title: "Linear Regression, Clearly Explained!!!",
+    by: "StatQuest with Josh Starmer",
+    length: "27:27",
+    url: "https://www.youtube.com/watch?v=7ArmBVF2dCs",
+  },
+  "sq-r2": {
+    kind: "video",
+    title: "R-squared, Clearly Explained!!!",
+    by: "StatQuest with Josh Starmer",
+    length: "11:01",
+    url: "https://www.youtube.com/watch?v=bMccdk8EdGo",
+  },
+  "seeing-regression": {
+    kind: "interactive",
+    title: "Seeing Theory, Chapter 6: Regression Analysis",
+    by: "Brown University",
+    url: "https://seeing-theory.brown.edu/regression-analysis/index.html",
+  },
+  "openintro-regression": {
+    kind: "book",
+    title: "OpenIntro Statistics, 4th ed.: ch. 8 Introduction to linear regression",
+    by: "Diez, Çetinkaya-Rundel, Barr",
+    year: 2019,
+    url: "https://www.openintro.org/book/os/",
+  },
   "openintro-stats": {
     kind: "book",
     title: "OpenIntro Statistics, 4th ed.: 5.3 Hypothesis testing, 7.4 Power calculations",
@@ -941,6 +976,11 @@ export const GUIDES: Record<string, readonly { topic: string; items: readonly Re
     { topic: "stored", items: ["cp-float", "cp-float-1"] },
     { topic: "rounding", items: ["cp-float-2", "goldberg-float", "fnc-book"] },
     { topic: "formats", items: ["google-bfloat16"] },
+  ],
+  "linear-regression": [
+    { topic: "leastSquares", items: ["sq-fit-line", "seeing-regression"] },
+    { topic: "checking", items: ["sq-r2", "openintro-regression"] },
+    { topic: "inference", items: ["sq-linreg"] },
   ],
   "gradient-descent": [
     { topic: "downhill", items: ["3b1b-gd", "sq-gd", "d2l-gradient-book"] },

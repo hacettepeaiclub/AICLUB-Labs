@@ -193,6 +193,28 @@ export const journeys: Record<string, { en: Journey; tr: Journey }> = {
       "Token sayısı öğrenilen sözlüğe ve birleştirme kurallarına bağlıdır. Aynı ifadeyi iki tokenizer'da dene. Burada küçük bir BPE tokenizer eğitiliyor; bir üretim modelinin tokenizer'ı değil.",
     ],
   },
+  "linear-regression": {
+    en: [
+      "See what makes one line through the points better than another.",
+      "Raise the slope until the squares are as small as you can get them.",
+      "Watch the sum of squares, and which square is the largest.",
+      "You raise one student's score by 20. Whose score turns the line the most?",
+      "The one whose hours are furthest from the mean.",
+      "The one in the middle, because most points are near it.",
+      "It does not matter; every student counts the same.",
+      "A point turns the line in proportion to its distance from the mean of x. A point exactly at the mean only moves the line up or down.",
+    ],
+    tr: [
+      "Noktaların arasından geçen bir doğruyu diğerinden iyi yapanın ne olduğunu gör.",
+      "Kareler olabildiğince küçülene kadar eğimi artır.",
+      "Kareler toplamına ve en büyük karenin hangisi olduğuna bak.",
+      "Bir öğrencinin notunu 20 puan artırıyorsun. Hangi öğrencinin notu doğruyu en çok döndürür?",
+      "Çalışma saati ortalamadan en uzak olanın.",
+      "Ortadakinin, çünkü noktaların çoğu ona yakın.",
+      "Fark etmez, her öğrencinin etkisi aynıdır.",
+      "Bir nokta, doğruyu x ortalamasına uzaklığıyla orantılı olarak döndürür. Tam ortalamadaki nokta doğruyu yalnızca yukarı ya da aşağı kaydırır.",
+    ],
+  },
   "language-model": {
     en: [
       "See how a language model writes: one word, then the next.",
