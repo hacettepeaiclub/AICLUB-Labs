@@ -300,6 +300,12 @@ export const tr: Translation = {
       figure: "cümledeki diğer kelimelere bakan bir kelime; en kalın yay en büyük payı gösterir.",
       description: "Bir kelime seç ve modelin en çok hangi kelimelere baktığını gör.",
     },
+    "language-model": {
+      title: "One Word at a Time",
+      term: "Dil modelleri",
+      figure: "şu ana kadarki kelimeler ve sıradaki kelimenin adayları, olasılıklarıyla.",
+      description: "Küçük bir dil modeliyle cümle yaz ve yüzdelerin nereden geldiğini gör.",
+    },
     "gradient-descent": {
       title: "The Size of a Step",
       term: "Gradient descent",

@@ -1,6 +1,7 @@
 import diffusion from "./diffusion";
 import generalization from "./generalization";
 import jepa from "./jepa";
+import languageModel from "./language-model";
 import pca from "./pca";
 import attention from "./attention";
 import backpropagation from "./backpropagation";
@@ -31,6 +32,7 @@ import type { LabsCopy } from "../types";
  * birebir aynı olmak zorundadır.
  */
 export const trLabs: LabsCopy = {
+  "language-model": languageModel,
   jepa,
   pca,
   diffusion,

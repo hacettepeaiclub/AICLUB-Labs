@@ -5,6 +5,7 @@ import { pcaMeta } from "./pca/meta";
 import { lazy } from "react";
 import type { LabEntry, LabLoader, LabMeta } from "./types";
 import { attentionMeta } from "./attention/meta";
+import { languageModelMeta } from "./language-model/meta";
 import { backpropagationMeta } from "./backpropagation/meta";
 import { cacheLocalityMeta } from "./cache-locality/meta";
 import { convolutionMeta } from "./convolution/meta";
@@ -62,6 +63,7 @@ export const labs: LabEntry[] = [
   entry(diffusionMeta, () => import("./diffusion")),
   entry(generalizationMeta, () => import("./generalization")),
   entry(attentionMeta, () => import("./attention")),
+  entry(languageModelMeta, () => import("./language-model")),
   entry(backpropagationMeta, () => import("./backpropagation")),
   entry(convolutionMeta, () => import("./convolution")),
   entry(wordEmbeddingsMeta, () => import("./word-embeddings")),
@@ -123,6 +125,7 @@ const LAB_ORDER = [
   "backpropagation",
   "convolution",
   "attention",
+  "language-model",
   "reinforcement-learning",
   // Before the map that flattens 300 numbers onto its two widest directions.
   "pca",

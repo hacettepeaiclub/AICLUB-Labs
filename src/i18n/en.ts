@@ -365,6 +365,13 @@ export const en = {
         "one word looking at the rest of its sentence; the heaviest arc is where it looks most.",
       description: "Pick a word and watch which part of the sentence the model leans on.",
     },
+    "language-model": {
+      title: "One Word at a Time",
+      term: "Language models",
+      figure: "the words so far, and the candidates for the next one with their probabilities.",
+      description:
+        "Write a sentence with a tiny language model and see where its percentages come from.",
+    },
     "gradient-descent": {
       title: "The Size of a Step",
       term: "Gradient descent",

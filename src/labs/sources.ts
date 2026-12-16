@@ -36,6 +36,40 @@ export interface Source {
 }
 
 export const SOURCES = {
+  shannon: {
+    authors: "Shannon, C. E.",
+    title: "A Mathematical Theory of Communication",
+    venue: "Bell System Technical Journal, 27(3), 379–423",
+    year: 1948,
+    doi: "10.1002/j.1538-7305.1948.tb01338.x",
+    url: null,
+  },
+  katz: {
+    authors: "Katz, S.",
+    title:
+      "Estimation of probabilities from sparse data for the language model component of a speech recognizer",
+    venue: "IEEE Transactions on Acoustics, Speech, and Signal Processing, 35(3), 400–401",
+    year: 1987,
+    doi: "10.1109/TASSP.1987.1165125",
+    url: null,
+  },
+  neuralLm: {
+    authors: "Bengio, Y., Ducharme, R., Vincent, P., & Jauvin, C.",
+    title: "A Neural Probabilistic Language Model",
+    venue: "Journal of Machine Learning Research, 3, 1137–1155",
+    year: 2003,
+    // JMLR registers no DOI for it.
+    doi: null,
+    url: "https://www.jmlr.org/papers/v3/bengio03a.html",
+  },
+  degeneration: {
+    authors: "Holtzman, A., Buys, J., Du, L., Forbes, M., & Choi, Y.",
+    title: "The Curious Case of Neural Text Degeneration",
+    venue: "International Conference on Learning Representations (ICLR 2020); arXiv:1904.09751",
+    year: 2020,
+    doi: null,
+    url: "https://arxiv.org/abs/1904.09751",
+  },
   astar: {
     authors: "Hart, P. E., Nilsson, N. J., & Raphael, B.",
     title: "A Formal Basis for the Heuristic Determination of Minimum Cost Paths",

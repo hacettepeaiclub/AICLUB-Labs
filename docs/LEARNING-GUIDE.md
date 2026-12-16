@@ -70,6 +70,20 @@ Toplam 94 kaynak: 57 video, 12 üniversite dersi kaydı, 10 kitap bölümü, 9 m
    - **[Video]** [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY), Andrej Karpathy (1:56:20). Attention katmanı dahil, sıfırdan yazılan küçük bir GPT.
    - **[Makale]** [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/), Jay Alammar (2018). Mimarinin açıklamalı çizimlerle anlatımı.
 
+### Dil modelleri
+
+1. **Bir kelime, sonra bir kelime daha**
+   - **[Video]** [Large Language Models explained briefly](https://www.youtube.com/watch?v=LPZh9BOjkQs), 3Blue1Brown (7:58). Büyük bir dil modelinin yanıt yazarken ne yaptığı.
+   - **[Video]** [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY), Andrej Karpathy (1:56:20). Aynı döngü; sayımın yerinde küçük bir yapay sinir ağı var.
+
+2. **Sayımdan gelen olasılıklar**
+   - **[Video]** [The spelled-out intro to language modeling: building makemore](https://www.youtube.com/watch?v=PaCmpygFfXo), Andrej Karpathy (1:57:45). Benzer bir model, önce sayarak, sonra yapay sinir ağıyla.
+   - **[Kitap]** [Speech and Language Processing: N-gram Language Models](https://web.stanford.edu/~jurafsky/slp3/3.pdf), Jurafsky, Martin (taslak, 2026). Sayıma dayalı dil modelleri ve görülmemiş kelime dizileri.
+
+3. **Kelime seçimi ve sıcaklık**
+   - **[Video]** [Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M), 3Blue1Brown (27:14). Son bölümü puanların olasılığa çevrilmesini ve sıcaklığı anlatır.
+   - **[Makale]** [The Curious Case of Neural Text Degeneration](https://arxiv.org/abs/1904.09751), Holtzman ve diğerleri (2020). En olası metnin neden tekdüze olduğu.
+
 ### Geri yayılım
 
 1. **Gradyan bir eğimdir; zincir kuralı**

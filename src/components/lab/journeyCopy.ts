@@ -193,6 +193,28 @@ export const journeys: Record<string, { en: Journey; tr: Journey }> = {
       "Token sayısı öğrenilen sözlüğe ve birleştirme kurallarına bağlıdır. Aynı ifadeyi iki tokenizer'da dene. Burada küçük bir BPE tokenizer eğitiliyor; bir üretim modelinin tokenizer'ı değil.",
     ],
   },
+  "language-model": {
+    en: [
+      "See how a language model writes: one word, then the next.",
+      "Press “Let the model pick” until the sentence ends.",
+      "Then look at how many words it has to choose from, and whether the finished sentence is in its text.",
+      "You lower the temperature to 0.1. What happens to the sentences?",
+      "They become nearly the same, because the likeliest word is picked almost every time.",
+      "They become true, because the model stops guessing.",
+      "They become more varied, because rare words are picked more often.",
+      "A low temperature gathers the probability on the likeliest word. It makes the text predictable; it does not make it correct.",
+    ],
+    tr: [
+      "Bir dil modelinin nasıl yazdığını gör: önce bir kelime, sonra bir kelime daha.",
+      "Cümle bitene kadar “Modele seçtir” düğmesine bas.",
+      "Modelin kaç aday arasından seçtiğine ve biten cümlenin metinde geçip geçmediğine bak.",
+      "Sıcaklığı 0,1'e indiriyorsun. Cümlelere ne olur?",
+      "Neredeyse aynı olurlar, çünkü hemen her seferinde en olası kelime seçilir.",
+      "Doğru olurlar, çünkü model tahmin etmeyi bırakır.",
+      "Çeşitlenirler, çünkü seyrek kelimeler daha sık seçilir.",
+      "Düşük sıcaklıkta olasılık, en olası kelimede toplanır. Metin öngörülebilir olur; bu, doğru olduğu anlamına gelmez.",
+    ],
+  },
   attention: {
     en: [
       "Discover how words compete for a shared attention budget.",

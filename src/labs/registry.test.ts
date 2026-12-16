@@ -25,6 +25,7 @@ describe("the collection has an order, and it is the one we chose", () => {
       "backpropagation",
       "convolution",
       "attention",
+      "language-model",
       "reinforcement-learning",
       "pca",
       "word-embeddings",
@@ -42,7 +43,7 @@ describe("the collection has an order, and it is the one we chose", () => {
     // single card. That is a home-page layout decision rather than a registry
     // one, and it is left to the home page to answer.
     const shown = orderedLabs();
-    expect(shown).toHaveLength(20);
+    expect(shown).toHaveLength(21);
     expect(shown.map((lab) => lab.meta.slug).sort()).toEqual(
       publishedLabs()
         .map((lab) => lab.meta.slug)
