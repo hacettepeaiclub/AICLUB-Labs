@@ -73,7 +73,7 @@ export function CalculatorPage() {
   const t = useT();
   const { language } = useLanguage();
   const copy = CALCULATOR_COPY[language];
-  useDocumentHead(calculatorMeta(copy.title, copy.description));
+  useDocumentHead(calculatorMeta(copy.title, copy.description, language));
   const reduced = useReducedMotion();
   const practiceRef = useRef<HTMLDivElement>(null);
   const [bench, dispatch] = useReducer(reduceBench, undefined, () => initialBench());

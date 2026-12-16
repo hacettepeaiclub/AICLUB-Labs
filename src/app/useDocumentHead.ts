@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { PageMeta } from "./siteMeta";
+import { OG_LOCALE, type PageMeta } from "./siteMeta";
 
 /**
  * Keeps the document's head in step with the page being shown.
@@ -35,8 +35,22 @@ export function useDocumentHead(meta: PageMeta): void {
     setMeta("name", "twitter:title", meta.title);
     setMeta("name", "twitter:description", meta.description);
     setMeta("name", "twitter:image", meta.image);
+    setMeta("property", "og:locale", OG_LOCALE[meta.language]);
+    setMeta("property", "og:locale:alternate", OG_LOCALE[meta.language === "tr" ? "en" : "tr"]);
     setLink("canonical", meta.url);
-  }, [meta.title, meta.description, meta.url, meta.type, meta.image]);
+    setLink("alternate", meta.alternates.en, "en");
+    setLink("alternate", meta.alternates.tr, "tr");
+    setLink("alternate", meta.alternates.en, "x-default");
+  }, [
+    meta.title,
+    meta.description,
+    meta.url,
+    meta.type,
+    meta.image,
+    meta.language,
+    meta.alternates.en,
+    meta.alternates.tr,
+  ]);
 }
 
 /**
@@ -57,11 +71,14 @@ function setMeta(attribute: "name" | "property", key: string, value: string): vo
   tag.setAttribute("content", value);
 }
 
-function setLink(rel: string, href: string): void {
-  let tag = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
+/** Set a `<link>`, creating it if it is missing; `hreflang` tells the alternates apart. */
+function setLink(rel: string, href: string, hreflang?: string): void {
+  const selector = `link[rel="${rel}"]${hreflang ? `[hreflang="${hreflang}"]` : ""}`;
+  let tag = document.head.querySelector<HTMLLinkElement>(selector);
   if (!tag) {
     tag = document.createElement("link");
     tag.rel = rel;
+    if (hreflang) tag.hreflang = hreflang;
     document.head.appendChild(tag);
   }
   tag.href = href;

@@ -19,9 +19,11 @@ interface Visitor {
   language?: string;
   stored?: string | null;
   blocked?: boolean;
+  /** The address opened; the home page unless said otherwise. */
+  at?: string;
 }
 
-function meet({ languages, language = "", stored = null, blocked = false }: Visitor) {
+function meet({ languages, language = "", stored = null, blocked = false, at = "/" }: Visitor) {
   const navigator = { languages, language };
   const localStorage = {
     getItem: (key: string) => {
@@ -31,7 +33,7 @@ function meet({ languages, language = "", stored = null, blocked = false }: Visi
   };
 
   vi.stubGlobal("navigator", navigator);
-  vi.stubGlobal("window", { localStorage });
+  vi.stubGlobal("window", { localStorage, location: { pathname: at } });
   const app = readLanguage();
 
   const attributes: Record<string, string> = {};
@@ -44,9 +46,21 @@ function meet({ languages, language = "", stored = null, blocked = false }: Visi
     createElement: () => ({}),
     head: { appendChild: (link: { href?: string }) => preloads.push(link) },
   };
-  const run = new Function("localStorage", "navigator", "document", "location", script);
-  run(localStorage, navigator, document, { protocol: "https:", hostname: "localhost" });
-  return { app, page: attributes.lang, preloads };
+  const location = {
+    protocol: "https:",
+    hostname: "localhost",
+    pathname: at,
+    search: "?a=1",
+    hash: "#b",
+  };
+  let address: string | null = null;
+  const history = {
+    state: null,
+    replaceState: (_: unknown, __: string, to: string) => void (address = to),
+  };
+  const run = new Function("localStorage", "navigator", "document", "location", "history", script);
+  run(localStorage, navigator, document, location, history);
+  return { app, page: attributes.lang, preloads, address };
 }
 
 afterEach(() => vi.unstubAllGlobals());
@@ -66,11 +80,25 @@ describe("the language a visitor is met in", () => {
     ["Turkish chosen on an English browser", { languages: ["en-US"], stored: "tr" }, "tr"],
     ["a stored value the site does not know", { languages: ["tr-TR"], stored: "de" }, "tr"],
     ["blocked storage on a Turkish browser", { languages: ["tr-TR"], blocked: true }, "tr"],
+    ["a Turkish address on an English browser", { languages: ["en"], at: "/tr/labs/pca/" }, "tr"],
+    ["a Turkish address after choosing English", { stored: "en", at: "/tr/" }, "tr"],
+    ["the Turkish address without its slash", { languages: ["en"], at: "/tr" }, "tr"],
+    ["an address that only starts like it", { languages: ["en"], at: "/trees/" }, "en"],
   ];
 
   it.each(cases)("%s", (_, visitor, expected) => {
     const { app, page } = meet(visitor);
     expect({ app, page }).toEqual({ app: expected, page: expected });
+  });
+
+  it("moves a Turkish visitor to the page's Turkish address, query and hash included", () => {
+    expect(meet({ languages: ["tr-TR"], at: "/labs/pca/" }).address).toBe("/tr/labs/pca/?a=1#b");
+    expect(meet({ stored: "tr" }).address).toBe("/tr/?a=1#b");
+  });
+
+  it("leaves every other address alone", () => {
+    expect(meet({ languages: ["tr-TR"], at: "/tr/labs/pca/" }).address).toBeNull();
+    expect(meet({ languages: ["en-US"], at: "/labs/pca/" }).address).toBeNull();
   });
 
   it("never starts the Turkish download on the dev server, where it has no address", () => {

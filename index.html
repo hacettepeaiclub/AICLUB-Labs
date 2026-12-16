@@ -120,6 +120,9 @@
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute("content", theme === "light" ? "#f7f8fb" : "#0a0a0f");
         }
+        // An address under /tr/ is a Turkish page, whatever was chosen before.
+        var turkishPage = /^\/tr(\/|$)/.test(location.pathname);
+        if (turkishPage) lang = "tr";
         // With no choice of their own, the first language the browser asks for
         // that the site speaks. The same rule as `readLanguage` in
         // src/app/preferences.ts, which a test holds this to.
@@ -135,6 +138,15 @@
           }
         }
         document.documentElement.setAttribute("lang", lang);
+        // A Turkish visitor's page has its own address. Moved to here, before
+        // the analytics script runs, so the visit is counted once.
+        if (lang === "tr" && !turkishPage) {
+          history.replaceState(
+            history.state,
+            "",
+            "/tr" + location.pathname + location.search + location.hash,
+          );
+        }
         // A Turkish visitor's dictionary is fetched alongside the entry
         // bundle instead of after it. The address is written in by
         // tools/prerender.mjs; on the dev server it is left as a

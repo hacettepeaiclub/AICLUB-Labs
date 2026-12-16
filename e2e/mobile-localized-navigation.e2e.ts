@@ -25,7 +25,7 @@ test("Turkish mobile navigation fits the screen and its links can be tapped", as
     expect(target?.height).toBeGreaterThanOrEqual(44);
   }
   await menu.getByRole("link", { name: "Hesap makinesi" }).tap();
-  await expect(page).toHaveURL("/calculator/");
+  await expect(page).toHaveURL("/tr/calculator/");
   await expect(menu).toBeHidden();
 });
 
@@ -48,7 +48,7 @@ test("Turkish touch finder recovery restores focus and clears on navigation", as
     .getByRole("navigation", { name: "Ana menü" })
     .getByRole("link", { name: "Hesap makinesi" })
     .tap();
-  await expect(page).toHaveURL("/calculator/");
+  await expect(page).toHaveURL("/tr/calculator/");
   await expect(alert).toBeHidden();
   await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeFocused();
 });

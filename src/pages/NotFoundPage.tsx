@@ -3,7 +3,7 @@ import { useDocumentHead } from "@/app/useDocumentHead";
 import { notFoundMeta } from "@/app/siteMeta";
 import { ErrorPanel } from "@/components/layout/ErrorPanel";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { useT } from "@/i18n";
+import { useLanguage, useT } from "@/i18n";
 
 /**
  * The page for an address that is not there.
@@ -14,9 +14,10 @@ import { useT } from "@/i18n";
  */
 export function NotFoundPage() {
   const t = useT();
+  const { language } = useLanguage();
   const { pathname } = useLocation();
   const reduced = useReducedMotion();
-  useDocumentHead(notFoundMeta(t.notFound.title, t.notFound.body));
+  useDocumentHead(notFoundMeta(t.notFound.title, t.notFound.body, language));
   return (
     <ErrorPanel
       icon="missing"

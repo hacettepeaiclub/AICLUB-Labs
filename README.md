@@ -66,6 +66,9 @@ Finder search text stays in the browser. Beyond page views, the site sends a few
 | `daily_share`                            | `model`                    | Whether people copy their puzzle result to share       |
 | `language`, `theme`                      | `to`                       | Which preferences people change                        |
 
+Page views are counted by address, so a page's Turkish views are under `/tr/`:
+add the two for a page's total. The events above do not depend on the address.
+
 `from` is one of `grid`, `continue`, `finder`, `next`, `game`, `link` or
 `direct`. Comparing `lab_end` with `lab_open` for the same lab gives its
 completion rate.

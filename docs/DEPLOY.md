@@ -56,6 +56,7 @@ which is also why its directory redirects came back as `http://`.
 dist/
   index.html                      the home page's head, and the app
   labs/<slug>/index.html          one per lab, same app, that lab's head
+  tr/…                            the same pages again, with Turkish heads
   404.html                        the app's not-found page, served with a 404
   og/…                            copied from public/, the link-preview cards
   assets/…                        the hashed bundles
@@ -66,6 +67,12 @@ dist/
 Every one of those HTML files loads the same JavaScript. They differ only in
 `<head>` — title, description, canonical, Open Graph and Twitter tags — and in
 a `<noscript>` block naming the page. See `tools/prerender.mjs` for why.
+
+Every page exists at two addresses: `/labs/sorting/`, described in English, and
+`/tr/labs/sorting/`, described in Turkish. Each names the other with
+`hreflang`, in its head and in the sitemap, so a search engine can show Turkish
+readers the Turkish one. They are ordinary directories and the server needs no
+rule for them.
 
 ## How the server is set up
 

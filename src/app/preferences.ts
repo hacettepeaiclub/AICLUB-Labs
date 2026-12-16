@@ -1,3 +1,5 @@
+import { isTurkishPath } from "@/lib/paths";
+
 /**
  * The two preferences the visitor owns: theme and language.
  *
@@ -61,7 +63,19 @@ function readStored<T>(key: string, guard: (v: unknown) => v is T, fallback: T):
 }
 
 export const readTheme = (): ThemeName => readStored(THEME_KEY, isTheme, DEFAULT_THEME);
-export const readLanguage = (): Language => readStored(LANGUAGE_KEY, isLanguage, browserLanguage());
+
+/**
+ * The language to open in.
+ *
+ * A Turkish address is always Turkish: it is what a Turkish search result or
+ * a link shared from a Turkish page promised. Any other address is the page
+ * itself rather than its English version, and opens in the visitor's own
+ * language.
+ */
+export function readLanguage(): Language {
+  if (isTurkishPath(window.location.pathname)) return "tr";
+  return readStored(LANGUAGE_KEY, isLanguage, browserLanguage());
+}
 
 export function writePreference(key: string, value: string): void {
   try {
