@@ -37,7 +37,11 @@ for (const { width, touch } of [
         const labs = page.getByRole("region", { name: copy.labs, exact: true });
         const heading = labs.getByRole("heading", { name: copy.labs, exact: true });
         if (touch) {
-          await expect(heading).toBeInViewport({ ratio: 1 });
+          // The first screen of a phone ends in the next section's heading, so
+          // it is clear that the page goes on.
+          await expect(
+            page.getByRole("heading", { name: copy.paths.heading, exact: true }),
+          ).toBeInViewport({ ratio: 1 });
           await browse.tap();
         } else {
           await browse.press("Enter");

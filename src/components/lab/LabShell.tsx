@@ -5,7 +5,6 @@ import { useDocumentHead } from "@/app/useDocumentHead";
 import { headTitle, labMeta as labPageMeta } from "@/app/siteMeta";
 import { useLabMeta, useLanguage, useT } from "@/i18n";
 import { CATEGORY_STYLE, CATEGORY_VAR, type LabMeta } from "@/labs/types";
-import { LabNext } from "./LabNext";
 import { LabProgress } from "./LabProgress";
 import { orderedLabs } from "@/labs/registry";
 import { LabPlate } from "./LabPlate";
@@ -15,6 +14,9 @@ import { JourneyContext } from "./journeyContext";
 const LabOrientation = lazy(() =>
   import("./LabExperience").then((m) => ({ default: m.LabOrientation })),
 );
+// The last thing on the page, so it is not in the first load. It comes with
+// the orientation card's chunk, which every lab asks for anyway.
+const LabNext = lazy(() => import("./LabExperience").then((m) => ({ default: m.LabNext })));
 
 /**
  * The room the orientation card ("Your first move") takes, held while its
@@ -109,7 +111,9 @@ export function LabShell({ meta, children }: { meta: LabMeta; children: ReactNod
 
           <LabLearning key={meta.slug} slug={meta.slug} title={title} />
 
-          <LabNext slug={meta.slug} />
+          <Suspense fallback={null}>
+            <LabNext key={meta.slug} slug={meta.slug} />
+          </Suspense>
         </LabGuideProvider>
       </JourneyContext.Provider>
     </div>

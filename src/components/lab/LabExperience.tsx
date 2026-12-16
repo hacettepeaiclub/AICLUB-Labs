@@ -6,6 +6,9 @@ import { Button } from "@/components/ui";
 import { journeys, journeyUi } from "./journeyCopy";
 import { useJourneySlug } from "./journeyContext";
 
+// Loaded with this file; see LabShell.
+export { LabNext } from "./LabNext";
+
 /** Space left between the sticky header and what "Try it" scrolls to. */
 const REVEAL_GAP = 16;
 

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/cn";
 import { fromState, track } from "@/app/analytics";
+import { LearningPaths } from "@/components/home/LearningPaths";
 import { LabSignature } from "@/components/lab/LabSignature";
 import { useDocumentHead } from "@/app/useDocumentHead";
 import { homeMeta } from "@/app/siteMeta";
@@ -136,6 +137,9 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* --------------------------------------------------------- paths -- */}
+      <LearningPaths visited={visits.visited} />
 
       {/* ---------------------------------------------------------- labs -- */}
       <section

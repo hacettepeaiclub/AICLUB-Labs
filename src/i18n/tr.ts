@@ -96,6 +96,32 @@ export const tr: Translation = {
     showing: (shown: number, total: number, field: string) => `${field} · ${shown} / ${total} lab`,
     visited: "Açıldı",
     opened: (n: number) => `${n} lab açıldı`,
+    paths: {
+      heading: "Nereden başlamalı?",
+      size: (labs: number, minutes: number) => `${labs} lab · ${minutes} dk`,
+      opened: (n: number, total: number) => `${n} / ${total} açıldı`,
+      start: "Yola başla",
+      resume: "Yola devam et",
+      again: "Yeniden başla",
+      next: "Sıradaki lab",
+      place: (name: string, n: number, total: number) => `${name} · ${n} / ${total}`,
+      done: "Bu yolu tamamladın.",
+      others: "Diğer yollar",
+      items: {
+        ai: {
+          name: "Yapay zekâya sıfırdan başla",
+          body: "Bir modelin veriden nasıl öğrendiğini adım adım gör.",
+        },
+        language: {
+          name: "Dil modellerinin temelleri",
+          body: "Metnin sayılara nasıl çevrildiğini ve modelin kelimeleri nasıl ilişkilendirdiğini gör.",
+        },
+        algorithms: {
+          name: "Algoritmalar ve veri yapıları",
+          body: "Aynı işi yapan yöntemlerin maliyetini karşılaştır.",
+        },
+      },
+    },
     game: {
       play: "İşareti yeniden kur",
       again: "Tekrar oyna",
