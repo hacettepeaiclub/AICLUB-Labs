@@ -991,6 +991,32 @@ Aşağıda D2L-TR-DİKKAT diye anılır.
 
 ---
 
+## language-model
+
+### Dil modeli, sıradaki kelime, aday
+
+- **Tanım:** Şu ana kadarki metne bakıp sırada gelebilecek her kelimeye bir
+  olasılık veren model. Bu lab'da olasılıklar sayımdan gelir (n-gram modeli).
+- **Tercih:** dil modeli; sıradaki kelime; aday (olası sıradaki kelime).
+  "n-gram" lab metninde geçmez, yalnızca kaynak adında kalır.
+- **Kullanma:** "tahmin eder" yerine ne yaptığını söyle: olasılık verir, seçer.
+- **Kaynak:** Proje kararı; İncelenmiş Türkçe kaynak yok.
+
+### Sıcaklık
+
+- **Tanım:** Seçimden önce olasılıkların ne kadar belirginleştirileceğini
+  belirleyen sayı (temperature). Her olasılığın 1/T kuvveti alınıp toplama
+  bölünür.
+- **Tercih:** sıcaklık; ilk geçtiği yerde "sıcaklığı (temperature)".
+- **Kaynak:** Proje kararı; İncelenmiş Türkçe kaynak yok.
+
+### Derlem
+
+- **Tercih:** Lab, derlemi "modelin okuduğu metin" diye anlatır; terim ilk
+  geçtiği yerde parantez içinde verilir.
+
+---
+
 ## word-embeddings
 
 ### Embedding, word embedding

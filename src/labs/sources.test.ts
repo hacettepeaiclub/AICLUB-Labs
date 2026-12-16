@@ -14,6 +14,10 @@ import { SOURCES, formatSource, type SourceId } from "./sources";
 
 /** Exactly what each register returned, field by field. */
 const VERIFIED: Record<SourceId, { year: number | null; doi: string | null; mustSay: string }> = {
+  shannon: { year: 1948, doi: "10.1002/j.1538-7305.1948.tb01338.x", mustSay: "Shannon" },
+  katz: { year: 1987, doi: "10.1109/TASSP.1987.1165125", mustSay: "Katz" },
+  neuralLm: { year: 2003, doi: null, mustSay: "Bengio" },
+  degeneration: { year: 2020, doi: null, mustSay: "Holtzman" },
   astar: { year: 1968, doi: "10.1109/TSSC.1968.300136", mustSay: "Hart" },
   dijkstra: { year: 1959, doi: "10.1007/BF01386390", mustSay: "Dijkstra" },
   backpropagation: { year: 1986, doi: "10.1038/323533a0", mustSay: "Rumelhart" },
@@ -69,6 +73,7 @@ const LAB_SOURCES: Record<string, readonly SourceId[]> = {
   "word-embeddings-3d": ["gloveVectors"],
   tokenization: ["subwordBpe"],
   attention: ["transformer"],
+  "language-model": ["shannon", "katz", "neuralLm", "degeneration"],
   "gradient-descent": ["momentum", "adam"],
   "cryptographic-hashing": ["sha2"],
   probability: ["statisticalInference", "simpson"],

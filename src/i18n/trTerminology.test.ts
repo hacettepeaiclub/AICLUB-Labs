@@ -61,6 +61,7 @@ describe("register in labs already moved to 'sen'", () => {
     "multilayer-perceptrons",
     "convolution",
     "attention",
+    "language-model",
     "tokenization",
     "word-embeddings",
     "word-embeddings-3d",

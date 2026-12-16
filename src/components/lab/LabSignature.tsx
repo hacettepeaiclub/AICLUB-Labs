@@ -482,6 +482,35 @@ function Shape({ slug }: { slug: string }) {
         </g>
       );
     }
+    case "language-model": {
+      // Three words written, and what each candidate for the fourth weighs.
+      const shares = [17, 10, 5];
+      return (
+        <g fill="none" strokeWidth={0.6}>
+          {[4, 13, 22].map((x) => (
+            <rect key={x} x={x} y={17} width={7} height={6} rx={1} className={structure} />
+          ))}
+          {shares.map((width, i) => (
+            <g key={width}>
+              <path
+                d={`M30 20 L39 ${9 + i * 11}`}
+                className={`${i === 0 ? live : inert} sig-draw`}
+                pathLength={1}
+                style={at(i * 0.12)}
+              />
+              <rect
+                x={41}
+                y={7 + i * 11}
+                width={width}
+                height={4}
+                className={`${i === 0 ? "fill-data" : "fill-fg-faint/40"} stroke-none sig-pop`}
+                style={at(0.3 + i * 0.12)}
+              />
+            </g>
+          ))}
+        </g>
+      );
+    }
     case "reinforcement-learning": {
       return (
         <g fill="none" strokeWidth={0.6}>

@@ -19,16 +19,17 @@ test("a path leads from its card to its end, one lab after another", async ({ pa
   await page.getByRole("link", { name: "Start this path: How language models begin" }).click();
   await expect(page).toHaveURL(/\/labs\/tokenization\/$/);
 
-  await expect(after(page)).toContainText("How language models begin · 2 / 3");
+  await expect(after(page)).toContainText("How language models begin · 2 / 4");
   await after(page).locator('a[href="/labs/word-embeddings/"]').click();
   await expect(page).toHaveURL(/\/labs\/word-embeddings\/$/);
 
   // A reload and a change of language are not leaving the path.
   await page.reload();
-  await expect(after(page)).toContainText("How language models begin · 3 / 3");
+  await expect(after(page)).toContainText("How language models begin · 3 / 4");
   await page.getByRole("button", { name: "TR", exact: true }).first().click();
-  await expect(after(page)).toContainText("Dil modellerinin temelleri · 3 / 3");
+  await expect(after(page)).toContainText("Dil modellerinin temelleri · 3 / 4");
   await after(page).locator('a[href="/tr/labs/attention/"]').click();
+  await after(page).locator('a[href="/tr/labs/language-model/"]').click();
 
   await expect(after(page)).toContainText("Bu yolu tamamladın.");
   await expect(
@@ -40,11 +41,17 @@ test("a lab opened from the list keeps the collection's own order", async ({ pag
   await open(page, "en");
   await page.locator('#labs a[href="/labs/tokenization/"]').click();
   await expect(after(page).locator('a[href="/labs/gradient-descent/"]')).toBeVisible();
-  await expect(after(page)).not.toContainText("2 / 3");
+  await expect(after(page)).not.toContainText("2 / 4");
 });
 
 test("a path goes on from the first lab not opened yet", async ({ page }) => {
-  await open(page, "tr", ["generalization", "tokenization", "word-embeddings", "attention"]);
+  await open(page, "tr", [
+    "generalization",
+    "tokenization",
+    "word-embeddings",
+    "attention",
+    "language-model",
+  ]);
   const paths = page.getByRole("region", { name: "Nereden başlamalı?" });
   await expect(paths.getByText("1 / 5 açıldı")).toBeVisible();
   await expect(

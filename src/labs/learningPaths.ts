@@ -5,8 +5,8 @@ import { findLab } from "./registry";
  * Short routes through the collection, for someone who does not know where to
  * start.
  *
- * The collection has one reading order (`LAB_ORDER`), and it is twenty labs
- * long. A path is a handful of them that build on each other: each lab uses
+ * The collection has one reading order (`LAB_ORDER`), and it is some twenty
+ * labs long. A path is a handful of them that build on each other: each lab uses
  * what the one before it showed. Their names and descriptions are in the
  * shell dictionary (`home.paths.items`).
  *
@@ -29,7 +29,7 @@ export const LEARNING_PATHS = [
       "convolution",
     ],
   },
-  { id: "language", labs: ["tokenization", "word-embeddings", "attention"] },
+  { id: "language", labs: ["tokenization", "word-embeddings", "attention", "language-model"] },
   {
     id: "algorithms",
     // Hashing before the tables built on it.

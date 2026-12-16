@@ -49,6 +49,7 @@ const exercise: Record<string, (page: Page) => Promise<void>> = {
     await clickAndAdvance(button(page, "Reveal unseen examples"));
     await expect(button(page, "Lock model & test once")).toBeEnabled();
   },
+  "language-model": (page) => clickAndAdvance(button(page, "Let the model pick")),
   attention: async (page) => {
     const first = stage(page);
     const cat = first.getByRole("option", { name: /^cat,/ });

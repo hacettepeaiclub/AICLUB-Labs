@@ -175,6 +175,43 @@ export const TOURS: Tours = {
       },
     ],
   },
+  "language-model": {
+    write: [
+      { id: "options", target: { part: "viewport" } },
+      {
+        id: "pick",
+        target: { part: "viewport", select: "button" },
+        action: { kind: "click" },
+      },
+      {
+        id: "draw",
+        target: { part: "primary", select: "button" },
+        action: { kind: "click" },
+      },
+    ],
+    count: [
+      { id: "text", target: { part: "viewport", select: "[role=group]" } },
+      {
+        id: "order",
+        target: { part: "primary", select: "label", nth: 2 },
+        action: { kind: "click" },
+      },
+      { id: "samples", target: { part: "readout" } },
+    ],
+    temperature: [
+      { id: "bars", target: { part: "viewport" } },
+      {
+        id: "cool",
+        target: { part: "primary", select: "input[type=range]" },
+        action: { kind: "slide", to: 0.05 },
+      },
+      {
+        id: "again",
+        target: { part: "primary", select: "button" },
+        action: { kind: "click" },
+      },
+    ],
+  },
   attention: {
     sentence: [
       { id: "sentence", target: { part: "viewport", select: "[role=listbox]" } },

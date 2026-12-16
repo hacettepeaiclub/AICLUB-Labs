@@ -226,6 +226,34 @@ export const RESOURCES = {
     length: "1:56:20",
     url: "https://www.youtube.com/watch?v=kCc8FmEb1nY",
   },
+  "3b1b-llm": {
+    kind: "video",
+    title: "Large Language Models explained briefly",
+    by: "3Blue1Brown",
+    length: "7:58",
+    url: "https://www.youtube.com/watch?v=LPZh9BOjkQs",
+  },
+  "karpathy-makemore": {
+    kind: "video",
+    title: "The spelled-out intro to language modeling: building makemore",
+    by: "Andrej Karpathy",
+    length: "1:57:45",
+    url: "https://www.youtube.com/watch?v=PaCmpygFfXo",
+  },
+  "slp-ngrams": {
+    kind: "book",
+    title: "Speech and Language Processing — N-gram Language Models (draft)",
+    by: "Daniel Jurafsky & James H. Martin",
+    year: 2026,
+    url: "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+  },
+  "holtzman-degeneration": {
+    kind: "article",
+    title: "The Curious Case of Neural Text Degeneration",
+    by: "Holtzman, Buys, Du, Forbes & Choi",
+    year: 2020,
+    url: "https://arxiv.org/abs/1904.09751",
+  },
   "alammar-transformer": {
     kind: "article",
     title: "The Illustrated Transformer",
@@ -876,6 +904,11 @@ export const GUIDES: Record<string, readonly { topic: string; items: readonly Re
   pca: [
     { topic: "eigen", items: ["3b1b-eigen"] },
     { topic: "pca", items: ["sq-pca"] },
+  ],
+  "language-model": [
+    { topic: "loop", items: ["3b1b-llm", "karpathy-gpt"] },
+    { topic: "counting", items: ["karpathy-makemore", "slp-ngrams"] },
+    { topic: "sampling", items: ["3b1b-transformers", "holtzman-degeneration"] },
   ],
   attention: [
     { topic: "qkv", items: ["3b1b-attention", "sq-attention", "d2l-attention"] },

@@ -101,7 +101,7 @@ going to reach a hundred labs without collapsing.
 
 ## 4. What's shipped
 
-Twenty labs across all six categories, listed in the order the home
+Twenty-one labs across all six categories, listed in the order the home
 page reads them (`LAB_ORDER` in [`registry.ts`](../src/labs/registry.ts)): what a
 function does to its input, how a number is stored, how memory delivers it,
 what goes wrong when two threads share it, what an algorithm costs, how a search explores, how text is cut up — and then
@@ -123,6 +123,7 @@ the machine learning that stands on all of it.
 | [Who Is to Blame?](../src/labs/backpropagation/) · backpropagation | Neural networks  | intermediate | 9 min  | 2026-10-04 |
 | [Nine Weights](../src/labs/convolution/) · convolution | Neural networks  | intermediate | 9 min  | 2026-10-03 |
 | [Where the Model Looks](../src/labs/attention/) · attention | Machine learning | intro        | 5 min  | 2026-09-07 |
+| [One Word at a Time](../src/labs/language-model/) · language models | Machine learning | intro        | 6 min  | 2026-12-16 |
 | [Exactly What You Asked](../src/labs/reinforcement-learning/) · reinforcement learning | Machine learning | intro        | 6 min  | 2026-09-08 |
 | [The Widest Shadow](../src/labs/pca/) · principal component analysis | Theory           | intermediate | 8 min  | 2026-11-12 |
 | [The Map of Meaning](../src/labs/word-embeddings/) · word embeddings | Machine learning | intermediate | 6 min  | 2026-09-10 |
