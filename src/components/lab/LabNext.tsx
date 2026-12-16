@@ -1,10 +1,12 @@
-import { useEffect, useRef, type CSSProperties } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { useLabMeta, useLanguage, useT } from "@/i18n";
 import { prefetchLabCopy } from "@/i18n/labs";
 import { cn } from "@/lib/cn";
 import { fromState, track } from "@/app/analytics";
+import { LEARNING_PATHS, pathEntry, pathState, pathStep } from "@/labs/learningPaths";
 import { nextLab, preloadLab } from "@/labs/registry";
+import { readVisits } from "@/labs/visits";
 import { CATEGORY_CODE, CATEGORY_VAR } from "@/labs/types";
 import { LabSignature } from "./LabSignature";
 import { labPath } from "@/lib/paths";
@@ -40,10 +42,21 @@ import { labPath } from "@/lib/paths";
  * Has no next. The order is an argument with an end, and wrapping round to
  * the first lab would make it a loop, which says something different. It says
  * the collection is finished instead, and points back at the grid.
+ *
+ * ## On a learning path
+ *
+ * A lab opened from a path (`labs/learningPaths`) goes on to the path's next
+ * lab rather than the collection's, and says how far along it is. The last
+ * one says the path is done and offers the others. Which path it was is read
+ * once, on arrival: a jump to a section of the same page is a new history
+ * entry without it, and is not leaving the path.
  */
 export function LabNext({ slug }: { slug: string }) {
   const t = useT();
-  const next = nextLab(slug);
+  const location = useLocation();
+  const [step] = useState(() => pathStep(location.state, slug));
+  const next = step ? step.next : nextLab(slug);
+  const paths = t.home.paths;
   const copy = useLabMeta(next?.meta.slug ?? "");
   const { language } = useLanguage();
   const cardRef = useRef<HTMLAnchorElement>(null);
@@ -96,11 +109,15 @@ export function LabNext({ slug }: { slug: string }) {
         className="mt-16 border-t border-line/10 pt-10 md:mt-24"
       >
         <p id="lab-next-heading" className="font-display text-title text-fg">
-          {t.common.endOfCollection}
+          {step ? paths.done : t.common.endOfCollection}
         </p>
-        <p className="mt-2 max-w-prose text-body-sm text-fg-muted">
-          {t.common.endOfCollectionBody}
-        </p>
+        {step ? (
+          <OtherPaths finished={step.path.id} />
+        ) : (
+          <p className="mt-2 max-w-prose text-body-sm text-fg-muted">
+            {t.common.endOfCollectionBody}
+          </p>
+        )}
         <Link
           to="/"
           className="mt-5 inline-flex min-h-11 items-center gap-2 rounded border border-line/15 bg-ink-800/60 px-4
@@ -121,17 +138,22 @@ export function LabNext({ slug }: { slug: string }) {
   };
   return (
     <nav ref={navRef} aria-labelledby="lab-next-heading" className="mt-16 md:mt-24">
+      {step && (
+        <p className="mb-1.5 text-body-sm text-fg-muted">
+          {paths.place(paths.items[step.path.id].name, step.index + 2, step.path.labs.length)}
+        </p>
+      )}
       <p
         id="lab-next-heading"
         className="mb-3 flex items-center gap-3.5 font-mono text-caption uppercase tracking-[0.14em] text-fg-faint
           after:h-px after:flex-1 after:bg-line/10"
       >
-        {t.common.nextLab}
+        {step ? paths.next : t.common.nextLab}
       </p>
       <Link
         ref={cardRef}
         to={labPath(meta.slug)}
-        state={fromState("next")}
+        state={step ? pathState(step.path.id) : fromState("next")}
         className="lab-card group gap-4 sm:flex-row sm:items-stretch"
         style={{ "--c": CATEGORY_VAR[meta.category] } as CSSProperties}
         onPointerEnter={warm}
@@ -186,5 +208,29 @@ export function LabNext({ slug }: { slug: string }) {
         </div>
       </Link>
     </nav>
+  );
+}
+
+/** The paths left to try, at the end of one; each opens where the visitor left it. */
+function OtherPaths({ finished }: { finished: string }) {
+  const { paths } = useT().home;
+  const [{ visited }] = useState(readVisits);
+  return (
+    <>
+      <p className="mt-5 text-body-sm text-fg-muted">{paths.others}</p>
+      <ul className="mt-1">
+        {LEARNING_PATHS.filter((path) => path.id !== finished).map((path) => (
+          <li key={path.id}>
+            <Link
+              to={labPath(pathEntry(path, visited))}
+              state={pathState(path.id)}
+              className="inline-flex min-h-11 items-center gap-2 text-body text-fg transition-colors duration-fast hover:text-accent"
+            >
+              {paths.items[path.id].name} <span aria-hidden>→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

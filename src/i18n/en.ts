@@ -131,6 +131,34 @@ export const en = {
     visited: "Visited",
     // How many of the collection this browser has opened, beside the count.
     opened: (n: number) => `${n} opened`,
+    // Short routes through the collection, above the grid (labs/learningPaths.ts).
+    paths: {
+      heading: "Where to start?",
+      size: (labs: number, minutes: number) => `${labs} labs · ${minutes} min`,
+      opened: (n: number, total: number) => `${n} / ${total} opened`,
+      start: "Start this path",
+      resume: "Continue this path",
+      again: "Start again",
+      // At the end of a lab opened from a path.
+      next: "Next in this path",
+      place: (name: string, n: number, total: number) => `${name} · ${n} / ${total}`,
+      done: "You have completed this path.",
+      others: "Other paths",
+      items: {
+        ai: {
+          name: "Start AI from zero",
+          body: "See, step by step, how a model learns from data.",
+        },
+        language: {
+          name: "How language models begin",
+          body: "See how text becomes numbers and how a model relates words to each other.",
+        },
+        algorithms: {
+          name: "Algorithms and data structures",
+          body: "Compare what different methods for the same job cost.",
+        },
+      },
+    },
     // The game in the hero's mark. Times are seconds, to one decimal.
     game: {
       play: "Rebuild the mark",

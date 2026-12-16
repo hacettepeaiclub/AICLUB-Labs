@@ -57,7 +57,8 @@ type EventMap = {
 };
 
 /** How a visitor arrived at a lab. */
-export type LabSource = "grid" | "continue" | "finder" | "next" | "game" | "link" | "direct";
+export type LabSource =
+  "grid" | "path" | "continue" | "finder" | "next" | "game" | "link" | "direct";
 
 type Umami = { track: (event: string, data?: Record<string, unknown>) => unknown };
 
@@ -81,6 +82,7 @@ export const fromState = (from: LabSource) => ({ from });
 
 const SOURCES: readonly LabSource[] = [
   "grid",
+  "path",
   "continue",
   "finder",
   "next",
