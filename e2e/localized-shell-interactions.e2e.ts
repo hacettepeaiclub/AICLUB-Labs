@@ -4,8 +4,6 @@ import { tr } from "../src/i18n/tr";
 const locales = [
   {
     lang: "en",
-    daily: "Solve today's puzzle",
-    practice: "Learn it key by key",
     menu: "Navigation",
     navigation: "Primary",
     labs: "All labs",
@@ -16,8 +14,6 @@ const locales = [
   },
   {
     lang: "tr",
-    daily: "Bugünün bulmacasını çöz",
-    practice: "Bir ders seç ve tuşları dene",
     menu: tr.shell.mobileNav,
     navigation: "Ana menü",
     labs: "Tüm lablar",
@@ -42,35 +38,6 @@ for (const { width, isMobile } of [
           await page.addInitScript((language) => {
             localStorage.setItem("aiclub-labs-language", language);
           }, copy.lang);
-        });
-
-        test("opening the daily puzzle focuses the practice region below the header", async ({
-          page,
-        }) => {
-          await page.goto("/calculator/");
-          await expect(page.locator("html")).toHaveAttribute("lang", copy.lang);
-          const daily = page.getByRole("button", { name: copy.daily, exact: true });
-          if (isMobile) {
-            await daily.tap();
-          } else {
-            await daily.press("Enter");
-          }
-
-          const practice = page.getByRole("region", { name: copy.practice });
-          await expect(practice).toBeFocused();
-          await expect
-            .poll(() =>
-              practice.evaluate((element) => {
-                const stickyHeader = [...document.querySelectorAll("header")].find(
-                  (candidate) => getComputedStyle(candidate).position === "sticky",
-                );
-                if (!stickyHeader) throw new Error("Expected the sticky site header");
-                return (
-                  element.getBoundingClientRect().top - stickyHeader.getBoundingClientRect().bottom
-                );
-              }),
-            )
-            .toBeGreaterThanOrEqual(8);
         });
 
         test("navigation preserves focus through a route change", async ({ page }) => {

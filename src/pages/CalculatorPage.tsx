@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from "react";
+import { useEffect, useReducer, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { MODEL_STORAGE_KEY } from "@/calculator/storage";
 import { track } from "@/app/analytics";
@@ -6,23 +6,13 @@ import { calculatorMeta } from "@/app/siteMeta";
 import { useDocumentHead } from "@/app/useDocumentHead";
 import { CALCULATOR_COPY } from "@/calculator/copy";
 import { display } from "@/calculator/engine/machine";
-import { initialBench, keysOf, lessonById, practiceTask, reduceBench } from "@/calculator/bench";
+import { initialBench, keysOf, lessonById, reduceBench } from "@/calculator/bench";
 import { MODEL_IDS, MODELS } from "@/calculator/engine/models";
 import type { ModelId } from "@/calculator/engine/types";
-import { LESSONS, type Lesson } from "@/calculator/lessons";
-import {
-  dailyStore,
-  dayKey,
-  isFinished,
-  points,
-  judge,
-  puzzleNumber,
-  type PuzzleTask,
-} from "@/calculator/daily";
+import type { Lesson } from "@/calculator/lessons";
 import { CalcDevice } from "@/calculator/ui/CalcDevice";
 import { summarize } from "@/calculator/ui/CalcScreen";
 import { KeyChip, LessonPanel } from "@/calculator/ui/LessonPanel";
-import { DailyCta, DailyPanel, DailyQuestion } from "@/calculator/ui/DailyPuzzle";
 import { LabSection } from "@/components/lab/LabSection";
 import { Badge, Segmented } from "@/components/ui";
 import { useReducedMotion } from "@/hooks";
@@ -53,14 +43,6 @@ import { cn } from "@/lib/cn";
  * screen can never drift away from the text beside it. Free use takes every
  * key. "Show me" presses the remaining keys itself, a beat apart, or all at
  * once for a visitor who asked for less motion.
- *
- * ## The daily puzzle
- *
- * Five questions a day, the same for everyone with the same model, three
- * tries each and no keys shown (see `daily.ts`). It has its own card at the
- * top of the page rather than a place among the practice modes, because it is
- * what brings a student back. The calculator takes every key, as in free use,
- * and is cleared before each question; "This is my answer" reads the screen.
  */
 
 // The page's state and every transition of it live in
@@ -75,24 +57,12 @@ export function CalculatorPage() {
   const copy = CALCULATOR_COPY[language];
   useDocumentHead(calculatorMeta(copy.title, copy.description, language));
   const reduced = useReducedMotion();
-  const practiceRef = useRef<HTMLDivElement>(null);
   const [bench, dispatch] = useReducer(reduceBench, undefined, () => initialBench());
 
-  const [trial, setTrial] = useState<PuzzleTask | null>(null);
-  const [trialResult, setTrialResult] = useState<string>("");
-  const startTrial = () => {
-    const task = practiceTask(bench.lesson, bench.model);
-    if (!task) return;
-    setTrial(task);
-    setTrialResult("");
-    dispatch({ type: "practice", practice: "free" });
-  };
   const model = MODELS[bench.model];
   const lesson = lessonById(bench.lesson);
   const keys = keysOf(bench);
   const inLesson = bench.practice === "lesson";
-  const inDaily = bench.practice === "daily";
-  const daily = inDaily ? bench.daily : null;
   const target = inLesson ? (keys[bench.progress] ?? null) : null;
   const view = display(bench.calc);
 
@@ -104,60 +74,6 @@ export function CalculatorPage() {
       // Not remembered; nothing else depends on it.
     }
   }, [bench.model]);
-
-  // The daily puzzle: opened for today whenever the mode is on without one,
-  // which is also what happens when the model changes under it.
-  const store = useMemo(() => dailyStore(), []);
-  const today = dayKey(new Date());
-  const [stats, setStats] = useState(() => store.stats(today));
-  useEffect(() => {
-    if (bench.practice === "daily" && !bench.daily) {
-      dispatch({ type: "dailyOpen", day: today, progress: store.load(today, bench.model) });
-    }
-  }, [bench.practice, bench.daily, bench.model, store, today]);
-  // Every answer is kept at once, so a reload carries on where it was.
-  const saving = bench.daily;
-  // The puzzle this visit has seen unfinished: only finishing one of those
-  // counts, so reopening a day already done does not count it again.
-  const playing = useRef<string | null>(null);
-  useEffect(() => {
-    if (!saving) return;
-    store.save(saving.day, saving.model, saving.progress);
-    setStats(store.stats(dayKey(new Date())));
-    const puzzle = `${saving.day}|${saving.model}`;
-    if (!isFinished(saving.progress)) playing.current = puzzle;
-    else if (playing.current === puzzle) {
-      playing.current = null;
-      track("daily_finish", { model: saving.model, points: points(saving.progress) });
-    }
-    // Only a new answer is worth saving, not a key press that cleared a verdict.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [saving?.day, saving?.model, saving?.progress, store]);
-  // Read from storage only when the day, the model or the open puzzle changes,
-  // not on every key press.
-  const todays = useMemo(
-    () =>
-      daily && daily.day === today && daily.model === bench.model
-        ? daily.progress
-        : store.load(today, bench.model),
-    [daily, today, bench.model, store],
-  );
-  const openDaily = () => {
-    setTrial(null);
-    setTrialResult("");
-    if (!inDaily || daily?.day !== today) {
-      dispatch({ type: "dailyOpen", day: today, progress: store.load(today, bench.model) });
-    }
-    const practice = practiceRef.current;
-    if (!practice) return;
-    const headerBottom =
-      document.querySelector("header.sticky")?.getBoundingClientRect().bottom ?? 0;
-    practice.focus({ preventScroll: true });
-    window.scrollBy({
-      top: practice.getBoundingClientRect().top - headerBottom - 16,
-      behavior: reduced ? "auto" : "smooth",
-    });
-  };
 
   // A lesson counts once, when its last key goes in.
   const lessonDone =
@@ -211,15 +127,6 @@ export function CalculatorPage() {
         <p className="mt-4 text-body text-fg-muted">{copy.description}</p>
       </header>
 
-      <DailyCta
-        copy={copy}
-        number={puzzleNumber(today)}
-        modelName={model.name}
-        progress={todays}
-        stats={stats}
-        onOpen={openDaily}
-      />
-
       <LabSection kicker={copy.pickKicker} title={copy.pickTitle} lede={copy.pickLede}>
         <Segmented
           label={copy.modelLabel}
@@ -228,25 +135,14 @@ export function CalculatorPage() {
             value: id,
             label: MODELS[id].name,
           }))}
-          onChange={(next) => {
-            setTrial(null);
-            setTrialResult("");
-            dispatch({ type: "model", model: next });
-          }}
+          onChange={(next) => dispatch({ type: "model", model: next })}
           className="max-w-2xl"
         />
         <p className="mt-2 text-caption text-fg-faint">{copy.sameKeys(model.siblings)}</p>
         <p className="mt-1 max-w-prose text-caption text-fg-faint">{copy.notListed}</p>
       </LabSection>
 
-      <div
-        ref={practiceRef}
-        id="calc-practice"
-        className="calc-section"
-        role="region"
-        aria-label={copy.practiseTitle}
-        tabIndex={-1}
-      >
+      <div className="calc-section" role="region" aria-label={copy.practiseTitle}>
         <LabSection
           kicker={copy.practiseKicker}
           title={copy.practiseTitle}
@@ -264,46 +160,6 @@ export function CalculatorPage() {
               className="mb-5 max-w-sm"
             />
 
-            {lessonDone && (
-              <button
-                className="mb-4 min-h-11 rounded border border-line/20 p-3 text-accent"
-                onClick={startTrial}
-              >
-                {copy.trialStart}
-              </button>
-            )}
-            {trial && !inLesson && !inDaily && (
-              <section className="calc-card mb-5">
-                <h3 className="text-title">{copy.trialTitle}</h3>
-                <p className="my-3">{trial.prompt[language]}</p>
-                <button
-                  className="min-h-11 rounded border border-line/30 p-2"
-                  onClick={() => {
-                    const result = judge(trial, bench.calc);
-                    setTrialResult(result.kind === "right" ? copy.trialRight : copy.trialWrong);
-                  }}
-                >
-                  {copy.trialCheck}
-                </button>
-                <p role="status" className="my-3">
-                  {trialResult}
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <button
-                    className="min-h-11 p-2 underline"
-                    onClick={() => {
-                      setTrial(null);
-                      dispatch({ type: "lesson", id: bench.lesson });
-                    }}
-                  >
-                    {copy.trialBack}
-                  </button>
-                  <button className="min-h-11 p-2 underline" onClick={openDaily}>
-                    {copy.trialDaily}
-                  </button>
-                </div>
-              </section>
-            )}
             <div className="calc-bench">
               <div className="min-w-0 space-y-3">
                 {/* On a phone the lesson panel is below the device; the step
@@ -313,20 +169,6 @@ export function CalculatorPage() {
                     text={currentStepText(lesson, bench.model, bench.progress, language)}
                     chip={<KeyChip model={model} id={target} state="next" />}
                     label={copy.nextKey}
-                  />
-                )}
-                {daily && (
-                  <DailyQuestion
-                    daily={daily}
-                    copy={copy}
-                    language={language}
-                    onAnswer={() => dispatch({ type: "dailyAnswer" })}
-                    onGiveUp={() => dispatch({ type: "dailyGiveUp" })}
-                    onNext={() => dispatch({ type: "dailyNext" })}
-                    onStudy={(topic) => {
-                      const found = LESSONS.find((l) => l.id === topic && l.steps[bench.model]);
-                      if (found) dispatch({ type: "lesson", id: found.id });
-                    }}
                   />
                 )}
                 <CalcDevice
@@ -358,17 +200,6 @@ export function CalculatorPage() {
                   onShowMe={() => dispatch({ type: "play" })}
                   onRestart={() => dispatch({ type: "restart" })}
                 />
-              ) : inDaily ? (
-                daily && (
-                  <DailyPanel
-                    daily={daily}
-                    copy={copy}
-                    modelName={model.name}
-                    stats={stats}
-                    today={today}
-                    onOpenToday={openDaily}
-                  />
-                )
               ) : (
                 <p className="max-w-prose text-body-sm text-fg-muted">{copy.freeHint}</p>
               )}
