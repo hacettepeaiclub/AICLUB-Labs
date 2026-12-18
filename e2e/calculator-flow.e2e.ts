@@ -1,5 +1,4 @@
 import { test, expect } from "@playwright/test";
-import { CALCULATOR_COPY } from "../src/calculator/copy";
 for (const width of [390, 1440])
   test(`calculator learning flow ${width}`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 900 });
@@ -18,16 +17,9 @@ for (const width of [390, 1440])
     await expect(page.locator(".calc-screen")).toContainText("5");
     await page.getByText("Ders", { exact: true }).click();
     await page.getByRole("button", { name: "Göster", exact: true }).click();
-    await page.getByRole("button", { name: "Tuşları görmeden dene" }).click();
-    await expect(page.getByRole("heading", { name: "Şimdi sen dene" })).toBeVisible();
-    await page.getByRole("button", { name: "Günlük soruları aç" }).click();
-    const prompt = await page.locator(".calc-task > p").first().textContent();
-    await page.getByRole("button", { name: "Pes et", exact: true }).click();
-    await expect(page.locator(".calc-task > p").first()).toHaveText(prompt!);
-    await expect(page.locator(".calc-verdict")).toContainText("Doğru cevap");
-    await page.getByRole("button", { name: CALCULATOR_COPY.tr.dailyNextQuestion }).click();
-    await expect(page.locator(".calc-task")).toContainText(/soru 2/i);
-    await expect(page.locator(".calc-verdict")).toBeEmpty();
+    // A finished lesson offers the next one, and nothing else.
+    await page.getByRole("button", { name: /^Sonraki ders/ }).click();
+    await expect(page.locator(".calc-step[data-state='now']")).toHaveCount(1);
     await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({
       path: testInfo.outputPath("dark.png"),
