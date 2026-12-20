@@ -266,12 +266,6 @@ export const tr: Translation = {
       description:
         "k'yı değiştir, sonra ayrı örnekleri göster ve eğitim doğruluğunu doğrulama doğruluğuyla karşılaştır.",
     },
-    "word-embeddings-3d": {
-      title: "The Map of Meaning, in 3D",
-      term: "Word embedding, prototip",
-      figure: "nokta olarak kelimeler ve bunlardan birine en yakın dört kelime.",
-      description: "Bir prototip: aynı 318 kelime, iki yerine üç PCA eksenine indirgenmiş hâliyle.",
-    },
     "word-embeddings": {
       title: "The Map of Meaning",
       term: "Word embedding",

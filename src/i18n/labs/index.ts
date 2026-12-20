@@ -78,7 +78,7 @@ function freshAddress(error: unknown, slug: LabSlug): string | null {
     const url = new URL(file);
     // This lab's own copy file — `pca-<hash>.js` built, `pca.ts` in source —
     // and not some other module a preload helper happened to name, nor a
-    // sibling lab whose slug starts the same (`word-embeddings-3d`).
+    // sibling lab whose slug starts the same.
     const name = url.pathname.slice(url.pathname.lastIndexOf("/") + 1);
     if (!copyFileName(slug).test(name)) continue;
     url.searchParams.set("retry", String(++retries));

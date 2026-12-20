@@ -22,7 +22,6 @@ import reinforcementLearning from "./reinforcement-learning";
 import sorting from "./sorting";
 import tokenization from "./tokenization";
 import wordEmbeddings from "./word-embeddings";
-import wordEmbeddings3D from "./word-embeddings-3d";
 
 import type { LabsCopy } from "../types";
 
@@ -41,7 +40,6 @@ export const trLabs: LabsCopy = {
   pca,
   diffusion,
   generalization,
-  "word-embeddings-3d": wordEmbeddings3D,
   "word-embeddings": wordEmbeddings,
   "hypothesis-testing": hypothesisTesting,
   "reinforcement-learning": reinforcementLearning,

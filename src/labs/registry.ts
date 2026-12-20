@@ -10,7 +10,6 @@ import { linearRegressionMeta } from "./linear-regression/meta";
 import { backpropagationMeta } from "./backpropagation/meta";
 import { cacheLocalityMeta } from "./cache-locality/meta";
 import { convolutionMeta } from "./convolution/meta";
-import { wordEmbeddings3DMeta } from "./word-embeddings-3d/meta";
 import { wordEmbeddingsMeta } from "./word-embeddings/meta";
 import { gradientDescentMeta } from "./gradient-descent/meta";
 import { floatingPointMeta } from "./floating-point/meta";
@@ -70,8 +69,6 @@ export const labs: LabEntry[] = [
   entry(backpropagationMeta, () => import("./backpropagation")),
   entry(convolutionMeta, () => import("./convolution")),
   entry(wordEmbeddingsMeta, () => import("./word-embeddings")),
-  // Draft: routable, but kept off the home grid. A prototype, not a lesson.
-  entry(wordEmbeddings3DMeta, () => import("./word-embeddings-3d")),
   entry(gradientDescentMeta, () => import("./gradient-descent")),
   entry(floatingPointMeta, () => import("./floating-point")),
   entry(cacheLocalityMeta, () => import("./cache-locality")),

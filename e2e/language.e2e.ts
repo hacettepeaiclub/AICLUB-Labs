@@ -32,15 +32,13 @@ for (const path of paths) {
       }
       const lab = page.locator("[data-lab]");
       if (await lab.count()) {
-        if (!path.includes("word-embeddings-3d"))
-          await expect(page.locator(".lab-content h2").first()).toBeAttached();
+        await expect(page.locator(".lab-content h2").first()).toBeAttached();
         const guess = page.locator("[data-tour=predict] button").first();
         if (path === "/labs/word-embeddings/") {
           await expect(guess).toBeEnabled();
           await guess.click();
         }
-        if (!path.includes("word-embeddings-3d"))
-          await expect(page.locator("[data-transfer-check]")).toBeAttached();
+        await expect(page.locator("[data-transfer-check]")).toBeAttached();
       }
       const all = page.locator("h1,h2,h3,h4,h5,h6");
       headings.push((await all.allTextContents()).map((s) => s.replace(/\s+/g, " ").trim()));

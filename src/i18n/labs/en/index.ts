@@ -22,7 +22,6 @@ import reinforcementLearning from "./reinforcement-learning";
 import sorting from "./sorting";
 import tokenization from "./tokenization";
 import wordEmbeddings from "./word-embeddings";
-import wordEmbeddings3D from "./word-embeddings-3d";
 
 /**
  * English lab prose — every section, recap and source note in the collection,
@@ -47,7 +46,6 @@ export const enLabs = {
   pca,
   diffusion,
   generalization,
-  "word-embeddings-3d": wordEmbeddings3D,
   "word-embeddings": wordEmbeddings,
   "hypothesis-testing": hypothesisTesting,
   "reinforcement-learning": reinforcementLearning,

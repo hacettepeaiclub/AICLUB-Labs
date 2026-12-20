@@ -74,14 +74,6 @@ const exercise: Record<string, (page: Page) => Promise<void>> = {
     await choice.click();
     await expect(result).toContainText(`You picked ${word}:`);
   },
-  "word-embeddings-3d": async (page) => {
-    const map = page.getByRole("listbox");
-    const selected = map.locator('[role="option"][aria-selected="true"] circle').first();
-    await changes(
-      () => selected.getAttribute("cx"),
-      () => map.press("Shift+ArrowRight"),
-    );
-  },
   "gradient-descent": (page) => clickAndAdvance(button(page, "Run")),
   "floating-point": (page) => clickAndAdvance(button(page, "Show me another")),
   "cache-locality": (page) => clickAndAdvance(button(page, "Run")),

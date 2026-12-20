@@ -369,30 +369,6 @@ export const journeys: Record<string, { en: Journey; tr: Journey }> = {
       "İki boyutlu izdüşüm bilgi kaybeder. “Yakın ama uzak çizilmiş” ve “Uzak ama yakın çizilmiş” örneklerini aç, karşılaştırmak için bir kelimeyi tut. Vektörler önceden eğitilmiş İngilizce GloVe vektörleridir; Türkçe etiketler yalnızca okumayı kolaylaştırır.",
     ],
   },
-  // A draft prototype, but routable: without a first move its page opened on a
-  // dark square with no hint that words can be tapped.
-  "word-embeddings-3d": {
-    en: [
-      "Judge whether one more axis makes the word map more truthful, or only more convincing.",
-      "Tap a word to light up its nearest neighbours, then drag to turn the cloud.",
-      "Turn until a neighbour looks far away. Its similarity score has not changed.",
-      "Two words sit side by side from one angle and far apart from another. Which view shows their real distance?",
-      "Neither: the score measured in 300 dimensions does.",
-      "The view where they look closest.",
-      "The view where they look farthest apart.",
-      "Every view is three PCA axes of a 300-dimensional space, so apparent distance changes as you turn. The neighbour scores are computed on the full vectors and stay the same from every angle.",
-    ],
-    tr: [
-      "Fazladan bir eksenin kelime haritasını daha doğru mu, yoksa yalnızca daha ikna edici mi yaptığını değerlendir.",
-      "En yakın kelimelerini görmek için bir kelimeye dokun; sonra bulutu sürükleyerek döndür.",
-      "En yakın kelimelerden biri uzakta görünene kadar döndür ve benzerliğinin değişmediğine bak.",
-      "İki kelime bir açıdan yan yana, başka bir açıdan birbirinden uzak görünüyor. Döndürürken hangisi değişmez ve en yakın kelimeleri sıralar?",
-      "Tam vektörlerden hesaplanan kosinüs benzerliği.",
-      "Yan yana göründükleri açıdaki ekran uzaklığı.",
-      "En uzak göründükleri açıdaki ekran uzaklığı.",
-      "Her görünüm, ilk üç temel bileşen koordinatlarının döndürülmüş ve perspektifle çizilmiş hâlidir; döndürdükçe ekrandaki uzaklık değişir. En yakın kelimelerin kosinüs benzerlikleri ise tam vektörlerden hesaplanır ve her açıdan aynı kalır.",
-    ],
-  },
   probability: {
     en: [
       "Find the hidden rule behind a surprising probability.",

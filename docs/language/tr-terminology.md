@@ -1149,13 +1149,6 @@ Kısaltmalar: **REG-1** Ankara Üniversitesi, *Bölüm 1: Basit Doğrusal Regres
 
 ---
 
-## word-embeddings-3d
-
-Yeni kavram yok; terimler ## word-embeddings ve ## pca bölümlerindedir.
-"Ödünleşim" (trade-off) proje önerisidir; incelenmiş bir kaynak yok.
-
----
-
 ## diffusion
 
 Kaynak: İhsan Karabulut, *IST304 İstatistik Karar Kuramı ve Yöntemleri,

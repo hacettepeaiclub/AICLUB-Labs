@@ -81,7 +81,6 @@ const LAB_SOURCES: Record<string, readonly SourceId[]> = {
   "multilayer-perceptrons": ["backpropagation"],
   "reinforcement-learning": ["qLearning"],
   "word-embeddings": ["gloveVectors"],
-  "word-embeddings-3d": ["gloveVectors"],
   tokenization: ["subwordBpe"],
   attention: ["transformer"],
   "language-model": ["shannon", "katz", "neuralLm", "degeneration"],
