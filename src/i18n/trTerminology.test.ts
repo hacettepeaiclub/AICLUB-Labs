@@ -50,6 +50,7 @@ describe("register in labs already moved to 'sen'", () => {
     "reinforcement-learning",
     "floating-point",
     "hash-tables",
+    "search-trees",
     "sorting",
     "graph-search",
     "cryptographic-hashing",

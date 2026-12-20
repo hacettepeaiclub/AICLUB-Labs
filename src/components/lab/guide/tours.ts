@@ -469,6 +469,49 @@ export const TOURS: Tours = {
       { id: "solved", target: { part: "figures" } },
     ],
   },
+  "search-trees": {
+    find: [
+      { id: "tree", target: { part: "viewport" } },
+      {
+        id: "slide",
+        target: { part: "primary", select: "input[type=range]" },
+        action: { kind: "slide", to: 0.122 },
+      },
+      { id: "cost", target: { part: "figures" } },
+    ],
+    order: [
+      { id: "shape", target: { part: "viewport" } },
+      {
+        id: "sorted",
+        target: { part: "primary", select: "label", nth: 1 },
+        action: { kind: "click" },
+      },
+      { id: "height", target: { part: "figures" } },
+    ],
+    growth: [
+      { id: "lines", target: { part: "viewport" } },
+      {
+        id: "million",
+        target: { part: "primary", select: "input[type=range]" },
+        action: { kind: "slide", to: 1 },
+      },
+      { id: "cost", target: { part: "figures" } },
+    ],
+    turn: [
+      { id: "line", target: { part: "viewport" } },
+      {
+        id: "lift",
+        target: { part: "viewport", select: "button", nth: 1 },
+        action: { kind: "click" },
+      },
+      { id: "height", target: { part: "figures" } },
+    ],
+    balance: [
+      { id: "pair", target: { part: "viewport" } },
+      { id: "add", target: { part: "primary", select: "button" }, action: { kind: "click" } },
+      { id: "rotations", target: { part: "figures" } },
+    ],
+  },
   "cryptographic-hashing": {
     digest: [
       {

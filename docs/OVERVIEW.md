@@ -101,7 +101,7 @@ going to reach a hundred labs without collapsing.
 
 ## 4. What's shipped
 
-Twenty-two labs across all six categories, listed in the order the home
+Twenty-three labs across all six categories, listed in the order the home
 page reads them (`LAB_ORDER` in [`registry.ts`](../src/labs/registry.ts)): what a
 function does to its input, how a number is stored, how memory delivers it,
 what goes wrong when two threads share it, what an algorithm costs, how a search explores, how text is cut up — and then
@@ -115,6 +115,7 @@ the machine learning that stands on all of it.
 | [Lost Update](../src/labs/race-condition/) · race condition | Systems          | intermediate | 8 min  | 2026-10-11 |
 | [Computed Address](../src/labs/hash-tables/) · hash tables | Data structures  | intermediate | 8 min  | 2026-10-03 |
 | [The Cost of Order](../src/labs/sorting/) · sorting | Algorithms       | intermediate | 6 min  | 2026-09-06 |
+| [The Leaning Tree](../src/labs/search-trees/) · binary search trees | Data structures  | intermediate | 8 min  | 2026-12-20 |
 | [The Spreading Search](../src/labs/graph-search/) · graph search | Algorithms       | intermediate | 6 min  | 2026-09-05 |
 | [Cheap Words](../src/labs/tokenization/) · BPE tokenization | Machine learning | intermediate | 8 min  | 2026-09-07 |
 | [The Line That Misses Least](../src/labs/linear-regression/) · linear regression | Machine learning | intro        | 8 min  | 2026-12-16 |

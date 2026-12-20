@@ -1,7 +1,9 @@
 import { Suspense, useEffect } from "react";
 import { Navigate, useLocation, useParams } from "react-router-dom";
 import { labSource, track } from "@/app/analytics";
-import { LabShell } from "@/components/lab";
+// From its own file: the folder index would bring every lab component into the
+// entry chunk, where the home page pays for them.
+import { LabShell } from "@/components/lab/LabShell";
 import { ErrorBoundary } from "@/components/layout/ErrorBoundary";
 import { useLanguage, useT } from "@/i18n";
 import { prefetchLabCopy } from "@/i18n/labs";

@@ -758,6 +758,39 @@ function Shape({ slug }: { slug: string }) {
         </g>
       );
     }
+    case "search-trees": {
+      // A full tree of seven, and one search: left, then right.
+      const nodes = [32, 18, 46, 11, 25, 39, 53].map((x, i) => [x, i ? (i < 3 ? 20 : 32) : 8]);
+      const path = [0, 1, 4];
+      return (
+        <g fill="none">
+          {nodes.slice(1).map(([x, y], i) => {
+            const [px, py] = nodes[i >> 1]!;
+            const step = path.indexOf(i + 1);
+            return (
+              <path
+                key={x}
+                d={`M${px} ${py}L${x} ${y}`}
+                pathLength={1}
+                strokeWidth={step > 0 ? 1.4 : 0.6}
+                className={step > 0 ? `${structure} sig-draw` : inert}
+                style={step > 0 ? at(step * 0.3) : undefined}
+              />
+            );
+          })}
+          {nodes.map(([x, y], i) => (
+            <circle
+              key={x}
+              cx={x}
+              cy={y}
+              r={2.4}
+              className={i === 4 ? "fill-data sig-pop" : "fill-fg-faint"}
+              style={i === 4 ? at(0.9) : undefined}
+            />
+          ))}
+        </g>
+      );
+    }
     case "hash-tables": {
       /*
        * A row of slots with one run of full ones. A key drops onto its home

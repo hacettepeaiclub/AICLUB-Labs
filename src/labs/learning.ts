@@ -557,6 +557,45 @@ export const RESOURCES = {
     by: "Robert Sedgewick, Kevin Wayne",
     url: "https://algs4.cs.princeton.edu/34hash/",
   },
+  "mycodeschool-bst": {
+    kind: "video",
+    title: "Data structures: Binary Search Tree",
+    by: "mycodeschool",
+    length: "19:27",
+    url: "https://www.youtube.com/watch?v=pYT9F8_LFTM",
+  },
+  "algs4-bst": {
+    kind: "book",
+    title: "Algorithms, 4th ed.: 3.2 Binary Search Trees",
+    by: "Robert Sedgewick, Kevin Wayne",
+    url: "https://algs4.cs.princeton.edu/32bst/",
+  },
+  "fiset-rotations": {
+    kind: "video",
+    title: "Balanced binary search tree rotations",
+    by: "WilliamFiset",
+    length: "8:51",
+    url: "https://www.youtube.com/watch?v=q4fnJZr8ztY",
+  },
+  "mit-6006-avl": {
+    kind: "lecture",
+    title: "7. Binary Trees, Part 2: AVL (6.006, Spring 2020)",
+    by: "MIT OpenCourseWare",
+    length: "54:08",
+    url: "https://www.youtube.com/watch?v=U1JYwHcFfso",
+  },
+  "visualgo-bst": {
+    kind: "interactive",
+    title: "VisuAlgo: Binary Search Tree, AVL Tree",
+    by: "Steven Halim",
+    url: "https://visualgo.net/en/bst",
+  },
+  "java-treemap": {
+    kind: "notes",
+    title: "java.util.TreeMap (Java SE 21 API)",
+    by: "Oracle",
+    url: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html",
+  },
   "java-hashmap": {
     kind: "notes",
     title: "java.util.HashMap (Java SE 21 API)",
@@ -996,6 +1035,11 @@ export const GUIDES: Record<string, readonly { topic: string; items: readonly Re
     { topic: "address", items: ["mit-6006-hashing", "cp-birthday"] },
     { topic: "collisions", items: ["mit-6006-openaddr", "algs4-hash", "ods-book"] },
     { topic: "resize", items: ["java-hashmap"] },
+  ],
+  "search-trees": [
+    { topic: "searching", items: ["mycodeschool-bst", "algs4-bst"] },
+    { topic: "balance", items: ["fiset-rotations", "mit-6006-avl", "visualgo-bst"] },
+    { topic: "practice", items: ["java-treemap"] },
   ],
   "hypothesis-testing": [
     { topic: "alpha", items: ["sq-hyptest", "sq-althyp"] },

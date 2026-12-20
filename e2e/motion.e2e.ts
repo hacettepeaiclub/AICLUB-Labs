@@ -106,6 +106,7 @@ const exercise: Record<string, (page: Page) => Promise<void>> = {
       .click();
     await clickAndAdvance(button(page, "Hash it again"));
   },
+  "search-trees": (page) => clickAndAdvance(button(page, "Add the next number")),
   "hash-tables": async (page) => {
     const first = stage(page);
     await first.getByRole("textbox", { name: "A key" }).fill("motion-check");

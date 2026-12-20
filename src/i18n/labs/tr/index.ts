@@ -3,6 +3,7 @@ import generalization from "./generalization";
 import jepa from "./jepa";
 import languageModel from "./language-model";
 import linearRegression from "./linear-regression";
+import searchTrees from "./search-trees";
 import pca from "./pca";
 import attention from "./attention";
 import backpropagation from "./backpropagation";
@@ -35,6 +36,7 @@ import type { LabsCopy } from "../types";
 export const trLabs: LabsCopy = {
   "language-model": languageModel,
   "linear-regression": linearRegression,
+  "search-trees": searchTrees,
   jepa,
   pca,
   diffusion,

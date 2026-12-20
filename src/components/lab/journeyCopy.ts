@@ -459,6 +459,28 @@ export const journeys: Record<string, { en: Journey; tr: Journey }> = {
       "Kapasite ikiye katlandığında pek çok ekleme taşıma gerektirmez. Bir kapasite artışının maliyetini, o ana kadarki ekleme başına ortalamayla karşılaştır.",
     ],
   },
+  "search-trees": {
+    en: [
+      "See why some search trees are quick and others are no better than a list.",
+      "Move the slider and follow the path from the root.",
+      "Watch how many comparisons it takes, then change the order of arrival.",
+      "You add the numbers from 1 to 1,000, smallest first. How many comparisons does it take to find 1,000?",
+      "1,000, because the tree is a single line.",
+      "About 10, because every step rules out half of the numbers.",
+      "About 500, because half of the numbers have to be looked at.",
+      "Each new number is larger than all the others, so it goes to the far right. A step then rules out a single number, not half of them. Shuffled, or in an AVL tree, the same numbers need far fewer.",
+    ],
+    tr: [
+      "Bazı arama ağaçlarının neden hızlı, bazılarının neden listeden farksız olduğunu gör.",
+      "Kaydırıcıyı oynat ve kökten aşağı inen yolu izle.",
+      "Kaç karşılaştırma yapıldığına bak, sonra geliş sırasını değiştir.",
+      "1'den 1.000'e kadar sayıları küçükten büyüğe ekliyorsun. 1.000'i bulmak kaç karşılaştırma ister?",
+      "1.000, çünkü ağaç tek bir çizgi olur.",
+      "Yaklaşık 10, çünkü her adım sayıların yarısını eler.",
+      "Yaklaşık 500, çünkü sayıların yarısına bakmak gerekir.",
+      "Her yeni sayı öncekilerin hepsinden büyük olduğu için en sağa gider. Böylece bir adım, sayıların yarısını değil, yalnızca birini eler. Aynı sayılar karışık sırayla ya da bir AVL ağacında çok daha az karşılaştırma ister.",
+    ],
+  },
   "cryptographic-hashing": {
     en: [
       "See how a tiny edit changes a fixed-length fingerprint.",

@@ -14,6 +14,8 @@ import { SOURCES, formatSource, type SourceId } from "./sources";
 
 /** Exactly what each register returned, field by field. */
 const VERIFIED: Record<SourceId, { year: number | null; doi: string | null; mustSay: string }> = {
+  hibbard: { year: 1962, doi: "10.1145/321105.321108", mustSay: "Hibbard" },
+  avl: { year: 1962, doi: null, mustSay: "Landis" },
   openIntro: { year: 2019, doi: null, mustSay: "Çetinkaya-Rundel" },
   anscombe: { year: 1973, doi: "10.1080/00031305.1973.10478966", mustSay: "Anscombe" },
   shannon: { year: 1948, doi: "10.1002/j.1538-7305.1948.tb01338.x", mustSay: "Shannon" },
@@ -82,6 +84,7 @@ const LAB_SOURCES: Record<string, readonly SourceId[]> = {
   "floating-point": ["ieee754", "goldberg", "ecma262", "bfloat16", "mixedPrecision"],
   convolution: ["lecunZip", "convArithmetic", "vgg", "alexnet", "hubelWiesel"],
   "hash-tables": ["peterson", "linearProbing", "birthday", "amortized", "javaApi"],
+  "search-trees": ["hibbard", "avl"],
   backpropagation: ["backpropagation", "linnainmaa", "griewank", "autodiffSurvey", "vanishing"],
   "cache-locality": ["drepper", "memoryWall", "blocked", "locality"],
   "race-condition": ["ostep", "mutex", "concurrencyBugs", "therac"],

@@ -53,7 +53,7 @@ Araştırma tarihi: 16 Ekim 2026.
 
 ## 4. Lab lab kaynaklar
 
-Toplam 129 kaynak: 65 video, 14 üniversite dersi kaydı, 24 kitap bölümü, 15 makale, 8 ders notu/belge, 3 etkileşimli sayfa. Bu liste `src/labs/learning.ts` ile aynıdır; uygulamadaki tek kaynak odur.
+Toplam 135 kaynak: 67 video, 15 üniversite dersi kaydı, 25 kitap bölümü, 15 makale, 9 ders notu/belge, 4 etkileşimli sayfa. Bu liste `src/labs/learning.ts` ile aynıdır; uygulamadaki tek kaynak odur.
 
 ### Attention
 
@@ -203,6 +203,20 @@ Toplam 129 kaynak: 65 video, 14 üniversite dersi kaydı, 24 kitap bölümü, 15
 
 3. **Dolunca iki katına çıkmak**
    - **[Ders notu]** [java.util.HashMap (Java SE 21 API)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html), Oracle. Java'nın kendi kuralı: 0,75 doluluk, sonra yaklaşık iki kat kova.
+
+### İkili arama ağaçları
+
+1. **Arama ve ekleme**
+   - **[Video]** [Data structures: Binary Search Tree](https://www.youtube.com/watch?v=pYT9F8_LFTM), mycodeschool (19:27). Arama ağacının ne olduğu ve neden listeden iyi olduğu.
+   - **[Kitap]** [Algorithms, 4th ed.: 3.2 Binary Search Trees](https://algs4.cs.princeton.edu/32bst/), Robert Sedgewick, Kevin Wayne. Rastgele anahtarlar için ortalama maliyet, en kötü durum ve kod.
+
+2. **Döndürme ve denge**
+   - **[Video]** [Balanced binary search tree rotations](https://www.youtube.com/watch?v=q4fnJZr8ztY), WilliamFiset (8:51). Bağ bağ çizilen döndürmeler.
+   - **[Ders]** [7. Binary Trees, Part 2: AVL (6.006, Spring 2020)](https://www.youtube.com/watch?v=U1JYwHcFfso), MIT OpenCourseWare (54:08). Döndürmelerin yüksekliği nasıl logaritmik tuttuğu.
+   - **[Etkileşimli]** [VisuAlgo: Binary Search Tree, AVL Tree](https://visualgo.net/en/bst), Steven Halim. Kendi ağacını kurup her işlemi adım adım izlemek.
+
+3. **Gerçek bir kütüphanede**
+   - **[Ders notu]** [java.util.TreeMap (Java SE 21 API)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html), Oracle. Java'nın kırmızı-siyah ağaçla kurulan sıralı haritası.
 
 ### Hipotez testi
 

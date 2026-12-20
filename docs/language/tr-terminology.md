@@ -424,6 +424,41 @@ yapılmadı.
 
 ---
 
+## search-trees
+
+Kısaltmalar: **GAZİ-AĞAÇ** M. Ali Akcayol, Gazi Üniversitesi, *Dengelenmiş Ağaçlar*
+([Ders sunumu](https://bigdata.gazi.edu.tr/akcayol/files/DSL7BTrees.pdf)).
+
+### İkili arama ağacı, düğüm, kök
+
+- **Tanım:** Her düğümünde bir sayı bulunan, düğümün solundaki sayıların ondan
+  küçük, sağındakilerin ondan büyük olduğu ağaç. En üstteki düğüm köktür.
+- **Tercih:** ikili arama ağacı; kısaca arama ağacı. Düğüm, kök. "Anahtar" yerine
+  lab boyunca "sayı" denir; sonuç bölümü hash tablolarıyla bağ kurarken
+  "anahtar" der.
+- **Kaynak:** Ankara Üniversitesi ders metinleri düğüm ve kök der (bkz.
+  backpropagation, hesaplama çizgesi); "ikili arama ağacı" için proje kararı.
+
+### Yükseklik
+
+- **Tanım:** Kökten aşağı en uzun yoldaki düğüm sayısı. Bir aramanın yapabileceği
+  en çok karşılaştırmaya eşittir.
+- **Tercih:** yükseklik. "Derinlik" kullanılmaz.
+- **Karıştırılmaması gereken:** Bazı kaynaklar düğümleri değil bağları sayar;
+  onlarda aynı ağacın yüksekliği bir eksiktir.
+- **Kaynak:** GAZİ-AĞAÇ ("yükseklik farkı en fazla bir olabilir").
+
+### Döndürme, dengeli ağaç, AVL ağacı
+
+- **Tanım:** Döndürme, bir düğümü üstündekinin yerine çıkaran ve soldan sağa
+  sırayı bozmayan değişikliktir. AVL ağacı, her düğümün iki yanındaki yükseklik
+  farkını döndürmelerle en çok 1'de tutar.
+- **Tercih:** döndürme ("rotasyon" değil); dengeli ağaç; AVL ağacı. Dengesi
+  korunmayan ağaca "düz ağaç" denir. Çift döndürme iki döndürme sayılır.
+- **Kaynak:** GAZİ-AĞAÇ ("Sağa Döndürme", "Çift Döndürme", "Dengelenmiş Ağaçlar").
+
+---
+
 ## sorting
 
 ### Seçmeli sıralama, eklemeli sıralama ve terslik
