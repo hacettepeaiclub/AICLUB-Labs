@@ -134,6 +134,8 @@ const LAB_ORDER = [
   "convolution",
   "attention",
   "language-model",
+  // The other way to generate: a whole image at once, instead of word by word.
+  "diffusion",
   "reinforcement-learning",
   // Before the map that flattens 300 numbers onto its two widest directions.
   "pca",

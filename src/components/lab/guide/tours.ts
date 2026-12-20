@@ -69,28 +69,41 @@ type Tours = {
  */
 export const TOURS: Tours = {
   diffusion: {
-    experiment: [
+    noise: [
       { id: "compare", target: { part: "viewport" } },
       {
-        id: "noise",
+        id: "more",
         target: { part: "primary", select: "input[type=range]" },
-        action: { kind: "slide", to: 0.9 },
+        action: { kind: "slide", to: 0.75 },
       },
+      { id: "guess", target: { part: "figures" } },
+    ],
+    steps: [
+      { id: "noise", target: { part: "viewport" } },
       {
-        id: "step",
-        target: { part: "primary", select: "button", nth: 0 },
-        action: { kind: "click" },
+        id: "many",
+        target: { part: "primary", select: "input[type=range]" },
+        action: { kind: "slide", to: 1 },
       },
+      { id: "run", target: { part: "primary", select: "button" }, action: { kind: "click" } },
+    ],
+    known: [
+      { id: "ring", target: { part: "viewport" } },
       {
-        id: "prior",
+        id: "remove",
         target: { part: "primary", select: "input[type=checkbox]" },
         action: { kind: "click" },
       },
+      { id: "result", target: { part: "figures" } },
+    ],
+    many: [
+      { id: "grid", target: { part: "viewport" } },
       {
-        id: "finish",
-        target: { part: "primary", select: "button", nth: 1 },
-        action: { kind: "click" },
+        id: "share",
+        target: { part: "primary", select: "input[type=range]" },
+        action: { kind: "slide", to: 0.78 },
       },
+      { id: "count", target: { part: "figures" } },
     ],
   },
   pca: {

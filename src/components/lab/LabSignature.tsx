@@ -360,6 +360,32 @@ function Shape({ slug }: { slug: string }) {
         </g>
       );
     }
+    case "diffusion": {
+      // Three looks at one ring: noise, half way, and what is left.
+      return (
+        <g>
+          {Array.from({ length: 147 }, (_, i) => {
+            const panel = Math.floor(i / 49);
+            const x = i % 7;
+            const y = Math.floor(i / 7) % 7;
+            const r = Math.hypot(x - 3, y - 3);
+            const ring = r > 1.5 && r < 3.3 ? 1 : 0;
+            return (
+              <rect
+                key={i}
+                x={2 + panel * 21.5 + x * 2.5}
+                y={11 + y * 2.5}
+                width="2.1"
+                height="2.1"
+                opacity={((2 - panel) * rng() + panel * ring) / 2}
+                className={`${panel > 1 ? "fill-data" : "fill-fg-faint"} sig-pop`}
+                style={at(panel * 0.3)}
+              />
+            );
+          })}
+        </g>
+      );
+    }
     case "generalization": {
       return (
         <g>

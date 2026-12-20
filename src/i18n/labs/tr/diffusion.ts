@@ -7,49 +7,130 @@ import type en from "../en/diffusion";
  * docs/language/tr-style.md dosyasındadır.
  */
 
+/** Küçük paylarda daha çok basamak; sıfır sayılacak kadar küçükse hiç. */
+const digits = (share: number) => (share < 0.00005 || share >= 0.1 ? 0 : share < 0.001 ? 2 : 1);
+
 const copy: typeof en = {
-  draft: true,
-  experiment: {
-    shapes: ["Halka", "Artı", "Elmas", "Çubuklar"],
-    sampleLabel: "Şu anki örnek xₜ",
-    estimateLabel: "Temiz örnek tahmini E[x₀|xₜ]",
-    posteriorHint:
-      "Yüzdeler, bu modelde izin verilen üç ya da dört şeklin sonsal (posterior) olasılıklarını gösterir. Piksel değerleri ekranda gösterim aralığına kırpılır. Hesaplarda piksel değerleri kırpılmadan kullanılır.",
-    noiseStep: "Gürültü adımı t (değiştirirsen deney yeniden başlar)",
-    reverseStep: "Bir ters adım at",
-    finish: "Kalan ters adımları hesapla",
-    newSeed: "Yeni tohum (seed)",
-    startFromNoise: "Yalnızca gürültüyle başla",
-    excludeSource: "Kaynak şekli önsel dağılımdan çıkar",
-    stepsLeft: "Kalan ters adım sayısı",
-    signalFraction: "Sinyal payı ᾱ",
-    sourceShape: "Kaynak şekli seç",
-    sourceLabel: "İleri süreçte gürültü eklenen şekil",
+  percent: (share: number) => `%${(share * 100).toFixed(digits(share)).replace(".", ",")}`,
+  decimal: (n: number) => n.toFixed(0),
+  shapes: ["Halka", "Artı", "Elmas", "Çubuklar"],
+  shape: "Şekil",
+  odds: "Her şeklin olasılığı",
+  newNoise: "Yeni gürültü",
+  noise: {
+    title: "Bir şekle gürültü eklemek",
+    question: "Bir şeklin tanınmaz olması için ne kadar gürültü gerekir?",
+    lede: "Her adımda görüntünün bir kısmı yerini rastgele gürültüye bırakır. Kaydırıcıyı oynat ve şekli seçemediğin adımı bul. Model de aynı görüntüye bakıp kendi tahminini verir.",
     caption:
-      "İleri süreçte xₜ = √ᾱ x₀ + √(1−ᾱ) ε bağıntısıyla gürültü eklenir. Ters süreç, şu anki örnekten temiz örneği tahmin eder ve aynı girdilerle aynı sonucu veren bir DDIM adımı uygular. Ters adım, şu anki örneği ve izin verilen şekilleri kullanır. Şu anki örneğin hangi şekilden üretildiği ve ilk eklenen gürültü bu adıma verilmez. Kutuyu işaretlediğinde kaynak şekil, izin verilen şekiller listesinden çıkar.",
-    modelTitle: "Ters süreç hangi bilgileri kullanır?",
-    modelBody:
-      "Bu deneyde bir yapay sinir ağı eğitilmez. Model, Gauss gürültüsü ve izin verilen şekillere eşit olasılık veren bir önsel dağılım varsayımıyla sonsal ortalamayı tam olarak hesaplar. Başlangıçta dört şekle izin verilir. Kaynak şekli çıkarırsan üç şekil kalır. Eğitilen diffusion modelleri gürültü gidericiyi veriden öğrenir. Bu model yalnızca önsel dağılımdaki şekillerden görüntü hesaplar. Yeni nesneler üretemez, metinden görüntü üretemez ve fotoğraf oluşturamaz. Yalnızca gürültüyle başlamak, ileri sürecin sonundaki (t = 60) dağılımı yaklaşık olarak temsil eder. Son ters adımdaki örnek, şekillerin sonsal olasılıklarla ağırlıklandırılmış ortalamasıdır.",
+      "Model dört şekil bilir ve her birinin olasılığını hesaplar. Doğru şekle verdiği olasılık 50. adıma kadar ortalama %90'ın üstündedir; oysa şekli gözle seçmek daha önce zorlaşır. 60. adımda şekilden neredeyse hiçbir şey kalmaz ve dört şeklin olasılıkları birbirine yaklaşır.",
+    clean: "Şekil",
+    noisy: (step: number) => `Gürültü adımı: ${step}`,
+    noisyLabel: (shape: string, step: number) =>
+      `Gürültü eklenmiş şekil: ${shape}. Gürültü adımı: ${step}/60.`,
+    step: "Gürültü adımı",
+    signal: "Sinyal payı",
+    signalHint: "gerisi gürültü",
+    guess: "Modelin tahmini",
+    guessHint: "en olası şekil",
+    announce: (step: number, guess: string) => `Gürültü adımı: ${step}. Modelin tahmini: ${guess}.`,
+  },
+  steps: {
+    kicker: "Neden bu kadar çok adım?",
+    title: "Tek adım bulanık bir görüntü, çok adım bir şekil verir",
+    lede: "Yalnızca gürültüyle başla; içinde gizli bir şekil yok. Önce tek adımda geri dön. Sonra adım sayısını artırıp yeniden dene.",
+    caption:
+      "Yalnızca gürültü varken dört şeklin olasılıkları birbirine yakındır. Bu yüzden tek adımda en iyi tahmin dördünün ortalamasıdır, yani bulanık bir görüntü. Adım sayısı artınca görüntü tahmine doğru her seferinde yalnızca biraz ilerler. Bir şeklin küçük üstünlüğü sonraki adımda büyür ve sonunda tek bir şekil kalır. Aynı gürültü ve aynı adım sayısı her zaman aynı sonucu verir. Bu yöntemin adı DDIM'dir.",
+    start: "Yalnızca gürültü",
+    sample: "Şu anki görüntü",
+    result: "Sonuç",
+    sampleLabel: (done: number, count: number) =>
+      `Ters adımlardan sonraki görüntü. Atılan adım: ${done}/${count}.`,
+    estimate: "Modelin tahmini",
+    estimateLabel: (shape: string, percent: string) =>
+      `Bilinen şekillerin olasılıklarıyla ağırlıklı ortalaması. En olası şekil: ${shape}, ${percent}.`,
+    count: "Adım sayısı",
+    run: "Bütün adımları at",
+    one: "Bir adım at",
+    again: "Gürültüye dön",
+    left: "Kalan adım",
+    likely: "En olası şekil",
+    announce: (count: number, shape: string, percent: string) =>
+      `Bitti. Adım sayısı: ${count}. Son adımda en olası şekil: ${shape}, ${percent}.`,
+  },
+  known: {
+    kicker: "Yeni bir şey üretebilir mi?",
+    title: "Model bilmediği şekli geri getiremez",
+    lede: "Soldaki gürültülü görüntü bir halkadan yapıldı ve halka hâlâ kolayca seçiliyor. Halkayı modelin bildiği şekillerden çıkar ve sonuca bak.",
+    caption:
+      "Geri dönüşte yalnızca gürültülü görüntü ve modelin bildiği şekiller kullanılır; görüntünün hangi şekilden yapıldığı modele söylenmez. Halka bilinmiyorsa, gürültü 5 adım kadar az olsa da başka bir şekil gelir. Gürültü azken bu şekil, halkaya en yakın olan elmastır. Daha çok adım atmak işe yaramaz, çünkü eksik olan bilgidir.",
+    known: "Modelin bildiği şekiller",
+    source: "Görüntünün yapıldığı şekil",
+    noisy: "Gürültülü görüntü",
+    result: "Geri dönüşün sonucu",
+    returned: "Gelen şekil",
+    same: "görüntünün yapıldığı şekil",
+    other: "görüntünün yapıldığı şekil değil",
+    announce: (source: string, result: string) =>
+      `Görüntünün yapıldığı şekil: ${source}. Gelen şekil: ${result}.`,
+  },
+  many: {
+    kicker: "Çeşitlilik nereden gelir?",
+    title: "Sonuçlar verideki oranları izler",
+    lede: "Kırk farklı gürültü, her biri bir şekle dönüştürüldü. Halkaların verideki payını değiştir ve sonuçlardaki halkaları say.",
+    caption:
+      "Tek bir başlangıcın hangi şekle dönüşeceğini gürültü belirler. Kaç başlangıcın hangi şekle dönüşeceğini ise veri belirler: veride sık görülen şekil sonuçlarda da sık görülür. Bunun için yeterince adım gerekir. Paylar eşitken 2 adımda da şekiller nettir ama başlangıçların çoğu halkaya ya da elmasa gider; ortalamaya en yakın iki şekil bunlardır.",
+    gridLabel: (count: number, summary: string) => `${count} sonuç. ${summary}.`,
+    counts: "Her şekilden kaç sonuç çıktığı",
+    share: "Halkaların verideki payı",
+    rings: "Sonuçlardaki halka sayısı",
+    expected: "Beklenen",
+    expectedHint: "verideki pay × 40",
+  },
+  real: {
+    title: "Eğitilmiş bir modelin farkı",
+    body: "Burada yapay sinir ağı eğitilmez. Bilinen dört şekil varken en iyi gürültü giderici tam olarak hesaplanabilir ve yalnızca bu dört şekli geri verebilir. Görüntü üreten bir model gürültü gidericisini çok sayıda görüntüden öğrenir. Öğrendiği, hesaplanan en iyiyle aynı olmaz; bu yüzden verisinde bulunmayan görüntüler de üretebilir. Veri azsa eğitilmiş model de verisini kopyalamaya başlar.",
+    link: "Öğrenmek mi, ezberlemek mi? Genelleme lab'ı",
+  },
+  sources: {
+    title: "Kaynaklar",
+    nonequilibrium: "Temel fikir: yapıyı adım adım bozmak, sonra geri dönüş yolunu öğrenmek.",
+    ddpm: "Bugün görüntüler için kullanılan biçim; gürültüyü bir ağ tahmin eder.",
+    ddim: "Buradaki adım: geri dönüşte yeni rastgelelik eklenmez, daha az adım kaliteden ödün vererek seçilebilir.",
+    memorization:
+      "Tam hesaplanan gürültü giderici yalnızca verisini yineler; veri azken eğitilmiş modeller de buna yaklaşır.",
   },
   recap: {
     lessons: [
-      "Ters süreç şu anki örneği ve önsel dağılımı kullanır; gizlenen özgün görüntüyü kullanmaz.",
-      "Önsel dağılımı değiştirmek, aynı başlangıç noktasından (aynı şekil ve tohumla t = 35) yeniden kurulan görüntüyü değiştirebilir.",
-      "Bu sonlu analitik model gürültü gidermeyi gösterir; yapay sinir ağı eğitmez.",
+      "Gürültü şekli yavaş yavaş siler. Göz şekli kaybettikten sonra da model onu bulabilir.",
+      "Tek adım, olası görüntülerin ortalamasını verir. Çok sayıda küçük adım tek bir görüntüye varır.",
+      "Geri dönüşte yalnızca modelin bildiği şeyler gelebilir.",
+      "Çeşitliliği gürültü, oranları veri belirler.",
     ],
+    footer:
+      "Model eğitilmiş değildir, tam hesaplanır: 16 × 16 piksellik dört şekil ve Gauss gürültüsü için Bayes kuralı. Dört şekle verilen başlangıç olasılıklarına önsel dağılım, görüntüye bakınca hesaplananlara sonsal olasılık denir. Pikseller yalnızca ekranda kırpılır. 60. adımda sinyalin %0,01'i kalır; bu yüzden yalnızca gürültüyle başlamak çok yakın bir yaklaşıklıktır.",
   },
   tour: {
-    intro: "Gürültü ekle, sonra önsel dağılımın ters adımları nasıl yönlendirdiğine bak.",
+    intro: "Bir şekle gürültü ekle, sonra geri dönüş yolunu izle.",
     stages: {
-      experiment: {
-        compare:
-          "Soldaki panel şu anki örnek. Sağdaki panel, izin verilen şekillerden hesaplanan temiz örnek tahmini.",
-        noise: "Gürültüyü artır. Bu, ileri deneyi seçilen adımda baştan başlatır.",
-        step: "Gerçek bir ters adım at. Özgün görüntü ve özgün gürültü bu hesaba verilmez.",
-        prior:
-          "Kaynak şekli önsel dağılımdan çıkar; deney aynı şekil ve tohumla t = 35'ten yeniden başlar. Sonra tekrarla. Daha çok adım, önsel dağılımda olmayan bilgiyi geri getirmez.",
-        finish:
-          "Kalan ters adımları hesapla; tahmin edilen görüntüyü ve sonsal olasılık çubuklarını karşılaştır.",
+      noise: {
+        compare: "Solda şekil, sağda aynı şeklin gürültü eklenmiş hâli var.",
+        more: "45. adım. Şekli seçmek zor ama model hâlâ neredeyse emin.",
+        guess: "Modelin en olası bulduğu şekil ve ona verdiği olasılık burada yazar.",
+      },
+      steps: {
+        noise: "Solda yalnızca gürültü var. Sağda modelin tahmini: dört şekil birden.",
+        many: "Şimdi tek adım yerine 60 küçük adım.",
+        run: "Tahmin her adımda bir şekle biraz daha yaklaşır.",
+      },
+      known: {
+        ring: "Gürültülü görüntüde halka kolayca seçiliyor ve temiz olarak geri geliyor.",
+        remove: "Model artık halkayı bilmiyor. Aynı gürültülü görüntüden başka bir şekil geldi.",
+        result: "Gelen şekil burada yazar.",
+      },
+      many: {
+        grid: "Kırk gürültü kırk şekle dönüştü. Renkli olanlar halkalar.",
+        share: "Şimdi verinin çoğu halka. Gürültüler aynı ama daha çoğu halkaya dönüştü.",
+        count: "Halka sayısı, verideki paya yakın kalır.",
       },
     },
   },

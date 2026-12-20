@@ -305,8 +305,9 @@ export const en = {
     diffusion: {
       title: "From noise to a guess",
       term: "Diffusion",
-      figure: "Gaussian noise and a finite prior",
-      description: "Explore a reverse process and the prior it depends on.",
+      figure: "noise on the left is taken away in steps until a ring is left.",
+      description:
+        "Take noise away step by step, and see why a model can only return what it knows.",
     },
     pca: {
       title: "The Widest Shadow",

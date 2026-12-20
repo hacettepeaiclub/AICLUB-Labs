@@ -1170,7 +1170,9 @@ Hafta XI, Ders 1: Sonsal Dağılım ve Beklenen Sonsal Kayıp*, Ankara
   örnek görüldükten sonra Bayes kuralıyla güncellenen olasılık. Sonsal
   ortalama E[x₀|xₜ], temiz örnek tahminidir (engine.ts `estimate`).
 - **Tercih:** önsel dağılım; sonsal olasılık (posterior); sonsal ortalama.
-  İlk geçtiği yerde İngilizcesi parantezde.
+  İlk geçtiği yerde İngilizcesi parantezde. Bölüm metinleri bunların yerine
+  "modelin bildiği şekiller" ve "olasılık" der; terimler özetin altındaki
+  notta bir kez adlandırılır.
 - **Kullanma:** "önbilgi", "başlangıç olasılığı", "seçenekler" (aynı kavrama başka adlar).
 - **Kaynak:** IST304
 
@@ -1183,7 +1185,7 @@ Hafta XI, Ders 1: Sonsal Dağılım ve Beklenen Sonsal Kayıp*, Ankara
 
 ### Tohum (seed), sinyal payı ᾱ
 
-- **Tercih:** rastgele tohum, düğmede "Yeni tohum (seed)"; ᾱ için "sinyal payı".
+- **Tercih:** rastgele tohum; düğmede "Yeni gürültü" (ziyaretçi için değişen, tohum değil gürültüdür); ᾱ için "sinyal payı".
 - **Kaynak:** Proje kararı.
 
 ---
