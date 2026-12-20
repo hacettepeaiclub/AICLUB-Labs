@@ -53,18 +53,16 @@ previews and forks are not, and browsers that send Do Not Track are skipped.
 Finder search text stays in the browser. Beyond page views, the site sends a few named events
 ([`src/app/analytics.ts`](src/app/analytics.ts)):
 
-| Event                                    | Properties                 | What it answers                                        |
-| ---------------------------------------- | -------------------------- | ------------------------------------------------------ |
-| `lab_open`                               | `lab`, `from`              | Which labs are opened, and from where                  |
-| `lab_end`                                | `lab`                      | How many people read a lab to the end                  |
-| `finder_open`                            | `via`                      | Whether the ⌘K finder is used, by key or button        |
-| `finder_empty`                           | None                       | How often a finder search yields no matches            |
-| `filter`                                 | `field`                    | Which fields people browse                             |
-| `game_start`, `game_stop`, `game_finish` | `seconds`, `best` (finish) | Whether the game in the mark is played and finished    |
-| `calc_lesson_done`                       | `lesson`, `model`          | Which calculator lessons are finished, on which model  |
-| `daily_finish`                           | `model`, `points`          | Whether the daily puzzle is played, and how hard it is |
-| `daily_share`                            | `model`                    | Whether people copy their puzzle result to share       |
-| `language`, `theme`                      | `to`                       | Which preferences people change                        |
+| Event                                    | Properties                 | What it answers                                       |
+| ---------------------------------------- | -------------------------- | ----------------------------------------------------- |
+| `lab_open`                               | `lab`, `from`              | Which labs are opened, and from where                 |
+| `lab_end`                                | `lab`                      | How many people read a lab to the end                 |
+| `finder_open`                            | `via`                      | Whether the ⌘K finder is used, by key or button       |
+| `finder_empty`                           | None                       | How often a finder search yields no matches           |
+| `filter`                                 | `field`                    | Which fields people browse                            |
+| `game_start`, `game_stop`, `game_finish` | `seconds`, `best` (finish) | Whether the game in the mark is played and finished   |
+| `calc_lesson_done`                       | `lesson`, `model`          | Which calculator lessons are finished, on which model |
+| `language`, `theme`                      | `to`                       | Which preferences people change                       |
 
 Page views are counted by address, so a page's Turkish views are under `/tr/`:
 add the two for a page's total. The events above do not depend on the address.

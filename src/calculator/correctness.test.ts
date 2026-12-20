@@ -12,19 +12,3 @@ describe("numerical calculus regressions", () => {
   it("rejects non-finite integrands", () =>
     expect(() => integrate(() => Infinity, 0, 1)).toThrow());
 });
-
-import { makePuzzle, judge } from "./daily";
-import { initialState } from "./engine/machine";
-it("checks the requested statistic rather than another matching row", () => {
-  const task = Array.from({ length: 100 }, (_, i) => makePuzzle("fx991ex", String(i)))
-    .flat()
-    .find((t) => t.kind === "mean")!;
-  const state = initialState("fx991ex");
-  state.stat.rows = [
-    { x: 0, y: 0 },
-    { x: 10, y: 0 },
-  ];
-  state.screen = { s: "statList", list: "oneVar", top: 0, back: { s: "calc" } };
-  expect(judge({ ...task, answer: 10 }, state).kind).toBe("wrong");
-  expect(judge({ ...task, answer: 5 }, state).kind).toBe("right");
-});
