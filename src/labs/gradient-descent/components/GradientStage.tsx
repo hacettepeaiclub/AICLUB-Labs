@@ -141,7 +141,14 @@ export function GradientStage() {
           <ul className="space-y-2">
             <li className="flex items-center gap-3">
               <svg width="34" height="10" aria-hidden className="shrink-0">
-                <line x1="1" y1="5" x2="33" y2="5" className="stroke-signal-cyan" strokeWidth="2" />
+                <line
+                  x1="1"
+                  y1="5"
+                  x2="33"
+                  y2="5"
+                  className="stroke-signal-violet"
+                  strokeWidth="2"
+                />
               </svg>
               <span className="text-caption text-fg">{g.direction.descent}</span>
             </li>

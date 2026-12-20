@@ -81,7 +81,7 @@ const copy: typeof en = {
 
   drop: {
     instruction:
-      "Başlangıç noktasını haritada seç. Adım boyunu değiştirmek için camgöbeği okun ucunu sürükle.",
+      "Başlangıç noktasını haritada seç. Adım boyunu değiştirmek için mor okun ucunu sürükle.",
     mapHint:
       "Başlangıç noktasını seçmek için haritaya dokun veya noktayı sürükle. Bıraktığında hareket başlar. Klavyede ok tuşları noktayı taşır, Enter hareketi başlatır.",
     handleLabel:
@@ -94,7 +94,7 @@ const copy: typeof en = {
     title: "Minimuma yaklaş",
     question: "Adım boyunu artırınca izlenen yol nasıl değişir?",
     caption:
-      "Camgöbeği ok ilk adımı ölçeğiyle gösterir. Oku uzat ve noktanın minimumu geçip geçmediğine bak.",
+      "Mor ok ilk adımı ölçeğiyle gösterir. Oku uzat ve noktanın minimumu geçip geçmediğine bak.",
   },
 
   direction: {
@@ -383,7 +383,7 @@ const copy: typeof en = {
       "Haritaya bir nokta bırak. Adım boyunu değiştir ve negatif gradyan yönündeki hareketin minimuma yaklaşıp yaklaşmadığını incele.",
     stages: {
       find: {
-        map: "Yukarıdan bakılan yüzey bu. Camgöbeği ok, ilk adımın gerçek boyutu.",
+        map: "Yukarıdan bakılan yüzey bu. Mor ok, ilk adımın gerçek boyutu.",
         step: "Bu kaydırıcı adım boyunu belirler. Tur adımı uzattı.",
         run: "Çalıştır: nokta yokuş aşağı adım adım iner. Fazla uzun bir adım hedefi aşar ve noktayı savurabilir.",
         figures:

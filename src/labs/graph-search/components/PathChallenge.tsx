@@ -94,7 +94,7 @@ export function PathChallenge() {
           options={CHALLENGES.map((m) => ({ value: m.id, label: c.maps[m.id].title }))}
           onChange={selectMaze}
         />
-        <Badge dotClassName={beaten === MAZE_IDS.length ? "bg-signal-green" : "bg-fg-faint"}>
+        <Badge dotClassName={beaten === MAZE_IDS.length ? "bg-signal-cyan" : "bg-fg-faint"}>
           {c.beaten(beaten, MAZE_IDS.length)}
         </Badge>
       </div>
@@ -166,7 +166,7 @@ export function PathChallenge() {
           className={cn(
             "verdict-enter rounded-card border px-5 py-4 text-body-sm",
             verdict.kind === "passed"
-              ? "border-signal-green/30 bg-signal-green/10 text-signal-green"
+              ? "border-signal-cyan/30 bg-signal-cyan/10 text-signal-cyan"
               : "border-signal-amber/30 bg-signal-amber/10 text-signal-amber",
           )}
         >

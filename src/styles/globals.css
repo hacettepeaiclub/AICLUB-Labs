@@ -52,24 +52,25 @@
      this tier carries. Same hue, enough of it to read. */
   --fg-faint: 134 134 154;
 
-  /* Phosphor green with a dark label. */
-  --accent: 167 239 158;
-  --accent-fill: 167 239 158;
-  --accent-soft: 32 55 35;
-  --accent-fg: 14 30 17;
-  --brand-end: 79 196 116;
+  /* Terminal blue with a dark label. */
+  --accent: 64 156 255;
+  --accent-fill: 64 156 255;
+  --accent-soft: 15 42 82;
+  --accent-fg: 2 16 38;
+  --brand-end: 92 124 255;
 
-  /* Live data. Inherited from the community site, where this blue is the
-     dominant highlight; here it is narrowed to one job — the value that is
-     changing right now. Never structural, never decorative. */
-  --data: 79 195 247;
+  /* Live data: a light blue, far brighter than the accent, with one job —
+     the value that is changing right now. Never structural or decorative. */
+  --data: 144 222 255;
 
-  /* Categorical signals (lab categories, data viz, states) */
-  --signal-cyan: 34 211 238;
-  --signal-green: 52 211 153;
+  /* Categorical signals (lab categories, data viz, states). Cyan is what
+     went right. Nothing on the site is green, and the cyans stay on the blue
+     side: a darker tint of a greener one reads as teal. */
+  --signal-violet: 200 148 255;
+  --signal-cyan: 78 205 255;
   --signal-amber: 251 191 36;
   --signal-rose: 251 113 133;
-  --signal-blue: 96 165 250;
+  --signal-pink: 249 168 212;
 
   /* Elevation. Dark ground takes a deep, wide shadow. */
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.5);
@@ -112,21 +113,21 @@
      surface, 4.53:1 on the worst of them now. */
   --fg-faint: 100 106 122;
 
-  /* Forest green stays legible on white; cyan is reserved for live data. */
-  --accent: 37 101 48;
-  --accent-fill: 37 101 48;
-  --accent-soft: 214 236 216;
+  /* A deeper blue stays legible on white; a lighter one is kept for live data. */
+  --accent: 0 82 196;
+  --accent-fill: 0 82 196;
+  --accent-soft: 216 230 252;
   --accent-fg: 255 255 255;
-  --brand-end: 38 123 69;
-  --data: 8 145 178;
+  --brand-end: 36 99 220;
+  --data: 2 132 199;
 
   /* Categorical signals at their 700 weights */
-  --signal-cyan: 14 116 144;
-  --signal-green: 4 120 87;
+  --signal-violet: 126 34 206;
+  --signal-cyan: 0 92 142;
   /* Amber also labels small calculator keys on the raised surface. */
   --signal-amber: 160 70 8;
   --signal-rose: 190 18 60;
-  --signal-blue: 29 78 216;
+  --signal-pink: 162 28 140;
 
   /* Elevation. Light ground takes a tighter, much softer shadow. */
   --shadow-card: 0 1px 2px rgb(15 18 32 / 0.06), 0 8px 24px -12px rgb(15 18 32 / 0.14);
@@ -247,7 +248,7 @@
   /* ---------------------------------------------------------------- */
   /* Ambient background (AmbientBackground.tsx).                       */
   /*                                                                   */
-  /* Full green terminal on the home page; quiet texture on lab routes. */
+  /* Full blue terminal on the home page; quiet texture on lab routes. */
   .ambient-terminal {
     position: absolute;
     inset: 0;
@@ -277,16 +278,16 @@
     );
   }
   :root[data-theme="dark"] #home-title {
-    /* A faint phosphor halo, without warping or animating the glyphs. */
+    /* A faint terminal halo, without warping or animating the glyphs. */
     text-shadow:
-      0 0 5px rgb(167 239 158 / 0.16),
-      0 0 14px rgb(167 239 158 / 0.08);
+      0 0 5px rgb(var(--accent) / 0.16),
+      0 0 14px rgb(var(--accent) / 0.08);
   }
   :root[data-theme="dark"] .terminal-hero-copy .text-data {
-    color: #a7ef9e;
+    color: rgb(var(--accent));
   }
   :root[data-theme="dark"] .terminal-hero-copy > p {
-    color: #c2d4c6;
+    color: #c3cfdf;
   }
   :root[data-theme="dark"] #labs > div:first-child {
     text-shadow: 0 2px 12px rgb(0 0 0 / 0.8);
@@ -313,10 +314,10 @@
     opacity: 0.3;
     background: radial-gradient(
       circle,
-      rgb(38 120 56 / 0.44),
-      rgb(38 120 56 / 0.3) 30%,
-      rgb(38 120 56 / 0.14) 50%,
-      rgb(38 120 56 / 0.04) 62%,
+      rgb(28 92 190 / 0.44),
+      rgb(28 92 190 / 0.3) 30%,
+      rgb(28 92 190 / 0.14) 50%,
+      rgb(28 92 190 / 0.04) 62%,
       transparent 72%
     );
   }
@@ -361,7 +362,7 @@
   /*                                                                   */
   /* The mark is the logo file used as a mask, so its geometry is the  */
   /* file's own alpha and nothing is redrawn. Behind the mask, a band  */
-  /* of green follows the strands —    */
+  /* of blue follows the strands —     */
   /* a signal through the network the logo already draws.             */
   /*                                                                   */
   /* The hairline under the header catches a short light where the     */
@@ -777,36 +778,36 @@
 /* Lab console roles. The homepage retains its own palette. These root values
    are also read by canvas renderers so theme changes use the same source. */
 :root {
-  --lab-ink-950: 9 13 11;
-  --lab-ink-900: 11 17 14;
-  --lab-ink-800: 16 23 19;
-  --lab-ink-700: 24 34 28;
-  --lab-fg: 231 239 232;
-  --lab-fg-muted: 168 184 172;
-  --lab-fg-faint: 146 165 151;
-  --lab-accent: 167 239 158;
-  --lab-accent-fill: 167 239 158;
-  --lab-accent-fg: 14 30 17;
-  --lab-accent-soft: 32 55 35;
-  --lab-data: 120 199 210;
+  --lab-ink-950: 9 12 19;
+  --lab-ink-900: 12 16 26;
+  --lab-ink-800: 17 23 36;
+  --lab-ink-700: 26 34 52;
+  --lab-fg: 231 237 245;
+  --lab-fg-muted: 169 180 195;
+  --lab-fg-faint: 147 161 178;
+  --lab-accent: 64 156 255;
+  --lab-accent-fill: 64 156 255;
+  --lab-accent-fg: 2 16 38;
+  --lab-accent-soft: 15 42 82;
+  --lab-data: 144 222 255;
   --lab-signal-amber: 251 191 36;
-  --lab-signal-green: 52 211 153;
+  --lab-signal-cyan: 78 205 255;
 }
 :root[data-theme="light"] {
-  --lab-ink-950: 244 247 244;
-  --lab-ink-900: 234 240 235;
+  --lab-ink-950: 244 246 250;
+  --lab-ink-900: 235 238 245;
   --lab-ink-800: 255 255 255;
-  --lab-ink-700: 222 233 224;
-  --lab-fg: 20 35 24;
-  --lab-fg-muted: 65 86 71;
-  --lab-fg-faint: 76 98 82;
-  --lab-accent: 37 101 48;
-  --lab-accent-fill: 37 101 48;
+  --lab-ink-700: 223 230 241;
+  --lab-fg: 23 31 45;
+  --lab-fg-muted: 69 81 100;
+  --lab-fg-faint: 80 92 113;
+  --lab-accent: 0 82 196;
+  --lab-accent-fill: 0 82 196;
   --lab-accent-fg: 255 255 255;
-  --lab-accent-soft: 214 236 216;
-  --lab-data: 15 112 128;
+  --lab-accent-soft: 216 230 252;
+  --lab-data: 0 116 176;
   --lab-signal-amber: 146 64 14;
-  --lab-signal-green: 6 96 68;
+  --lab-signal-cyan: 0 88 136;
 }
 .lab-console {
   --ink-950: var(--lab-ink-950);
@@ -822,7 +823,7 @@
   --accent-soft: var(--lab-accent-soft);
   --data: var(--lab-data);
   --signal-amber: var(--lab-signal-amber);
-  --signal-green: var(--lab-signal-green);
+  --signal-cyan: var(--lab-signal-cyan);
 }
 .lab-header {
   border-bottom: 1px solid rgb(var(--line) / 0.14);

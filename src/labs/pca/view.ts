@@ -3,7 +3,7 @@ import { mean, type Point } from "./engine";
 
 /**
  * The lab's colours, read through `labColor` so both themes work and nothing
- * is added to the shared stylesheet: your direction in blue, where the matrix
+ * is added to the shared stylesheet: your direction in light blue, where the matrix
  * sends it in amber, a direction that stays in the accent.
  */
 export const COLOR = {

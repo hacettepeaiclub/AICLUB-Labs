@@ -117,7 +117,7 @@ export function SortChallenge() {
           options={CHALLENGES.map((spec) => ({ value: spec.id, label: c.puzzles[spec.id].title }))}
           onChange={selectChallenge}
         />
-        <Badge dotClassName={beaten === IDS.length ? "bg-signal-green" : "bg-fg-faint"}>
+        <Badge dotClassName={beaten === IDS.length ? "bg-signal-cyan" : "bg-fg-faint"}>
           {c.beaten(beaten, IDS.length)}
         </Badge>
       </div>
@@ -214,7 +214,7 @@ export function SortChallenge() {
           className={cn(
             "verdict-enter rounded-card border px-5 py-4 text-body-sm",
             verdict.kind === "passed"
-              ? "border-signal-green/30 bg-signal-green/10 text-signal-green"
+              ? "border-signal-cyan/30 bg-signal-cyan/10 text-signal-cyan"
               : "border-signal-amber/30 bg-signal-amber/10 text-signal-amber",
           )}
         >

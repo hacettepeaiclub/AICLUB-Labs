@@ -59,17 +59,16 @@ function inks(): Ink {
      * used to be `accent`, which left the one thing actually moving the same
      * colour as the trail it had already left.
      *
-     * The goal line on the objective chart was `signalGreen`. It is a
-     * reference mark rather than a state, and with the cyan and amber arrows
-     * of section 2 it took this lab to four categorical signals; drawn faint
-     * and dashed it says the same thing and leaves the budget at two.
+     * The goal line on the objective chart has no signal colour. It is a
+     * reference mark rather than a state, and the violet and amber arrows of
+     * section 2 already use two; drawn faint and dashed it says enough.
      */
     path: color("accent", 0.85),
     pathNode: color("accent", 0.55),
     current: color("data"),
     start: color("fgMuted"),
     minimum: color("fg"),
-    gradient: color("signalCyan"),
+    gradient: color("signalViolet"),
     target: color("signalAmber"),
     chartLine: color("accent"),
     chartTolerance: color("fgFaint", 0.55),

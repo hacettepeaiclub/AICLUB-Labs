@@ -151,7 +151,7 @@ export function ChallengeStage() {
                     key={rule}
                     className={cn(
                       "flex gap-2",
-                      perfect.rules[rule] ? "text-signal-green" : "text-fg-muted",
+                      perfect.rules[rule] ? "text-signal-cyan" : "text-fg-muted",
                     )}
                   >
                     <span aria-hidden className="w-4 shrink-0 text-center font-mono">
@@ -170,7 +170,7 @@ export function ChallengeStage() {
             className={cn(
               "verdict-enter rounded-card border px-5 py-4 text-body-sm",
               current
-                ? "border-signal-green/30 bg-signal-green/10 text-signal-green"
+                ? "border-signal-cyan/30 bg-signal-cyan/10 text-signal-cyan"
                 : "border-line/10 bg-ink-950 text-fg-muted",
             )}
           >

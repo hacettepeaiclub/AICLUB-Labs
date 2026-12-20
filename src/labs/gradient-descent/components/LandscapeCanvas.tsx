@@ -274,7 +274,7 @@ function Handle({
       className="absolute flex size-11 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent active:cursor-grabbing"
       style={{ left: x, top: y }}
     >
-      <span className="block size-4 rounded-full border-2 border-ink-950 bg-signal-cyan shadow" />
+      <span className="block size-4 rounded-full border-2 border-ink-950 bg-signal-violet shadow" />
     </div>
   );
 }

@@ -38,7 +38,7 @@ export function Bars({ names, values, scale, signed = false, label }: BarsProps)
               <span
                 className={cn(
                   "absolute inset-y-0 rounded-sm",
-                  value < 0 ? "bg-signal-cyan" : "bg-accent",
+                  value < 0 ? "bg-signal-rose" : "bg-accent",
                 )}
                 style={
                   signed

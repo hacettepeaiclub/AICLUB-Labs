@@ -84,7 +84,7 @@ const copy = {
       `Five dials, x, a, b, c and d, at ${values}. The first is a control: drag it round, or use the arrow keys.`,
     stages: ["a = 1.5x", "b = tanh a", "c = b²", "d = 2c − 1"],
     dialLabel: "The first dial, x",
-    hint: "Drag the blue dial round, or focus it and use the arrow keys. Small turns show the ratio best.",
+    hint: "Drag the light blue dial round, or focus it and use the arrow keys. Small turns show the ratio best.",
     figures: {
       product: "Product of the links",
       productHint: "d′(x), by the chain rule",
@@ -165,7 +165,7 @@ const copy = {
       `A chain of ${depth} ${activation} layers. Bars show, on a log scale, how much gradient reaches each layer; at the input it is ${first}.`,
     handleLabel: "Number of layers",
     end: "end",
-    hint: "Drag the blue dot at the end, or focus it and use the left and right arrow keys.",
+    hint: "Drag the light blue dot at the end, or focus it and use the left and right arrow keys.",
     activationLabel: "Activation",
     activations: { sigmoid: "Sigmoid", tanh: "Tanh", relu: "ReLU" },
     weightLabel: "Weight w in every layer",

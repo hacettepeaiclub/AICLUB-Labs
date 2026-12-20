@@ -136,7 +136,7 @@ export function LineStage() {
                       seen === undefined
                         ? "bg-ink-900 text-fg-faint"
                         : seen
-                          ? "bg-signal-green/25 text-signal-green"
+                          ? "bg-signal-cyan/25 text-signal-cyan"
                           : "bg-signal-amber/25 text-signal-amber",
                     );
                     // Shape as well as colour: a hit is a dot, a miss a cross.

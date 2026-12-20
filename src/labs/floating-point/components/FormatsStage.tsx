@@ -135,7 +135,7 @@ export function FormatsStage() {
                     <p
                       className={cn(
                         "mt-2 flex items-start gap-2 text-caption",
-                        row.tone === "exact" && "text-signal-green",
+                        row.tone === "exact" && "text-signal-cyan",
                         row.tone === "rounded" && "text-fg-muted",
                         row.tone === "lost" && "text-signal-amber",
                         row.tone === "special" && "text-fg-muted",

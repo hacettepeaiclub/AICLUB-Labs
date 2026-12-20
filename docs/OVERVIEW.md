@@ -241,10 +241,10 @@ sideways. This is what keeps lab #40 from breaking lab #12.
 Full detail in [GUIDELINES.md](GUIDELINES.md). In one line: **calm luxury — the
 simulation is the loudest thing on the page, and the chrome never competes.**
 
-- Dark surfaces (`ink-*`), restrained navy blue accent, generous whitespace.
+- Dark surfaces (`ink-*`), restrained terminal-blue accent, generous whitespace.
 - The accent color marks primary actions and the current focus of a simulation —
   never large fills. `signal-*` colors are categorical and used consistently
-  _within_ a lab (comparing = amber, sorted = green, active = accent).
+  _within_ a lab (comparing = amber, right or solved = cyan, active = accent).
 - Never a hardcoded hex. DOM uses Tailwind classes; canvas and SVG-in-JS use
   `color()` from `design/tokens.ts`. Both read the same CSS custom properties, so
   a chip in the legend and a pixel on the canvas cannot disagree.

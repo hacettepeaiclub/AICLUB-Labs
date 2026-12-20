@@ -140,7 +140,7 @@ export const journeys: Record<string, { en: Journey; tr: Journey }> = {
     ],
     tr: [
       "Eğrilik ile adım boyu arasındaki ilişkiyi incele.",
-      "Haritada bir başlangıç noktası seç. Camgöbeği okun ucunu sürükleyerek adım boyunu artır.",
+      "Haritada bir başlangıç noktası seç. Mor okun ucunu sürükleyerek adım boyunu artır.",
       "Noktanın minimumu hangi ayarda geçmeye başladığına bak.",
       "Yüzeyin eğriliği arttı. Önce neyi denersin?",
       "Adım boyunu küçültüp iki yolu karşılaştırırım.",

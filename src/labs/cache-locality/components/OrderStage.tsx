@@ -121,7 +121,7 @@ export function OrderStage({ bench }: { bench: Bench }) {
                         walk === "column"
                           ? "bg-signal-amber/20 text-signal-amber"
                           : walk === "row"
-                            ? "bg-signal-green/20 text-signal-green"
+                            ? "bg-signal-cyan/20 text-signal-cyan"
                             : "bg-ink-900 text-fg-muted",
                       )}
                     >
@@ -143,7 +143,7 @@ export function OrderStage({ bench }: { bench: Bench }) {
                 {t.legendModel}
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="h-2 w-4 rounded-[2px] bg-signal-blue" />
+                <span className="h-2 w-4 rounded-[2px] bg-signal-violet" />
                 {t.legendMeasured}
               </span>
             </div>
@@ -173,7 +173,7 @@ export function OrderStage({ bench }: { bench: Bench }) {
                           style={{ width: `${Math.max(3, (model[o] / modelTop) * 100)}%` }}
                         />
                         <span
-                          className="block h-2 rounded-[2px] bg-signal-blue transition-[width] duration-slow ease-out-expo"
+                          className="block h-2 rounded-[2px] bg-signal-violet transition-[width] duration-slow ease-out-expo"
                           style={{
                             width:
                               ms === undefined || measuredTop === 0

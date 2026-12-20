@@ -13,7 +13,7 @@ import { orderedLabs, preloadLab } from "@/labs/registry";
 import { readVisits } from "@/labs/visits";
 import { CALCULATOR_PATH, labPath } from "@/lib/paths";
 
-/** The collection sits in a green terminal field; the hero keeps the copy central. */
+/** The collection sits in a blue terminal field; the hero keeps the copy central. */
 export function HomePage() {
   const t = useT();
   const { language } = useLanguage();

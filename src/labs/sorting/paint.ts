@@ -47,7 +47,7 @@ function inks(): Ink {
      * left to right — and `--data` is whatever the algorithm is touching this
      * frame: the pair under comparison and the value held out of the array.
      *
-     * Before this, settled bars and the rule under them were `signalCyan`
+     * Before this, settled bars and the rule under them were `signalViolet`
      * while the live pair was `accent`, which had the emphasis backwards: the
      * finished region was the brightest thing on the chart and the one bar
      * actually moving was the dullest. It also disagreed with the lab's own

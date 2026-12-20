@@ -227,7 +227,7 @@ export function GolfGame() {
                 <span
                   className={cn(
                     "absolute left-1/2 top-1/2 aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border-2",
-                    holed ? "border-signal-green bg-signal-green/25" : "border-fg/70 bg-ink-950/60",
+                    holed ? "border-signal-cyan bg-signal-cyan/25" : "border-fg/70 bg-ink-950/60",
                   )}
                   style={{ width: `${(CUP / BOUND) * 100}%` }}
                 />
@@ -362,7 +362,7 @@ function ShotLog({ shots }: { shots: readonly Shot[] }) {
             key={shots.length - recent.length + i}
             className={cn(
               s.result === "out" && "text-signal-rose",
-              s.result === "holed" && "text-signal-green",
+              s.result === "holed" && "text-signal-cyan",
             )}
           >
             {g.shotLine(
@@ -407,12 +407,12 @@ function HoleResult({
       className={cn(
         "verdict-enter space-y-2 rounded border px-4 py-3",
         good
-          ? "border-signal-green/40 bg-signal-green/10"
+          ? "border-signal-cyan/40 bg-signal-cyan/10"
           : "border-signal-amber/40 bg-signal-amber/10",
       )}
     >
       <p className="text-body text-fg">
-        <span className={cn("font-semibold", good ? "text-signal-green" : "text-signal-amber")}>
+        <span className={cn("font-semibold", good ? "text-signal-cyan" : "text-signal-amber")}>
           {holed || plan.spec.mode === "free" ? g.scoreNames[name] : g.didNotFinish}
         </span>{" "}
         {g.holeScore(strokes, plan.par)}
@@ -470,7 +470,7 @@ function Scorecard({ cards, current }: { cards: readonly Card[]; current: number
                 key={i}
                 className={cn(
                   "py-1",
-                  c.strokes !== null && c.strokes < c.plan.par && "text-signal-green",
+                  c.strokes !== null && c.strokes < c.plan.par && "text-signal-cyan",
                   c.strokes !== null && c.strokes > c.plan.par && "text-signal-amber",
                 )}
               >
@@ -502,7 +502,7 @@ function RoundEnd({
       <p className="font-mono text-display-lg tabular-nums text-fg">{signedPar(total)}</p>
       <p className="text-body-sm text-fg-muted">{g.end.relative}</p>
       {previousBest !== null && total < previousBest && (
-        <p className="text-body-sm text-signal-green">{g.end.newBest}</p>
+        <p className="text-body-sm text-signal-cyan">{g.end.newBest}</p>
       )}
       <Scorecard cards={cards} current={-1} />
       <ol className="mx-auto max-w-prose space-y-2 text-left text-body-sm text-fg">

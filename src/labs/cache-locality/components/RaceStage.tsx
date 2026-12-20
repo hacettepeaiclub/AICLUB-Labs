@@ -56,7 +56,7 @@ export function RaceStage({ bench }: { bench: Bench }) {
             <div
               className={cn(
                 "h-full rounded-pill transition-[width] duration-slow ease-out-expo",
-                kind === "row" ? "bg-signal-green" : "bg-signal-amber",
+                kind === "row" ? "bg-signal-cyan" : "bg-signal-amber",
               )}
               style={{ width: ms === null ? "0%" : `${Math.max(2, (ms / slowest) * 100)}%` }}
             />
@@ -154,13 +154,13 @@ function Walk({ kind }: { kind: "row" | "column" }) {
         fill="none"
         strokeWidth={1.4}
         strokeLinejoin="round"
-        className={kind === "row" ? "stroke-signal-green" : "stroke-signal-amber"}
+        className={kind === "row" ? "stroke-signal-cyan" : "stroke-signal-amber"}
       />
       <circle
         cx={6}
         cy={6}
         r={2.2}
-        className={kind === "row" ? "fill-signal-green" : "fill-signal-amber"}
+        className={kind === "row" ? "fill-signal-cyan" : "fill-signal-amber"}
       />
     </svg>
   );

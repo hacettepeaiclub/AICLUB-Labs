@@ -42,12 +42,12 @@ export interface LabEntry {
 
 /** Tailwind classes per category — keeps category color usage consistent. */
 export const CATEGORY_STYLE: Record<LabCategory, { dot: string; text: string }> = {
-  algorithms: { dot: "bg-signal-cyan", text: "text-signal-cyan" },
-  "data-structures": { dot: "bg-signal-green", text: "text-signal-green" },
+  algorithms: { dot: "bg-signal-violet", text: "text-signal-violet" },
+  "data-structures": { dot: "bg-signal-cyan", text: "text-signal-cyan" },
   "machine-learning": { dot: "bg-accent", text: "text-accent" },
   "neural-networks": { dot: "bg-signal-rose", text: "text-signal-rose" },
   systems: { dot: "bg-signal-amber", text: "text-signal-amber" },
-  theory: { dot: "bg-signal-blue", text: "text-signal-blue" },
+  theory: { dot: "bg-signal-pink", text: "text-signal-pink" },
 };
 
 /**
@@ -57,12 +57,12 @@ export const CATEGORY_STYLE: Record<LabCategory, { dot: string; text: string }> 
  * variables with its own values, so a glow reads on paper as well as ink.
  */
 export const CATEGORY_VAR: Record<LabCategory, string> = {
-  algorithms: "var(--signal-cyan)",
-  "data-structures": "var(--signal-green)",
+  algorithms: "var(--signal-violet)",
+  "data-structures": "var(--signal-cyan)",
   "machine-learning": "var(--accent)",
   "neural-networks": "var(--signal-rose)",
   systems: "var(--signal-amber)",
-  theory: "var(--signal-blue)",
+  theory: "var(--signal-pink)",
 };
 
 /** Short tags for the corner of a lab card. Language-neutral on purpose. */

@@ -10,7 +10,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses: Record<Variant, string> = {
-  // Theme-aware green fill and contrasting label; hover softly fades the fill.
+  // Theme-aware blue fill and contrasting label; hover softly fades the fill.
   primary:
     "bg-accent-fill text-accent-fg border border-accent/50 hover:border-accent hover:bg-accent-fill/85 active:bg-accent-fill",
   secondary: "bg-ink-700 text-fg border border-line/10 hover:bg-ink-700/70 active:bg-ink-800",

@@ -245,10 +245,10 @@ one logo; change that file and regenerate:
 npm i --no-save sharp && npm run icons
 ```
 
-The tab icon is `favicon.svg`: the deer alone, no ground, phosphor green when
-the browser is dark and dark green when it is light (`prefers-color-scheme`
+The tab icon is `favicon.svg`: the deer alone, no ground, bright blue when
+the browser is dark and deep blue when it is light (`prefers-color-scheme`
 inside the SVG). `favicon.ico` is for whatever does not draw SVG: the
-phosphor-green deer on the site's near-black, so it reads on any background.
+bright-blue deer on the site's near-black, so it reads on any background.
 At those sizes the mark is a solid silhouette, because its strands are thinner
 than a pixel. Home-screen icons cannot be transparent, so they are on the same
 near-black, with every strand drawn. The tool explains each choice.

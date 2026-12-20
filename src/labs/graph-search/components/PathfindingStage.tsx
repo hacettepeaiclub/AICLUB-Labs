@@ -173,7 +173,7 @@ export function PathfindingStage({
               {lab.legend.wall}
               <span className="ml-4 mr-1.5 inline-block size-2.5 rounded-[2px] bg-data/25 align-middle ring-1 ring-data" />
               {lab.legend.frontier}
-              <span className="ml-4 mr-1.5 inline-block size-2.5 rounded-[2px] bg-signal-cyan/25 align-middle" />
+              <span className="ml-4 mr-1.5 inline-block size-2.5 rounded-[2px] bg-signal-violet/25 align-middle" />
               {lab.legend.settled}
               <span className="ml-4 mr-1.5 inline-block size-2.5 rounded-[2px] bg-accent-fill align-middle" />
               {lab.legend.path}

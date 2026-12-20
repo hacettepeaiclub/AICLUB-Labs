@@ -26,7 +26,7 @@ import { TokenStrip } from "./TokenStrip";
 const STORAGE_KEY = "acl:tokenization:challenge";
 
 const VERDICT_STYLE = {
-  passed: "border-signal-green/40 text-signal-green",
+  passed: "border-signal-cyan/40 text-signal-cyan",
   "over-budget": "border-line/15 text-fg-muted",
   "missing-words": "border-signal-amber/40 text-signal-amber",
   untouched: "border-line/10 text-fg-faint",
@@ -68,7 +68,7 @@ export function TokenChallenge() {
           }))}
           onChange={(id) => setIndex(CHALLENGES.findIndex((x) => x.id === id))}
         />
-        <Badge dotClassName={beaten === CHALLENGES.length ? "bg-signal-green" : "bg-fg-faint"}>
+        <Badge dotClassName={beaten === CHALLENGES.length ? "bg-signal-cyan" : "bg-fg-faint"}>
           {t.common.solved(beaten, CHALLENGES.length)}
         </Badge>
       </div>

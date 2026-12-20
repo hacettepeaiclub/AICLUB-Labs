@@ -1,7 +1,7 @@
 /**
  * Generate browser and home-screen icons from the header's original mark.
- * SVG favicons use the terminal palette: dark green on light browser chrome,
- * phosphor green on dark chrome. Every other icon is phosphor green on the
+ * SVG favicons use the terminal palette: deep blue on light browser chrome,
+ * bright blue on dark chrome. Every other icon is bright blue on the
  * site's near-black ground, so it reads on any background. Small icons retain
  * the merged silhouette; home-screen icons keep all strands.
  *
@@ -16,8 +16,8 @@ const SOURCE = path.resolve("src/assets/aiclub-mark-white.webp");
 const OUT = path.resolve("public");
 
 /** Terminal accents on light and dark backgrounds. */
-const GREEN_DARK = "#276238";
-const GREEN_LIGHT = "#a7ef9e";
+const BLUE_DEEP = "#0052c4";
+const BLUE_BRIGHT = "#409cff";
 /** `--ink-950`, the page itself: the ground of the home-screen icons. */
 const INK = "#0a0a0f";
 
@@ -66,7 +66,7 @@ async function main() {
   const silhouette = (colour) => paint(silhouetteAlpha, bw, bh, colour);
 
   /**
-   * The mark in phosphor green, strand by strand. Painted through its alpha:
+   * The mark in bright blue, strand by strand. Painted through its alpha:
    * `tint` keeps lightness, so on this white mark it changed nothing.
    */
   const { width: lw, height: lh } = await sharp(mark).metadata();
@@ -74,11 +74,11 @@ async function main() {
     await sharp(mark).extractChannel("alpha").toColourspace("b-w").toBuffer(),
     lw,
     lh,
-    GREEN_LIGHT,
+    BLUE_BRIGHT,
   );
 
   /**
-   * A green deer, `fill` of the square, centred on the page's ink. `radius`
+   * A blue deer, `fill` of the square, centred on the page's ink. `radius`
    * rounds the corners (a share of the size) where nothing else crops them.
    */
   const grounded = async (size, source, fill, radius = 0) => {
@@ -110,7 +110,7 @@ async function main() {
   const { width: mw, height: mh } = await sharp(maskPng).metadata();
   const svg = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">`,
-    `<style>.deer{fill:${GREEN_DARK}}@media (prefers-color-scheme:dark){.deer{fill:${GREEN_LIGHT}}}</style>`,
+    `<style>.deer{fill:${BLUE_DEEP}}@media (prefers-color-scheme:dark){.deer{fill:${BLUE_BRIGHT}}}</style>`,
     `<mask id="m"><image href="data:image/png;base64,${maskPng.toString("base64")}"`,
     ` x="${(128 - mw) / 2}" y="${(128 - mh) / 2}" width="${mw}" height="${mh}"/></mask>`,
     `<rect class="deer" width="128" height="128" mask="url(#m)"/>`,
@@ -120,10 +120,10 @@ async function main() {
 
   // Search results and other sites show this one on a ground of their own
   // choosing, light or dark, so it brings its own.
-  const greenSilhouette = await silhouette(GREEN_LIGHT);
-  const ico16 = await grounded(16, greenSilhouette, 0.8, 0.2);
-  const ico32 = await grounded(32, greenSilhouette, 0.74, 0.2);
-  const ico48 = await grounded(48, greenSilhouette, 0.72, 0.2);
+  const blueSilhouette = await silhouette(BLUE_BRIGHT);
+  const ico16 = await grounded(16, blueSilhouette, 0.8, 0.2);
+  const ico32 = await grounded(32, blueSilhouette, 0.74, 0.2);
+  const ico48 = await grounded(48, blueSilhouette, 0.72, 0.2);
   await write(
     "favicon.ico",
     ico([

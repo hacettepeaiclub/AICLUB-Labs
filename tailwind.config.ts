@@ -48,11 +48,11 @@ export default {
         data: "rgb(var(--data) / <alpha-value>)",
         // Semantic / categorical (lab categories, states)
         signal: {
+          violet: "rgb(var(--signal-violet) / <alpha-value>)",
           cyan: "rgb(var(--signal-cyan) / <alpha-value>)",
-          green: "rgb(var(--signal-green) / <alpha-value>)",
           amber: "rgb(var(--signal-amber) / <alpha-value>)",
           rose: "rgb(var(--signal-rose) / <alpha-value>)",
-          blue: "rgb(var(--signal-blue) / <alpha-value>)",
+          pink: "rgb(var(--signal-pink) / <alpha-value>)",
         },
       },
       fontFamily: {

@@ -66,7 +66,7 @@ export function HypothesisChallenge() {
           }))}
           onChange={(next: ChallengeId) => setId(next)}
         />
-        <Badge dotClassName={solvedCount === CHALLENGES.length ? "bg-signal-green" : "bg-fg-faint"}>
+        <Badge dotClassName={solvedCount === CHALLENGES.length ? "bg-signal-cyan" : "bg-fg-faint"}>
           {t.common.solved(solvedCount, CHALLENGES.length)}
         </Badge>
       </div>
@@ -89,7 +89,7 @@ export function HypothesisChallenge() {
             className={cn(
               "rounded border px-4 py-3",
               verdict.solved
-                ? "border-signal-green/40 bg-signal-green/10"
+                ? "border-signal-cyan/40 bg-signal-cyan/10"
                 : "border-line/10 bg-ink-950",
             )}
           >

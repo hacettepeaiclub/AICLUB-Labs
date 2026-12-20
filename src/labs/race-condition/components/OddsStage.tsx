@@ -113,7 +113,7 @@ export function OddsStage() {
                     c === undefined
                       ? "rounded-full bg-ink-800"
                       : c === target
-                        ? "rounded-full bg-signal-green/80"
+                        ? "rounded-full bg-signal-cyan/80"
                         : "rounded-[2px] border-2 border-signal-amber",
                   )}
                 />
@@ -122,7 +122,7 @@ export function OddsStage() {
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-1 text-caption text-fg-muted" aria-hidden>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-signal-green/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-signal-cyan/80" />
               {t.legendRight(formatCount(target, language))}
             </span>
             <span className="flex items-center gap-1.5">

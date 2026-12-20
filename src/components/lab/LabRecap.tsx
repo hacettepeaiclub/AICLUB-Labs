@@ -41,7 +41,7 @@ export function LabRecap({ lessons, footer, title }: LabRecapProps) {
             <li key={lesson} className="flex items-start gap-3 text-body text-fg-muted">
               <span
                 aria-hidden
-                className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-pill bg-signal-green/15 text-caption text-signal-green"
+                className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-pill bg-signal-cyan/15 text-caption text-signal-cyan"
               >
                 ✓
               </span>

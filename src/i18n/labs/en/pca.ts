@@ -7,7 +7,7 @@ const copy = {
     question:
       "A matrix moves every arrow in space somewhere else. Aim the arrow and watch: most directions come out turned. Find the ones that do not.",
     planeLabel: (turn: string) =>
-      `Space, bent by the matrix: the box was a cube and the egg was a ball. The blue arrow is v; the amber arrow is where the matrix sends it, Av. They are ${turn} apart.`,
+      `Space, bent by the matrix: the box was a cube and the egg was a ball. The light blue arrow is v; the amber arrow is where the matrix sends it, Av. They are ${turn} apart.`,
     legendV: "v, your direction",
     legendAv: "Av, where the matrix sends it",
     legendFound: "a direction that stays",
@@ -109,7 +109,7 @@ const copy = {
     stages: {
       turn: {
         plane:
-          "The blue arrow is v, the amber one is Av: where the matrix sends it. Drag the picture to turn it.",
+          "The light blue arrow is v, the amber one is Av: where the matrix sends it. Drag the picture to turn it.",
         direction: "Aim v. Most directions come out turned.",
         turned: "Find where the turn is zero: that direction is an eigenvector.",
       },

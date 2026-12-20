@@ -28,7 +28,7 @@ const KIND_CLASS: Record<CellKind, string> = {
   floor: "bg-line/[0.04]",
   start: "bg-line/[0.04] ring-1 ring-line/20",
   tile: "bg-signal-amber/20 ring-2 ring-signal-amber",
-  goal: "bg-signal-green/20 ring-2 ring-signal-green",
+  goal: "bg-signal-cyan/20 ring-2 ring-signal-cyan",
 };
 
 /**
@@ -112,7 +112,7 @@ export function RoomGrid({
                         aria-hidden
                         className={cn(
                           "absolute inset-0 rounded-sm",
-                          value > 0 ? "bg-signal-green" : "bg-signal-rose",
+                          value > 0 ? "bg-signal-cyan" : "bg-signal-rose",
                         )}
                         style={{ opacity: tint * 0.28 }}
                       />
@@ -121,7 +121,7 @@ export function RoomGrid({
                       <span aria-hidden className="absolute inset-0 rounded-sm bg-accent/15" />
                     )}
                     {index === GOAL && (
-                      <span aria-hidden className="relative font-mono text-body text-signal-green">
+                      <span aria-hidden className="relative font-mono text-body text-signal-cyan">
                         ⌂
                       </span>
                     )}
