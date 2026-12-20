@@ -118,6 +118,7 @@ for (const language of ["tr", "en"] as const)
         await expect(collapse.getByLabel(w.stop, { exact: true })).toBeEnabled();
         await collapse.getByLabel(w.stop, { exact: true }).uncheck();
         await expect(method).toHaveValue("joint");
+        await page.locator("details.lab-deeper:has([data-jepa-application]) > summary").click();
         const application = page.locator("[data-jepa-application]");
         await application.locator('[data-query-texture="dots"]').click();
         await expect(application.locator('[data-query-texture="dots"]')).toHaveAttribute(
@@ -190,6 +191,7 @@ test("JEPA direct manipulation edits pixels, scrubs training, and searches with 
   await expect(flow.locator("[data-jepa-layers] svg")).toBeVisible();
   await flow.locator("[data-jepa-layers] select").selectOption("predictor");
   await expect(flow.locator("[data-jepa-layers] svg")).toHaveAttribute("aria-label", /4 → 16 → 4/);
+  await page.locator("details.lab-deeper:has([data-jepa-application]) > summary").click();
   const application = page.locator("[data-jepa-application]");
   await application.locator("[data-search-light]").scrollIntoViewIfNeeded();
   await expect(application.locator("[data-search-ready]")).toHaveAttribute(

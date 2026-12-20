@@ -63,8 +63,10 @@ export default function Jepa() {
         <TrainStage mode="train" />
       </LabSection>
 
-      {/* 3 — The same, with the slow copy off: zero loss, nothing learned. */}
+      {/* 3 — What the trained encoder is good for. Optional: the argument runs
+          from 2 straight to 4, and on a phone this is the longest section. */}
       <LabSection
+        deeper
         kicker={t.application.kicker}
         title={t.application.title}
         lede={t.application.lede}
@@ -72,11 +74,12 @@ export default function Jepa() {
         <ApplicationStage />
       </LabSection>
 
+      {/* 4 — The same, with the slow copy off: zero loss, nothing learned. */}
       <LabSection kicker={t.collapse.kicker} title={t.collapse.title} lede={t.collapse.lede}>
         <TrainStage mode="collapse" />
       </LabSection>
 
-      {/* 4 — Why the guess is a kind and not a picture. */}
+      {/* 5 — Why the guess is a kind and not a picture. */}
       <LabSection kicker={t.pixels.kicker} title={t.pixels.title} lede={t.pixels.lede}>
         <PixelsStage />
       </LabSection>
