@@ -16,7 +16,7 @@ const copy: typeof en = {
     question:
       "Bir matris, uzaydaki her oku başka bir oka dönüştürür. Kaydırıcılarla v'nin yönünü değiştir ve v ile Av'nin doğrultuları arasındaki açıya bak: çoğu yönde Av, v'nin doğrultusundan sapar. Açıyı 0°'ye yaklaştırarak doğrultusu değişmeyen yönleri bul.",
     planeLabel: (turn: string) =>
-      `Matrisin dönüştürdüğü uzay: kutu önce bir küptü, yumurta bir küreydi. Mavi ok v; turuncu ok, matrisin v'yi dönüştürdüğü ok Av. Doğrultuları arasındaki açı ${turn}.`,
+      `Matrisin dönüştürdüğü uzay: kutu önce bir küptü, yumurta bir küreydi. Açık mavi ok v; turuncu ok, matrisin v'yi dönüştürdüğü ok Av. Doğrultuları arasındaki açı ${turn}.`,
     legendV: "v, senin seçtiğin yön",
     legendAv: "Av, matrisin v'yi dönüştürdüğü ok",
     legendFound: "doğrultusu değişmeyen bir yön",
@@ -118,7 +118,7 @@ const copy: typeof en = {
     stages: {
       turn: {
         plane:
-          "Mavi ok v, turuncu ok Av: matrisin v'yi dönüştürdüğü ok. Görüntüyü döndürmek için sürükle.",
+          "Açık mavi ok v, turuncu ok Av: matrisin v'yi dönüştürdüğü ok. Görüntüyü döndürmek için sürükle.",
         direction: "v'nin yönünü değiştir. Çoğu yönde Av, v'den sapar.",
         turned:
           "Doğrultular arasındaki açıyı 0°'ye yaklaştır: açı 0°'ye yakınken lab, yakındaki özvektörü işaretler. Tam eşitlik, Au = λu olduğunda sağlanır.",

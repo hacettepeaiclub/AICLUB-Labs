@@ -134,7 +134,7 @@ export function GuessStrip() {
                         aria-hidden
                         className={cn(
                           "absolute -top-0.5 left-0 -translate-x-1/2 text-[0.7rem] font-bold leading-none",
-                          matched ? "text-signal-green" : "text-fg-faint",
+                          matched ? "text-signal-cyan" : "text-fg-faint",
                         )}
                       >
                         {matched ? "✓" : "✗"}
@@ -202,7 +202,7 @@ export function GuessStrip() {
                   {g.legendImagined}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span aria-hidden className="font-bold text-signal-green">
+                  <span aria-hidden className="font-bold text-signal-cyan">
                     ✓
                   </span>
                   {g.legendMatched}

@@ -70,7 +70,7 @@ export function DescentChallenge() {
           onChange={setSelected}
         />
         <Badge
-          dotClassName={solved.length === challengeOrder.length ? "bg-signal-green" : "bg-fg-faint"}
+          dotClassName={solved.length === challengeOrder.length ? "bg-signal-cyan" : "bg-fg-faint"}
         >
           {g.challenge.progress(solved.length, challengeOrder.length)}
         </Badge>
@@ -177,7 +177,7 @@ function ChallengeCard({ spec, onSolved }: { spec: ChallengeSpec; onSolved: () =
           /* Earned in context: it appears only once a run has actually been
              watched to the end, and it is a sentence rather than a badge. */
           revealed ? (
-            <span className={cn(verdict.kind === "solved" ? "text-signal-green" : "text-fg-muted")}>
+            <span className={cn(verdict.kind === "solved" ? "text-signal-cyan" : "text-fg-muted")}>
               <span className="font-medium">
                 {verdict.kind === "solved" ? g.challenge.pass : g.challenge.notYet}
               </span>{" "}

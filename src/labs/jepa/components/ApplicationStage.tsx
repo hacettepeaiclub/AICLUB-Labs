@@ -133,7 +133,7 @@ export function ApplicationStage() {
                       <div className="relative mx-auto h-12 w-6 rounded bg-line/10">
                         <span className="absolute inset-x-0 top-1/2 border-t border-line/30" />
                         <span
-                          className={`absolute inset-x-1 ${v < 0 ? "bg-data" : "bg-accent"}`}
+                          className={`absolute inset-x-1 ${v < 0 ? "bg-signal-rose" : "bg-accent"}`}
                           style={{
                             height: `${Math.abs(v) * 50}%`,
                             top: v < 0 ? "50%" : `${50 - v * 50}%`,

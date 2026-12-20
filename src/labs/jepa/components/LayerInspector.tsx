@@ -18,7 +18,7 @@ export function LayerInspector({ trace, initial }: { trace: Guess; initial: Netw
   const xs = [35, 180, 325];
   const at = (i: number, count: number) => 24 + ((i + 0.5) * 208) / count;
   const nodeColor = (value: number) =>
-    labColor(value < 0 ? "data" : "accent", 0.15 + 0.85 * Math.min(1, Math.abs(value)));
+    labColor(value < 0 ? "signalRose" : "accent", 0.15 + 0.85 * Math.min(1, Math.abs(value)));
   return (
     <details
       className="rounded-lg border border-line/20 bg-ink-800 p-3"

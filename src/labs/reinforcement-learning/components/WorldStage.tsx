@@ -163,7 +163,7 @@ export function WorldStage({ tileReward }: WorldStageProps) {
                         )}
                         <span
                           className={cn(
-                            part.amount > 0 ? "text-signal-green" : "text-fg",
+                            part.amount > 0 ? "text-signal-cyan" : "text-fg",
                             part.kind === "goal" && "font-semibold",
                           )}
                         >

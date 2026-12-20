@@ -107,7 +107,7 @@ const copy = {
 
   neuron: {
     dragHint:
-      "Drag across the square to move the line; drag the blue tip to turn it and sharpen its edge.",
+      "Drag across the square to move the line; drag the light blue tip to turn it and sharpen its edge.",
     slideHandle: "The line's position. Arrow keys slide it along its arrow.",
     turnHandle:
       "The arrow's tip: the two weights. Left and right turn it, up and down sharpen or soften it.",

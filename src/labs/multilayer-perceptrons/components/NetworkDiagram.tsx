@@ -216,7 +216,7 @@ export function NetworkDiagram({
               // tellable apart in greyscale or with a colour deficiency.
               ctx.setLineDash(weight >= 0 ? [] : [4, 3]);
               ctx.strokeStyle = rgbString(
-                weight >= 0 ? palette().accent : palette().signalCyan,
+                weight >= 0 ? palette().accent : palette().signalRose,
                 Number(alpha.toFixed(3)),
               );
               ctx.stroke();
@@ -406,7 +406,7 @@ export function NetworkDiagram({
             ) : (
               <>
                 <span className="mx-1.5 text-fg-faint">{d.bias}</span>
-                <span className={readout >= 0 ? "text-accent" : "text-signal-cyan"}>
+                <span className={readout >= 0 ? "text-accent" : "text-signal-rose"}>
                   {formatNumber(readout, 2)}
                 </span>
               </>
@@ -449,7 +449,7 @@ export function NetworkDiagram({
               y1="4"
               x2="25"
               y2="4"
-              className="stroke-signal-cyan"
+              className="stroke-signal-rose"
               strokeWidth="2"
               strokeDasharray="4 3"
             />

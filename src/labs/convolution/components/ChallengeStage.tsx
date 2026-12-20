@@ -166,7 +166,7 @@ export function ChallengeStage() {
             className={cn(
               "verdict-enter rounded-card border px-5 py-4 text-body-sm",
               solvedNow
-                ? "border-signal-green/30 bg-signal-green/10 text-signal-green"
+                ? "border-signal-cyan/30 bg-signal-cyan/10 text-signal-cyan"
                 : "border-line/10 bg-ink-950 text-fg-muted",
             )}
           >
@@ -224,7 +224,7 @@ function Rules<K extends string>({
       {(Object.keys(text) as K[]).map((rule) => {
         const ok = !!rules?.[rule];
         return (
-          <li key={rule} className={cn("flex gap-2", ok ? "text-signal-green" : "text-fg-muted")}>
+          <li key={rule} className={cn("flex gap-2", ok ? "text-signal-cyan" : "text-fg-muted")}>
             <span aria-hidden className="w-4 shrink-0 text-center font-mono">
               {ok ? "✓" : "·"}
             </span>

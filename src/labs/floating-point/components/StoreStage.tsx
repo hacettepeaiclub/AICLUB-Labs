@@ -110,7 +110,7 @@ export function StoreStage() {
                 ) : null}
               </div>
               {exact && (
-                <p className="mt-3 flex items-center gap-2 text-caption text-signal-green">
+                <p className="mt-3 flex items-center gap-2 text-caption text-signal-cyan">
                   <span aria-hidden>✓</span>
                   {lab.storedExactly}
                 </p>

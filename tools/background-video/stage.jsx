@@ -6,7 +6,7 @@ const light = new URLSearchParams(location.search).get("theme") === "light";
 
 createRoot(document.getElementById("root")).render(
   <FaultyTerminal
-    tint={light ? "#52705B" : "#A7EF9E"}
+    tint={light ? "#4A6A96" : "#409CFF"}
     lightMode={light}
     glyphs="blocks"
     scale={1.5}

@@ -78,7 +78,7 @@ export function OrdersStage() {
                       aria-hidden
                       className={cn(
                         "font-mono text-caption tabular-nums",
-                        right ? "text-signal-green" : "text-signal-amber",
+                        right ? "text-signal-cyan" : "text-signal-amber",
                       )}
                     >
                       {right ? "2✓" : "1×"}

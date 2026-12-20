@@ -31,14 +31,14 @@ export const colors = {
   fg: "237 237 244",
   fgMuted: "158 158 178",
   fgFaint: "108 108 128",
-  accent: "167 239 158",
-  accentSoft: "32 55 35",
-  data: "79 195 247",
-  signalCyan: "34 211 238",
-  signalGreen: "52 211 153",
+  accent: "64 156 255",
+  accentSoft: "15 42 82",
+  data: "144 222 255",
+  signalViolet: "200 148 255",
+  signalCyan: "78 205 255",
   signalAmber: "251 191 36",
   signalRose: "251 113 133",
-  signalBlue: "96 165 250",
+  signalPink: "249 168 212",
 } as const;
 
 export type ColorToken = keyof typeof colors;
@@ -56,11 +56,11 @@ const CSS_VARIABLE: Palette = {
   accent: "--accent",
   accentSoft: "--accent-soft",
   data: "--data",
+  signalViolet: "--signal-violet",
   signalCyan: "--signal-cyan",
-  signalGreen: "--signal-green",
   signalAmber: "--signal-amber",
   signalRose: "--signal-rose",
-  signalBlue: "--signal-blue",
+  signalPink: "--signal-pink",
 };
 
 let cache: Palette | null = null;
@@ -122,11 +122,11 @@ export const color = (token: ColorToken, alpha = 1): string => rgb(palette()[tok
 /** Ordered categorical palette for data visualization inside labs. */
 export const categorical = (): readonly string[] => [
   color("accent"),
+  color("signalViolet"),
   color("signalCyan"),
-  color("signalGreen"),
   color("signalAmber"),
   color("signalRose"),
-  color("signalBlue"),
+  color("signalPink"),
 ];
 
 /** Shared lab palette, cached alongside the site palette. CSS and canvas use

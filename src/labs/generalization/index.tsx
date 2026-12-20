@@ -52,7 +52,7 @@ export default function GeneralizationLab() {
         {p.label === 1 ? (
           <circle cx={x} cy={y} r="2.8" className="fill-accent stroke-ink-950" />
         ) : (
-          <path d={`M${x} ${y - 3.5}l3.5 7h-7z`} className="fill-data stroke-ink-950" />
+          <path d={`M${x} ${y - 3.5}l3.5 7h-7z`} className="fill-signal-rose stroke-ink-950" />
         )}
       </g>
     );
@@ -78,7 +78,7 @@ export default function GeneralizationLab() {
                 aria-label={t.map}
                 className="mx-auto max-h-[28rem] w-full"
               >
-                <path d={cells[0]} className="fill-data/15" />
+                <path d={cells[0]} className="fill-signal-rose/15" />
                 <path d={cells[1]} className="fill-accent/20" />
                 {points.map(pointShape)}
               </svg>

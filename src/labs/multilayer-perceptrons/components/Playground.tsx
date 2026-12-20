@@ -39,7 +39,7 @@ function Legend() {
         {lab.classA}
       </span>
       <span className="inline-flex items-center gap-2">
-        <span className="size-2.5 rounded-[2px] bg-signal-cyan" />
+        <span className="size-2.5 rounded-[2px] bg-signal-rose" />
         {lab.classB}
       </span>
       <span className="inline-flex items-center gap-2">

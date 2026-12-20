@@ -266,7 +266,7 @@ export function LedgerStage() {
               </div>
             ) : null}
             {complete && (
-              <p className="mt-2 text-signal-green">
+              <p className="mt-2 text-signal-cyan">
                 {t.checked(formatValue(ADJ[0] ?? 0, 6), formatValue(numericW, 6))}
               </p>
             )}

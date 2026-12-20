@@ -107,7 +107,7 @@ export default {
   map: {
     kicker: "How is the best line found?",
     title: "Every line is a place on a map of the error",
-    lede: "A line is two numbers, its slope and its intercept. So every line is a point on the map below. Drag the green dot, or use the sliders. Dots on the same ring have the same sum of squares.",
+    lede: "A line is two numbers, its slope and its intercept. So every line is a point on the map below. Drag the blue dot, or use the sliders. Dots on the same ring have the same sum of squares.",
     mapLabel: (equation: string, error: string) =>
       `Map of every line by slope and intercept, with rings of equal error. You are at ${equation}, where the sum of squares is ${error}.`,
     plotLabel: (equation: string) => `The same line among the nine students: ${equation}.`,
@@ -156,7 +156,7 @@ export default {
         spread: "The measured spread, next to the one the formula gives.",
       },
       map: {
-        map: "Every point on this map is a line. The green dot is yours.",
+        map: "Every point on this map is a line. The blue dot is yours.",
         tilt: "The tour changed the slope. The dot moved on the map and the line turned.",
         lowest: "This is the lowest point, where the sum of squares is smallest.",
       },

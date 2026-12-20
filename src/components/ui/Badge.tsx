@@ -2,7 +2,7 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Optional colored dot class, e.g. "bg-signal-cyan". */
+  /** Optional colored dot class, e.g. "bg-signal-violet". */
   dotClassName?: string;
 }
 

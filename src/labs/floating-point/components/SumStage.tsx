@@ -212,7 +212,7 @@ export function SumStage() {
                   <p
                     className={
                       equal
-                        ? "rounded border border-signal-green/30 bg-signal-green/10 px-4 py-3 text-body-sm text-signal-green"
+                        ? "rounded border border-signal-cyan/30 bg-signal-cyan/10 px-4 py-3 text-body-sm text-signal-cyan"
                         : "rounded border border-signal-amber/30 bg-signal-amber/10 px-4 py-3 text-body-sm text-signal-amber"
                     }
                   >

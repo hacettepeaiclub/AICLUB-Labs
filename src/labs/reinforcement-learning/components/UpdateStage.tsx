@@ -84,7 +84,7 @@ export function UpdateStage({ run, tileReward }: UpdateStageProps) {
                       key={part.kind}
                       className="font-mono text-caption tabular-nums text-fg-muted"
                     >
-                      <span className={part.amount > 0 ? "text-signal-green" : "text-fg"}>
+                      <span className={part.amount > 0 ? "text-signal-cyan" : "text-fg"}>
                         {formatNumber(part.amount, 1)}
                       </span>{" "}
                       {copy.world.rewardKind[part.kind]}

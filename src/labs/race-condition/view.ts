@@ -2,20 +2,20 @@ import type { Language } from "@/app/preferences";
 import type { Thread } from "./engine";
 
 /**
- * The two threads' colours, used the same way in every section: A cyan, B
+ * The two threads' colours, used the same way in every section: A violet, B
  * rose. Never the only cue — every chip and card also carries the letter.
- * Green and amber stay free for the outcome: an update kept, an update lost.
+ * Cyan and amber stay free for the outcome: an update kept, an update lost.
  */
 export const THREAD_STYLE: Record<
   Thread,
   { border: string; text: string; line: string; chip: string; fill: string }
 > = {
   0: {
-    border: "border-signal-cyan/40",
-    text: "text-signal-cyan",
-    line: "bg-signal-cyan/15 ring-1 ring-signal-cyan/40",
-    chip: "bg-signal-cyan/20 text-signal-cyan",
-    fill: "fill-signal-cyan",
+    border: "border-signal-violet/40",
+    text: "text-signal-violet",
+    line: "bg-signal-violet/15 ring-1 ring-signal-violet/40",
+    chip: "bg-signal-violet/20 text-signal-violet",
+    fill: "fill-signal-violet",
   },
   1: {
     border: "border-signal-rose/40",

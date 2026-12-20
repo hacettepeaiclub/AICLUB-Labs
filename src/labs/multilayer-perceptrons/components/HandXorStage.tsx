@@ -127,7 +127,7 @@ export function HandXorStage() {
           />
           <p
             className={
-              atCeiling || beaten ? "text-body-sm text-signal-green" : "text-body-sm text-fg-muted"
+              atCeiling || beaten ? "text-body-sm text-signal-cyan" : "text-body-sm text-fg-muted"
             }
           >
             {mode === "one"

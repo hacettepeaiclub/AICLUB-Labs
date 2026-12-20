@@ -117,7 +117,7 @@ const copy: typeof en = {
   map: {
     kicker: "En iyi doğru nasıl bulunur?",
     title: "Her doğru, hata haritasında bir noktadır",
-    lede: "Bir doğruyu iki sayı belirler: eğim ve kesim noktası. Bu yüzden her doğru, aşağıdaki haritada bir noktadır. Yeşil noktayı sürükle ya da kaydırıcıları kullan. Aynı halkadaki noktaların kareler toplamı aynıdır.",
+    lede: "Bir doğruyu iki sayı belirler: eğim ve kesim noktası. Bu yüzden her doğru, aşağıdaki haritada bir noktadır. Mavi noktayı sürükle ya da kaydırıcıları kullan. Aynı halkadaki noktaların kareler toplamı aynıdır.",
     mapLabel: (equation: string, error: string) =>
       `Bütün doğruların eğime ve kesim noktasına göre haritası; halkalar eşit hatayı gösterir. Bulunduğun yer: ${equation}. Kareler toplamı ${error}.`,
     plotLabel: (equation: string) => `Aynı doğru, dokuz öğrencinin arasında: ${equation}.`,
@@ -167,7 +167,7 @@ const copy: typeof en = {
         spread: "Ölçülen yayılım, formülün verdiği yayılımın yanında.",
       },
       map: {
-        map: "Bu haritadaki her nokta bir doğru. Yeşil nokta senin doğrun.",
+        map: "Bu haritadaki her nokta bir doğru. Mavi nokta senin doğrun.",
         tilt: "Tur eğimi değiştirdi. Nokta haritada ilerledi, doğru da döndü.",
         lowest: "Burası en alçak nokta: kareler toplamının en küçük olduğu yer.",
       },

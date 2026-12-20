@@ -154,7 +154,7 @@ export function CostStage() {
             </div>
           ))}
           {result && (
-            <p className="text-body-sm text-signal-green">{t.agree(formatSmall(result.worst))}</p>
+            <p className="text-body-sm text-signal-cyan">{t.agree(formatSmall(result.worst))}</p>
           )}
         </div>
       }

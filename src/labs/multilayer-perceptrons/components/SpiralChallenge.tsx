@@ -131,7 +131,7 @@ export function SpiralChallenge() {
         readout={
           <div className="flex flex-wrap items-center gap-2">
             {/* A word as well as a colour: "Solved" / "Not yet". */}
-            <Badge dotClassName={solved ? "bg-signal-green" : "bg-fg-faint"}>
+            <Badge dotClassName={solved ? "bg-signal-cyan" : "bg-fg-faint"}>
               {solved ? lab.solvedBadge : lab.notYet}
             </Badge>
             <p className="text-caption text-fg-faint">

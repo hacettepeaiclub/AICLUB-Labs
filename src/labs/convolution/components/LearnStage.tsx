@@ -163,7 +163,7 @@ export function LearnStage() {
               </Panel>
             </div>
           </div>
-          <p className={done ? "text-body-sm text-signal-green" : "text-body-sm text-fg-muted"}>
+          <p className={done ? "text-body-sm text-signal-cyan" : "text-body-sm text-fg-muted"}>
             {done ? t.found(steps) : steps === 0 ? t.ready : t.searching}
           </p>
         </div>

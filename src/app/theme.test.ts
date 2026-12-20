@@ -26,6 +26,8 @@ function block(selector: string): Record<string, Rgb> {
 
 const dark = block(':root,\n:root[data-theme="dark"]');
 const light = block(':root[data-theme="light"]');
+const darkLab = block(":root {\n  --lab-ink-950");
+const lightLab = block(':root[data-theme="light"] {\n  --lab-ink-950');
 
 const channel = (v: number) => {
   const s = v / 255;
@@ -36,6 +38,15 @@ const luminance = ([r, g, b]: Rgb) =>
 const contrast = (a: Rgb, b: Rgb) => {
   const [x, y] = [luminance(a), luminance(b)];
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+};
+/** Hue in degrees: 120 is green, 220 is the brand's blue. */
+const hue = ([r, g, b]: Rgb): number => {
+  const max = Math.max(r, g, b);
+  const span = max - Math.min(r, g, b);
+  if (span === 0) return 0;
+  const sector =
+    max === r ? (g - b) / span + 6 : max === g ? (b - r) / span + 2 : (r - g) / span + 4;
+  return (sector * 60) % 360;
 };
 /** `fg` at `alpha` over `bg` — how a low-alpha border actually lands. */
 const over = (fg: Rgb, bg: Rgb, alpha: number): Rgb =>
@@ -74,11 +85,11 @@ describe("tokens", () => {
       "accent-fg",
       "accent-soft",
       "data",
+      "signal-violet",
       "signal-cyan",
-      "signal-green",
       "signal-amber",
       "signal-rose",
-      "signal-blue",
+      "signal-pink",
     ];
     for (const token of required) {
       expect(dark[token], `dark --${token}`).toBeDefined();
@@ -91,6 +102,10 @@ describe("tokens", () => {
     expect(colors.ink950.split(" ").map(Number)).toEqual(dark["ink-950"]);
     expect(colors.fg.split(" ").map(Number)).toEqual(dark["fg"]);
     expect(colors.accent.split(" ").map(Number)).toEqual(dark["accent"]);
+    expect(colors.data.split(" ").map(Number)).toEqual(dark["data"]);
+    expect(colors.signalViolet.split(" ").map(Number)).toEqual(dark["signal-violet"]);
+    expect(colors.signalCyan.split(" ").map(Number)).toEqual(dark["signal-cyan"]);
+    expect(colors.signalPink.split(" ").map(Number)).toEqual(dark["signal-pink"]);
   });
 
   it("reverses the elevation ramp for a light ground", () => {
@@ -156,7 +171,7 @@ describe("contrast — WCAG AA", () => {
     });
 
     it(`${name}: a label on the accent fill clears 4.5:1`, () => {
-      // The label follows the fill: dark on phosphor, white on forest green.
+      // The label follows the fill: dark on the bright blue, white on the deep one.
       expect(contrast(theme["accent-fg"]!, theme["accent-fill"]!)).toBeGreaterThanOrEqual(4.5);
     });
 
@@ -179,22 +194,27 @@ describe("contrast — WCAG AA", () => {
       }
     });
 
-    it(`${name}: data stays cyan and the brand stays green`, () => {
+    it(`${name}: the brand is blue, data a lighter blue and nothing is green`, () => {
+      expect(hue(theme["accent"]!)).toBeGreaterThan(200);
+      expect(hue(theme["accent"]!)).toBeLessThan(225);
       // Surface contrast is checked separately; these roles use distinct hues.
-      const [r, g, b] = theme["data"]!;
-      expect(b).toBeGreaterThan(g);
-      expect(g).toBeGreaterThan(r);
-      const [ar, ag, ab] = theme["accent"]!;
-      expect(ag).toBeGreaterThan(ar);
-      expect(ag).toBeGreaterThan(ab);
+      expect(hue(theme["data"]!)).toBeGreaterThan(192);
+      expect(hue(theme["data"]!)).toBeLessThan(205);
+      for (const [token, rgb] of [
+        ...Object.entries(theme),
+        ...Object.entries(name === "dark" ? darkLab : lightLab),
+      ]) {
+        const green = hue(rgb) > 65 && hue(rgb) < 192;
+        expect(green, `${name} --${token} is green`).toBe(false);
+      }
     });
 
     it(`${name}: every state signal clears 3:1 on the card surface`, () => {
       for (const signal of [
-        "signal-green",
+        "signal-cyan",
         "signal-amber",
         "signal-rose",
-        "signal-cyan",
+        "signal-violet",
       ] as const) {
         expect(
           contrast(theme[signal]!, theme["ink-800"]!),

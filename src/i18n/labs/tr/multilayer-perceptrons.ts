@@ -116,7 +116,7 @@ const copy: typeof en = {
 
   neuron: {
     dragHint:
-      "Doğruyu taşımak için karenin üzerinde sürükle; döndürmek ve geçişini keskinleştirmek için mavi ucu sürükle.",
+      "Doğruyu taşımak için karenin üzerinde sürükle; döndürmek ve geçişini keskinleştirmek için açık mavi ucu sürükle.",
     slideHandle: "Doğrunun konumu. Ok tuşları onu okun yönünde kaydırır.",
     turnHandle:
       "Okun ucu: iki ağırlık. Sol ve sağ ok tuşları döndürür; yukarı ve aşağı ok tuşları geçişi keskinleştirir ya da yumuşatır.",

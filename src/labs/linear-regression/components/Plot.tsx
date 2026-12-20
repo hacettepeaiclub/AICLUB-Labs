@@ -3,7 +3,7 @@ import { labColor } from "@/design/tokens";
 import { useDrag, useElementSize, usePaletteVersion } from "@/hooks";
 import { residual, type Line, type Point } from "../engine";
 
-/** The lab's colours: data in blue, the line in the accent, what it misses in amber. */
+/** The lab's colours: data in light blue, the line in the accent, what it misses in amber. */
 export const INK = {
   point: () => labColor("data"),
   line: () => labColor("accent"),

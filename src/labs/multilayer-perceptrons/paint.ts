@@ -45,7 +45,7 @@ function inks(): Ink {
   ink = {
     surface: rgb("ink800"),
     positive: rgb("accent"),
-    negative: rgb("signalCyan"),
+    negative: rgb("signalRose"),
     outline: rgb("ink950"),
     wrong: rgb("signalAmber"),
   };

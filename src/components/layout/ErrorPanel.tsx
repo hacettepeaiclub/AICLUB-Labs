@@ -30,8 +30,8 @@ interface ErrorPanelProps {
 }
 
 /**
- * The frame every error screen shares: the site's terminal, in the phosphor
- * green of the background. The message and what to do about it come first;
+ * The frame every error screen shares: the site's terminal, in the
+ * blue of the background. The message and what to do about it come first;
  * the terminal is one line of context above them, not the story.
  */
 export function ErrorPanel({

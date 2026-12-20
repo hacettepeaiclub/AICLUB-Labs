@@ -79,7 +79,7 @@ export function ChallengeStage() {
                         <span
                           className={cn(
                             "font-mono text-caption",
-                            ok ? "text-signal-green" : "text-signal-amber",
+                            ok ? "text-signal-cyan" : "text-signal-amber",
                           )}
                         >
                           {formatValue(ours, 4)} {ok ? "=" : "≠"} {formatValue(truth, 4)}{" "}
@@ -126,7 +126,7 @@ export function ChallengeStage() {
             className={cn(
               "verdict-enter rounded-card border px-5 py-4 text-body-sm",
               solvedNow
-                ? "border-signal-green/30 bg-signal-green/10 text-signal-green"
+                ? "border-signal-cyan/30 bg-signal-cyan/10 text-signal-cyan"
                 : "border-line/10 bg-ink-950 text-fg-muted",
             )}
           >

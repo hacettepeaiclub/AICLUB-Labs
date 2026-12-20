@@ -180,7 +180,7 @@ function Vector({ values, label, name }: { values: Float64Array; label: string; 
           <div className="relative mx-auto h-14 w-6 rounded bg-line/5" aria-hidden="true">
             <span className="absolute inset-x-0 top-1/2 border-t border-line/30" />
             <span
-              className={`absolute inset-x-1 rounded-sm ${v < 0 ? "bg-data" : "bg-accent"}`}
+              className={`absolute inset-x-1 rounded-sm ${v < 0 ? "bg-signal-rose" : "bg-accent"}`}
               style={{ height: `${Math.abs(v) * 50}%`, top: v < 0 ? "50%" : `${50 - v * 50}%` }}
             />
           </div>

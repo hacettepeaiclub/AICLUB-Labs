@@ -92,7 +92,7 @@ const copy: typeof en = {
       `x, a, b, c ve d adlı beş kadran; değerleri ${values}. İlki bir denetimdir: döndürmek için sürükle ya da ok tuşlarını kullan.`,
     stages: ["a = 1,5x", "b = tanh a", "c = b²", "d = 2c − 1"],
     dialLabel: "İlk kadran, x",
-    hint: "Mavi kadranı sürükleyerek döndür ya da seçip ok tuşlarını kullan. Oranı en iyi küçük dönüşler gösterir.",
+    hint: "Açık mavi kadranı sürükleyerek döndür ya da seçip ok tuşlarını kullan. Oranı en iyi küçük dönüşler gösterir.",
     figures: {
       product: "Bağlantıların çarpımı",
       productHint: "zincir kuralıyla d′(x)",
@@ -173,7 +173,7 @@ const copy: typeof en = {
       `${activation} kullanan ${depth} katmanlı bir zincir. Çubuklar her katmana ulaşan gradyanın büyüklüğünü (mutlak değerini) logaritmik ölçekte gösterir; girdide ${first}.`,
     handleLabel: "Katman sayısı",
     end: "son",
-    hint: "Sondaki mavi noktayı sürükle ya da seçip sol ve sağ ok tuşlarını kullan.",
+    hint: "Sondaki açık mavi noktayı sürükle ya da seçip sol ve sağ ok tuşlarını kullan.",
     activationLabel: "Aktivasyon fonksiyonu",
     activations: { sigmoid: "Sigmoid", tanh: "Tanh", relu: "ReLU" },
     weightLabel: "Her katmandaki w ağırlığı",

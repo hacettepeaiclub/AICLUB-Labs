@@ -81,7 +81,7 @@ const copy = {
 
   drop: {
     instruction:
-      "Tap the map to drop the ball, and let go to watch it roll. Drag the cyan tip to make every step longer or shorter.",
+      "Tap the map to drop the ball, and let go to watch it roll. Drag the purple tip to make every step longer or shorter.",
     mapHint:
       "Tap or drag on the map to place the starting point and let go to run; arrow keys move it and Enter runs.",
     handleLabel: "Tip of the first step. Drag it, or use the arrow keys, to change the step size.",
@@ -93,7 +93,7 @@ const copy = {
     title: "Find the bottom",
     question: "How big a step can you take?",
     caption:
-      "The cyan arrow is the first step, drawn to scale. Make it longer and every step grows with it. Watch the shape of the route rather than the numbers.",
+      "The purple arrow is the first step, drawn to scale. Make it longer and every step grows with it. Watch the shape of the route rather than the numbers.",
   },
 
   direction: {
@@ -381,7 +381,7 @@ const copy = {
       "A point has to walk down to the lowest spot on a map. You choose the step size; the surface decides whether that step works.",
     stages: {
       find: {
-        map: "This is the landscape, seen from above. The cyan arrow is the first step, drawn to scale.",
+        map: "This is the landscape, seen from above. The purple arrow is the first step, drawn to scale.",
         step: "This slider sets the step size. The tour made it longer.",
         run: "Run it: the point goes downhill one step at a time. Too long a step overshoots and can fly off.",
         figures:

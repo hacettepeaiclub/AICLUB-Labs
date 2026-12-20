@@ -1,8 +1,8 @@
 import { STAT_LIST_ROWS, type DisplayModel, type ResultView } from "../engine/machine";
 
 /**
- * The calculator's display: a dark well with phosphor-green characters, the
- * same green the rest of the site is lit with.
+ * The calculator's display: a dark well with terminal-blue characters, the
+ * same blue the rest of the site is lit with.
  *
  * It draws `display(state)` and nothing else; what is on screen is decided by
  * the machine. Hidden from screen readers, because `summarize` below says the
