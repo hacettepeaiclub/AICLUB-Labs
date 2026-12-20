@@ -53,7 +53,7 @@ Araştırma tarihi: 16 Ekim 2026.
 
 ## 4. Lab lab kaynaklar
 
-Toplam 135 kaynak: 67 video, 15 üniversite dersi kaydı, 25 kitap bölümü, 15 makale, 9 ders notu/belge, 4 etkileşimli sayfa. Bu liste `src/labs/learning.ts` ile aynıdır; uygulamadaki tek kaynak odur.
+Toplam 137 kaynak: 69 video, 15 üniversite dersi kaydı, 25 kitap bölümü, 15 makale, 9 ders notu/belge, 4 etkileşimli sayfa. Bu liste `src/labs/learning.ts` ile aynıdır; uygulamadaki tek kaynak odur.
 
 ### Attention
 
@@ -342,6 +342,9 @@ Toplam 135 kaynak: 67 video, 15 üniversite dersi kaydı, 25 kitap bölümü, 15
 yer alabiliyor). Kaynakların adresleri ve bölüm başlıkları yazarların, yayınevlerinin
 ve derslerin resmi sayfalarından kontrol edildi. Mevcut videolar korundu.
 
+- **Generalization, 20 Aralık 2026 eki:** iki StatQuest videosu:
+  [K-nearest neighbors, Clearly Explained](https://www.youtube.com/watch?v=HVXime0nQeI)
+  (5:30) ve [Cross Validation](https://www.youtube.com/watch?v=fSytzGwwBVw) (6:04).
 - **Generalization:** ISL kitabı, resmi video derslerinin bulunduğu kurs sayfası ve
   D2L'nin Generalization bölümü. Kurs sayfasında R/Python seçenekleri var; edX
   erişimi hesap gerektirebilir. Süre, tek bir videoya ait olmadığı için yazılmadı.

@@ -301,6 +301,30 @@ export const SOURCES = {
     doi: "10.1137/0606031",
     url: null,
   },
+  islBook: {
+    authors: "James, G., Witten, D., Hastie, T., Tibshirani, R., & Taylor, J.",
+    title: "An Introduction to Statistical Learning: with Applications in Python",
+    venue: "Springer Texts in Statistics",
+    year: 2023,
+    doi: "10.1007/978-3-031-38747-0",
+    url: null,
+  },
+  coverHart: {
+    authors: "Cover, T., & Hart, P.",
+    title: "Nearest neighbor pattern classification",
+    venue: "IEEE Transactions on Information Theory, 13(1), 21–27",
+    year: 1967,
+    doi: "10.1109/TIT.1967.1053964",
+    url: null,
+  },
+  stone: {
+    authors: "Stone, M.",
+    title: "Cross-Validatory Choice and Assessment of Statistical Predictions",
+    venue: "Journal of the Royal Statistical Society: Series B, 36(2), 111–133",
+    year: 1974,
+    doi: "10.1111/j.2517-6161.1974.tb00994.x",
+    url: null,
+  },
   hibbard: {
     authors: "Hibbard, T. N.",
     title:

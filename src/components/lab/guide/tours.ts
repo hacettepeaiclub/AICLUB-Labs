@@ -174,6 +174,42 @@ export const TOURS: Tours = {
         action: { kind: "slide", to: 0.3 },
       },
     ],
+    curve: [
+      { id: "lines", target: { part: "viewport" } },
+      {
+        id: "large",
+        target: { part: "primary", select: "input[type=range]" },
+        action: { kind: "slide", to: 0.85 },
+      },
+      { id: "best", target: { part: "figures" } },
+    ],
+    data: [
+      { id: "islands", target: { part: "viewport" } },
+      {
+        id: "more",
+        target: { part: "primary", select: "input[type=range]" },
+        action: { kind: "slide", to: 1 },
+      },
+      {
+        id: "vote",
+        target: { part: "primary", select: "label", nth: 2 },
+        action: { kind: "click" },
+      },
+    ],
+    folds: [
+      { id: "held", target: { part: "viewport" } },
+      { id: "next", target: { part: "primary", select: "button" }, action: { kind: "click" } },
+      { id: "total", target: { part: "figures" } },
+    ],
+    guess: [
+      { id: "bars", target: { part: "viewport" } },
+      {
+        id: "many",
+        target: { part: "primary", select: "input[type=range]" },
+        action: { kind: "slide", to: 1 },
+      },
+      { id: "test", target: { part: "primary", select: "button" }, action: { kind: "click" } },
+    ],
   },
   "linear-regression": {
     fit: [
