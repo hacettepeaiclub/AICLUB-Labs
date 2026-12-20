@@ -23,7 +23,10 @@ export const RENAMED: Readonly<Record<string, string>> = {
   "neural-playground": "multilayer-perceptrons",
   "reward-playground": "reinforcement-learning",
   "embedding-universe": "word-embeddings",
-  "embedding-universe-3d": "word-embeddings-3d",
+  // The 3D prototype of that lab, taken down on 2026-12-20: its links lead to
+  // the lab it was a second view of.
+  "embedding-universe-3d": "word-embeddings",
+  "word-embeddings-3d": "word-embeddings",
 };
 
 const VISITED_KEY = "aiclub-labs-visited";

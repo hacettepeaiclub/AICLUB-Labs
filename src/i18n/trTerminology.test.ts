@@ -66,7 +66,6 @@ describe("register in labs already moved to 'sen'", () => {
     "linear-regression",
     "tokenization",
     "word-embeddings",
-    "word-embeddings-3d",
     "diffusion",
     "jepa",
   ] as const;

@@ -142,8 +142,8 @@ browser tab carries both, and the lab finder matches either. The URL keeps
 the original slug, so no link and no saved progress broke when the titles
 changed.
 
-One more, `word-embeddings-3d`, is a draft: routable by link, kept off the
-grid, and marked `noindex`.
+No lab is a draft at the moment. A lab whose `meta.ts` says `draft: true` is
+routable by link, kept off the grid, and marked `noindex`.
 
 Beside the labs there is one tool, the [calculator](../src/pages/CalculatorPage.tsx)
 at `/calculator/`.

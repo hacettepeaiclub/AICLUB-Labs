@@ -330,13 +330,6 @@ export const en = {
       figure: "a flexible boundary fits familiar points, then meets new examples.",
       description: "Fit the points you can see. Then reveal the ones your model has never met.",
     },
-    "word-embeddings-3d": {
-      title: "The Map of Meaning, in 3D",
-      term: "Word embeddings, prototype",
-      figure: "words as points, and the four nearest to one of them.",
-      description:
-        "An experiment: the same 318 words projected onto three PCA axes instead of two.",
-    },
     "word-embeddings": {
       title: "The Map of Meaning",
       term: "Word embeddings",

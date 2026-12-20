@@ -173,7 +173,9 @@ location = /labs/tokenizer              { return 301 /labs/tokenization/; }
 location = /labs/neural-playground      { return 301 /labs/multilayer-perceptrons/; }
 location = /labs/reward-playground      { return 301 /labs/reinforcement-learning/; }
 location = /labs/embedding-universe     { return 301 /labs/word-embeddings/; }
-location = /labs/embedding-universe-3d  { return 301 /labs/word-embeddings-3d/; }
+location = /labs/embedding-universe-3d  { return 301 /labs/word-embeddings/; }
+location = /labs/word-embeddings-3d     { return 301 /labs/word-embeddings/; }
+location = /tr/labs/word-embeddings-3d  { return 301 /tr/labs/word-embeddings/; }
 ```
 
 A `try_files $uri /index.html` that omits `$uri/` will serve the home page's

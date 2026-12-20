@@ -24,7 +24,7 @@ own SVG.
 | Scicons (https://github.com/Science-icons/Scicons) | None stated | No licence, so it cannot be redistributed. Unmaintained since 2020. |
 | React Bits (https://github.com/DavidHDev/react-bits) | MIT + Commons Clause | Its other animated showcase components (glows, particles, text effects): the aesthetic this pass removes. |
 | Lucide (https://github.com/lucide-icons/lucide) | ISC (with MIT parts) | Does the same job as Phosphor; one icon family is enough. |
-| Three.js / React Three Fiber | MIT | No figure on the site needs 3D; the one 3D view is a draft lab that already has its own renderer. |
+| Three.js / React Three Fiber | MIT | No figure on the site needs 3D. |
 | Observable Plot, d3-contour | ISC | Tried for a computed home-page figure; that figure was dropped. |
 | Rough.js | MIT | A hand-drawn look reads as playful, not as a laboratory. |
 | p5.js | LGPL-2.1 | Heavy, and copyleft; nothing here needs a sketching runtime. |

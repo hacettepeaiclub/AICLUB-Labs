@@ -215,20 +215,25 @@ function noscript(boot, home) {
  * JavaScript off, and the canonical link and `noindex` tell a search engine
  * which address is the real one.
  */
-function redirectPage(to, canonical) {
+function redirectPage(to, canonical, language) {
   const target = escape(to);
+  const link = `<a href="${target}">${target}</a>`;
+  const [title, line] =
+    language === "tr"
+      ? ["Taşındı", `Bu lab'ın yeni adresi: ${link}`]
+      : ["Moved", `This lab has moved to ${link}.`];
   return `<!doctype html>
-<html lang="en">
+<html lang="${language}">
   <head>
     <meta charset="utf-8" />
-    <title>Moved</title>
+    <title>${title}</title>
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="${escape(canonical)}" />
     <meta http-equiv="refresh" content="0; url=${target}" />
     <script>location.replace(${JSON.stringify(to)} + location.search + location.hash);</script>
   </head>
   <body>
-    <p>This lab has moved to <a href="${target}">${target}</a>.</p>
+    <p>${line}</p>
   </body>
 </html>
 `;
@@ -367,13 +372,16 @@ async function main() {
   // the new one. The server can do this better with a 301 (see DEPLOY.md);
   // this page is what makes the old links work even where it does not.
   for (const [from, to] of Object.entries(renamed)) {
-    const file = path.join(DIST, "labs", from, "index.html");
-    await mkdir(path.dirname(file), { recursive: true });
-    await writeFile(
-      file,
-      securityPolicy(redirectPage(`/labs/${to}/`, `${siteUrl}/labs/${to}/`)),
-      "utf8",
-    );
+    for (const language of ["en", "tr"]) {
+      const root = language === "tr" ? "/tr/labs/" : "/labs/";
+      const file = path.join(DIST, root, from, "index.html");
+      await mkdir(path.dirname(file), { recursive: true });
+      await writeFile(
+        file,
+        securityPolicy(redirectPage(`${root}${to}/`, `${siteUrl}${root}${to}/`, language)),
+        "utf8",
+      );
+    }
   }
 
   await writeFile(path.join(DIST, "sitemap.xml"), sitemap(routes, siteUrl), "utf8");

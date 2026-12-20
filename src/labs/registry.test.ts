@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { labs, nextLab, orderedLabs, publishedLabs } from "./registry";
+import { nextLab, orderedLabs, publishedLabs } from "./registry";
 
 /**
  * The home page shows the whole collection in one grid, so the order of that
@@ -53,8 +53,6 @@ describe("the collection has an order, and it is the one we chose", () => {
         .sort(),
     );
     expect(shown.some((lab) => lab.meta.draft)).toBe(false);
-    // The 3-D prototype is registered and routable, and stays off the grid.
-    expect(labs.some((lab) => lab.meta.draft)).toBe(true);
   });
 
   it("is stable — the grid never reshuffles between renders", () => {
@@ -86,11 +84,6 @@ describe("each lab points at the next one", () => {
     // finished instead.
     const last = orderedLabs().at(-1)!.meta.slug;
     expect(nextLab(last)).toBeUndefined();
-  });
-
-  it("gives a draft, which is outside the order, no next either", () => {
-    const draft = labs.find((lab) => lab.meta.draft)!.meta.slug;
-    expect(nextLab(draft)).toBeUndefined();
   });
 
   it("gives an unknown slug nothing, rather than the first lab", () => {
