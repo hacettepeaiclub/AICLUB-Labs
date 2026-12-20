@@ -54,6 +54,11 @@ export default function ProbabilityLab() {
             <a
               key={id}
               href={`#${id}`}
+              // A route may lead to an optional section: open it on the way.
+              onClick={() => {
+                const target = id ? document.getElementById(id) : null;
+                if (target instanceof HTMLDetailsElement) target.open = true;
+              }}
               className="inline-flex min-h-11 items-center rounded border border-accent/25 px-3 py-2 text-caption text-accent hover:bg-accent-soft"
             >
               {title}
@@ -97,15 +102,15 @@ export default function ProbabilityLab() {
 
       {/* 5 — a random route, and a shape that is not random. The first four
           experiments each end in a number that surprises; these last two are
-          a pair, and they end in a shape and then in a limit. */}
-      <LabSection id="prob-pascal" kicker={copy.pascal.kicker} title={copy.pascal.title}>
+          a pair, and they end in a shape and then in a limit. This one is
+          optional, the longest page on a phone otherwise: the bridge to the
+          limit ends it, so that a visitor who skips it is not told about an
+          experiment they did not open. */}
+      <LabSection deeper id="prob-pascal" kicker={copy.pascal.kicker} title={copy.pascal.title}>
         <Setup rules={copy.pascal.setup} />
         <PascalStage />
+        <p className="mt-8 max-w-prose text-body-lg text-fg-muted">{copy.bridge}</p>
       </LabSection>
-
-      {/* The bridge. One sentence, on the page's own ground, because the two
-          sections that surround it are one argument rather than two. */}
-      <p className="max-w-prose text-body-lg text-fg-muted">{copy.bridge}</p>
 
       {/* 6 — the same single decision, repeated until its proportion settles. */}
       <LabSection kicker={copy.largeNumbers.kicker} title={copy.largeNumbers.title}>
