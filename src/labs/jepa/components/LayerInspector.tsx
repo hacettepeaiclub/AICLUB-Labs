@@ -25,7 +25,9 @@ export function LayerInspector({ trace, initial }: { trace: Guess; initial: Netw
       data-jepa-layers
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
-      <summary className="cursor-pointer py-2 text-body-sm font-medium text-fg">{n.open}</summary>
+      <summary className="min-h-11 cursor-pointer py-3 text-body-sm font-medium text-fg">
+        {n.open}
+      </summary>
       {open && (
         <>
           <p className="my-3 text-caption text-fg-muted">{n.note}</p>

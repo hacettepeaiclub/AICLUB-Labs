@@ -116,6 +116,11 @@ const copy = {
         `Solved with ${used} ${unit}, under a budget of ${budget}.`,
     },
   },
+  sources: {
+    title: "Sources",
+    adaptiveSorting:
+      "The idea this lab is built on: the cost of a sort can be described by how disordered the input is, and not only by how long it is.",
+  },
   recap: {
     lessons: [
       "Two algorithms can reach the same answer having done wildly different amounts of work",

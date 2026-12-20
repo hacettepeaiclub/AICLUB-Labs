@@ -21,6 +21,7 @@ const VERIFIED: Record<SourceId, { year: number | null; doi: string | null; must
   islBook: { year: 2023, doi: "10.1007/978-3-031-38747-0", mustSay: "Tibshirani" },
   coverHart: { year: 1967, doi: "10.1109/TIT.1967.1053964", mustSay: "Cover" },
   stone: { year: 1974, doi: "10.1111/j.2517-6161.1974.tb00994.x", mustSay: "Stone" },
+  adaptiveSorting: { year: 1992, doi: "10.1145/146370.146381", mustSay: "Estivill-Castro" },
   hibbard: { year: 1962, doi: "10.1145/321105.321108", mustSay: "Hibbard" },
   avl: { year: 1962, doi: null, mustSay: "Landis" },
   openIntro: { year: 2019, doi: null, mustSay: "Çetinkaya-Rundel" },
@@ -78,6 +79,7 @@ const VERIFIED: Record<SourceId, { year: number | null; doi: string | null; must
 /** Every lab that carries the shared Sources section, and what it cites. */
 const LAB_SOURCES: Record<string, readonly SourceId[]> = {
   "graph-search": ["astar", "dijkstra"],
+  sorting: ["adaptiveSorting"],
   "multilayer-perceptrons": ["backpropagation"],
   "reinforcement-learning": ["qLearning"],
   "word-embeddings": ["gloveVectors"],
@@ -240,13 +242,6 @@ describe("each lab's sources", () => {
         }
       }
     }
-  });
-
-  it("leaves a lab with no verified source uncited rather than padded", () => {
-    // Sorting Race has no source that met the standard. It must not grow an
-    // empty Sources section for symmetry.
-    const sorting = labBlock(enLabs, "sorting");
-    expect(sorting.sources).toBeUndefined();
   });
 
   it("preserves the Hypothesis Testing grounding untouched", () => {

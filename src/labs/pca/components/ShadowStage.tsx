@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Figure, LabSlider, Stage } from "@/components/lab";
 import { Button, Segmented } from "@/components/ui";
-import { usePaletteVersion } from "@/hooks";
+import { useElementSize, usePaletteVersion } from "@/hooks";
 import { useLabCopy } from "@/i18n/labs";
 import {
   components,
@@ -13,7 +13,7 @@ import {
   shadows,
   type CloudKind,
 } from "../engine";
-import { COLOR, S, frameFor } from "../view";
+import { COLOR, S, frameFor, labelSize } from "../view";
 
 /**
  * Section 2: a cloud of data. Turn a line through its middle and watch how
@@ -29,6 +29,7 @@ export function ShadowStage() {
   const [angle, setAngle] = useState(120);
   const [best, setBest] = useState(0);
   const [shown, setShown] = useState(false);
+  const [box, size] = useElementSize<HTMLDivElement>();
 
   const cloud = useMemo(() => makeCloud(kind, seed), [kind, seed]);
   const points = cloud.points;
@@ -69,7 +70,7 @@ export function ShadowStage() {
       caption={copy.caption}
       announcement={shown ? copy.revealed : ""}
       viewport={
-        <div className="space-y-3 rounded-lg border border-line/20 bg-ink-900 p-4">
+        <div ref={box} className="space-y-3 rounded-lg border border-line/20 bg-ink-900 p-4">
           <svg
             viewBox={`0 0 ${S} ${S}`}
             role="img"
@@ -114,10 +115,16 @@ export function ShadowStage() {
                 </g>
               );
             })}
-            <text x={S - 1} y={S / 2 - 1.5} textAnchor="end" fontSize="3" fill={COLOR.text()}>
+            <text
+              x={S - 1}
+              y={S / 2 - 1.5}
+              textAnchor="end"
+              fontSize={labelSize(size.width)}
+              fill={COLOR.text()}
+            >
               {axes.x}
             </text>
-            <text x={S / 2 + 1.5} y="4" fontSize="3" fill={COLOR.text()}>
+            <text x={S / 2 + 1.5} y="4" fontSize={labelSize(size.width)} fill={COLOR.text()}>
               {axes.y}
             </text>
           </svg>

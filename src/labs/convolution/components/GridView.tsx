@@ -119,6 +119,14 @@ export function GridView({
     onArrow(move[0], move[1]);
   };
 
+  // A small grid is drawn small, and on a phone very small: its numbers take
+  // as much of the cell as the longest of them leaves. The longest of all, so
+  // that they do not shrink while the grid is being filled in.
+  const longest = showValues
+    ? Math.max(...Array.from(grid.data, (v) => formatValue(v).length), 1)
+    : 1;
+  const valueSize = grid.width > 4 ? Math.max(0.32, Math.min(0.5, 1.4 / longest)) : 0.32;
+
   const cells = [];
   for (let y = 0; y < grid.height; y++) {
     for (let x = 0; x < grid.width; x++) {
@@ -144,7 +152,7 @@ export function GridView({
             y={y + 0.5}
             dominantBaseline="central"
             textAnchor="middle"
-            fontSize={grid.width > 7 ? 0.36 : 0.32}
+            fontSize={valueSize}
             className={cn("font-mono tabular-nums", bright ? "fill-ink-950" : "fill-fg-muted")}
           >
             {formatValue(v)}

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Figure, Stage } from "@/components/lab";
 import { Button } from "@/components/ui";
-import { useReducedMotion, useTouchRadius } from "@/hooks";
+import { useDrawingWidth, useReducedMotion, useTouchRadius } from "@/hooks";
 import { useLabCopy } from "@/i18n/labs";
 import { cn } from "@/lib/cn";
 import { aimStep, evaluate, gradient, network, NETWORK_PARAMS, type NetworkParam } from "../engine";
@@ -25,24 +25,38 @@ const START: Record<NetworkParam, number> = {
 /** The output's track, in output units. */
 const LO = -2;
 const HI = 2;
-const W = 500;
 const H = 300;
-const TRACK_X = 430;
 const TRACK_TOP = 30;
 const TRACK_BOTTOM = 270;
 const yOf = (v: number) => TRACK_BOTTOM - ((v - LO) / (HI - LO)) * (TRACK_BOTTOM - TRACK_TOP);
 const vOf = (y: number) => LO + ((TRACK_BOTTOM - y) / (TRACK_BOTTOM - TRACK_TOP)) * (HI - LO);
 
-const POS = {
-  x1: { x: 42, y: 90 },
-  x2: { x: 42, y: 210 },
-  h1: { x: 232, y: 90 },
-  h2: { x: 232, y: 210 },
-  out: { x: TRACK_X, y: 150 },
-} as const;
+type Place = "x1" | "x2" | "h1" | "h2" | "out";
+
+/**
+ * Where everything stands, for the width there is. On a phone the drawing is
+ * as many units wide as the screen gives it pixels, with smaller neurons
+ * closer together, so that the numbers on it stay readable.
+ */
+const layout = (available: number) => {
+  const compact = available < 400;
+  const W = compact ? available : 500;
+  const radius = compact ? 22 : 30;
+  const left = compact ? 24 : 42;
+  const track = W - (compact ? 34 : 70);
+  const middle = compact ? (left + track) / 2 : 232;
+  const at: Record<Place, { x: number; y: number }> = {
+    x1: { x: left, y: 90 },
+    x2: { x: left, y: 210 },
+    h1: { x: middle, y: 90 },
+    h2: { x: middle, y: 210 },
+    out: { x: track, y: 150 },
+  };
+  return { W, radius, at, font: compact ? 11 : 14, quarter: compact ? 0.32 : 0.25 };
+};
 
 /** Which edge each weight is drawn on. Biases sit on their node. */
-const EDGES: readonly { param: NetworkParam; from: keyof typeof POS; to: keyof typeof POS }[] = [
+const EDGES: readonly { param: NetworkParam; from: Place; to: Place }[] = [
   { param: "w11", from: "x1", to: "h1" },
   { param: "w12", from: "x2", to: "h1" },
   { param: "w21", from: "x1", to: "h2" },
@@ -50,7 +64,7 @@ const EDGES: readonly { param: NetworkParam; from: keyof typeof POS; to: keyof t
   { param: "v1", from: "h1", to: "out" },
   { param: "v2", from: "h2", to: "out" },
 ];
-const BIASES: readonly { param: NetworkParam; at: keyof typeof POS }[] = [
+const BIASES: readonly { param: NetworkParam; at: Place }[] = [
   { param: "b1", at: "h1" },
   { param: "b2", at: "h2" },
   { param: "c", at: "out" },
@@ -61,8 +75,12 @@ const BIASES: readonly { param: NetworkParam; at: keyof typeof POS }[] = [
  * meet at their midpoints, so their labels sit a quarter of the way along
  * instead, near the input each one starts from.
  */
-const labelAt = (e: { x1: number; y1: number; x2: number; y2: number }, param: NetworkParam) => {
-  const f = param === "w12" || param === "w21" ? 0.25 : 0.5;
+const labelAt = (
+  e: { x1: number; y1: number; x2: number; y2: number },
+  param: NetworkParam,
+  quarter: number,
+) => {
+  const f = param === "w12" || param === "w21" ? quarter : 0.5;
   return { x: e.x1 + (e.x2 - e.x1) * f, y: e.y1 + (e.y2 - e.y1) * f };
 };
 
@@ -92,6 +110,9 @@ export function PullStage() {
   const [landed, setLanded] = useState<{ aimed: number; landed: number } | null>(null);
   const dragging = useRef(false);
   const svgRef = useRef<SVGSVGElement>(null);
+  const [box, available] = useDrawingWidth<HTMLDivElement>(500);
+  const { W, radius, at: POS, font, quarter } = useMemo(() => layout(available), [available]);
+  const TRACK_X = POS.out.x;
   const hitRadius = useTouchRadius(svgRef, { width: W, height: H }, 22);
   const anim = useRef(0);
 
@@ -166,7 +187,7 @@ export function PullStage() {
     }
   };
 
-  const edge = (from: keyof typeof POS, to: keyof typeof POS) => ({
+  const edge = (from: Place, to: Place) => ({
     x1: POS[from].x,
     y1: POS[from].y,
     x2: to === "out" ? TRACK_X : POS[to].x,
@@ -186,7 +207,7 @@ export function PullStage() {
             : ""
       }
       viewport={
-        <div className="rounded-lg border border-line/20 bg-ink-900 p-3">
+        <div ref={box} className="rounded-lg border border-line/20 bg-ink-900 p-3">
           <svg
             ref={svgRef}
             viewBox={`0 0 ${W} ${H}`}
@@ -227,7 +248,7 @@ export function PullStage() {
                   x={TRACK_X + 14}
                   y={yOf(v) + 5}
                   className="fill-fg-faint font-mono"
-                  fontSize={14}
+                  fontSize={font}
                 >
                   {formatValue(v)}
                 </text>
@@ -255,11 +276,11 @@ export function PullStage() {
                     />
                   )}
                   <text
-                    x={labelAt(edge(from, to), param).x}
-                    y={labelAt(edge(from, to), param).y - 8}
+                    x={labelAt(edge(from, to), param, quarter).x}
+                    y={labelAt(edge(from, to), param, quarter).y - 8}
                     textAnchor="middle"
                     className={cn("font-mono", live ? "fill-fg" : "fill-fg-faint")}
-                    fontSize={14}
+                    fontSize={font}
                   >
                     {formatValue(params[param])}
                   </text>
@@ -272,7 +293,7 @@ export function PullStage() {
                 <circle
                   cx={POS[key].x}
                   cy={POS[key].y}
-                  r={30}
+                  r={radius}
                   className="fill-ink-800 stroke-line/30"
                   strokeWidth={1.5}
                 />
@@ -281,7 +302,7 @@ export function PullStage() {
                   y={POS[key].y - 3}
                   textAnchor="middle"
                   className="fill-fg-muted font-mono"
-                  fontSize={14}
+                  fontSize={font}
                 >
                   {key === "x1" ? "x₁" : key === "x2" ? "x₂" : key === "h1" ? "h₁" : "h₂"}
                 </text>
@@ -290,7 +311,7 @@ export function PullStage() {
                   y={POS[key].y + 15}
                   textAnchor="middle"
                   className="fill-fg font-mono"
-                  fontSize={14}
+                  fontSize={font}
                 >
                   {formatValue(key === "x1" ? X1 : key === "x2" ? X2 : values[key])}
                 </text>
@@ -305,7 +326,7 @@ export function PullStage() {
                 <text
                   key={param}
                   x={pos.x - (at === "out" ? 34 : 0)}
-                  y={pos.y + (at === "out" ? 34 : 50)}
+                  y={pos.y + (at === "out" ? 34 : radius + 20)}
                   textAnchor="middle"
                   className={cn(
                     "font-mono",
@@ -315,7 +336,7 @@ export function PullStage() {
                         : "fill-signal-rose"
                       : "fill-fg-faint",
                   )}
-                  fontSize={13 + 3 * (target !== null ? k : 0)}
+                  fontSize={font - 1 + 3 * (target !== null ? k : 0)}
                 >
                   {t.bias(
                     param === "c" ? "c" : param === "b1" ? "b₁" : "b₂",
@@ -384,7 +405,7 @@ export function PullStage() {
               textAnchor="middle"
               // Over the handle at the top of its track: let a tap through.
               className="pointer-events-none fill-fg-faint font-mono"
-              fontSize={14}
+              fontSize={font}
             >
               ŷ
             </text>

@@ -119,6 +119,11 @@ const copy: typeof en = {
         `${used} ${unit} ile çözüldü. Sınır ${budget}.`,
     },
   },
+  sources: {
+    title: "Kaynaklar",
+    adaptiveSorting:
+      "Lab'ın dayandığı fikir: bir sıralamanın maliyeti yalnızca dizinin uzunluğuna göre değil, dizinin ne kadar düzensiz olduğuna göre de ifade edilebilir.",
+  },
   recap: {
     lessons: [
       "İki algoritma aynı sıralı diziyi üretir. Karşılaştırma ve taşıma sayıları farklı olabilir.",

@@ -303,7 +303,7 @@ export const en = {
    */
   labMeta: {
     diffusion: {
-      title: "From noise to a guess",
+      title: "From Noise to a Guess",
       term: "Diffusion",
       figure: "noise on the left is taken away in steps until a ring is left.",
       description:
@@ -325,7 +325,7 @@ export const en = {
         "Hide part of a picture and explore how a model learns to predict its representation from visible neighbours.",
     },
     generalization: {
-      title: "Learned or memorised?",
+      title: "Learned or Memorised?",
       term: "Generalisation",
       figure: "a flexible boundary fits familiar points, then meets new examples.",
       description: "Fit the points you can see. Then reveal the ones your model has never met.",
