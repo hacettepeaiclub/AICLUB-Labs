@@ -1,4 +1,4 @@
-import { LabRecap, LabSection } from "@/components/lab";
+import { LabRecap, LabSection, LabSources } from "@/components/lab";
 import { useLabCopy } from "@/i18n/labs";
 import { RaceStage } from "./components/RaceStage";
 import { SortStage } from "./components/SortStage";
@@ -66,6 +66,10 @@ export default function SortingRace() {
       </LabSection>
 
       <LabRecap lessons={t.recap.lessons} footer={t.recap.footer} />
+      <LabSources
+        title={t.sources.title}
+        entries={[{ id: "adaptiveSorting", supports: t.sources.adaptiveSorting }]}
+      />
     </div>
   );
 }

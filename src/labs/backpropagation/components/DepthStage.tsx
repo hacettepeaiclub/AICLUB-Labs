@@ -1,16 +1,15 @@
 import { useRef, type KeyboardEvent, type PointerEvent } from "react";
 import { Figure, LabSlider, Stage } from "@/components/lab";
 import { Segmented } from "@/components/ui";
-import { useLocalControls, useTouchRadius } from "@/hooks";
+import { useDrawingWidth, useLocalControls, useTouchRadius } from "@/hooks";
 import { useLabCopy } from "@/i18n/labs";
 import { depthGradients, type Activation } from "../engine";
 import { useNumberFormat } from "./useNumberFormat";
 
 const MAX = 30;
-const W = 720;
 const H = 230;
-const LEFT = 30;
-const SPACING = (W - LEFT - 40) / MAX;
+/** Room on the right for the scale's labels. */
+const RIGHT = 44;
 const ROW = 40;
 /** The log scale of the bars: 10⁻¹² at the floor, 10⁴ at the top. */
 const FLOOR = -12;
@@ -55,6 +54,10 @@ export function DepthStage() {
   const factor = depth > 1 && first > 0 ? first ** (1 / depth) : (grads[0] ?? 0);
   const dragging = useRef(false);
   const svgRef = useRef<SVGSVGElement>(null);
+  const [box, W] = useDrawingWidth<HTMLDivElement>(720);
+  // On a phone the layers stand close together, so the neurons shrink with them.
+  const LEFT = W < 400 ? 14 : 30;
+  const SPACING = (W - LEFT - RIGHT) / MAX;
   const hitRadius = useTouchRadius(svgRef, { width: W, height: H }, 22);
 
   const xOf = (l: number) => LEFT + l * SPACING;
@@ -78,7 +81,7 @@ export function DepthStage() {
       caption={t.caption}
       announcement={t.announce(depth, formatSmall(first))}
       viewport={
-        <div className="rounded-lg border border-line/20 bg-ink-900 p-3">
+        <div ref={box} className="rounded-lg border border-line/20 bg-ink-900 p-3">
           <svg
             ref={svgRef}
             viewBox={`0 0 ${W} ${H}`}
@@ -93,16 +96,17 @@ export function DepthStage() {
               <g key={l}>
                 <line
                   x1={LEFT - 10}
-                  x2={W - 20}
+                  x2={W - RIGHT + 8}
                   y1={barY(10 ** l)}
                   y2={barY(10 ** l)}
                   className="stroke-line/10"
                 />
                 <text
-                  x={W - 16}
+                  x={W - 2}
                   y={barY(10 ** l) + 4}
+                  textAnchor="end"
                   className="fill-fg-faint font-mono"
-                  fontSize={9}
+                  fontSize={10}
                 >
                   1e{l}
                 </text>
@@ -131,7 +135,7 @@ export function DepthStage() {
                 <circle
                   cx={xOf(l)}
                   cy={ROW}
-                  r={6}
+                  r={Math.min(6, SPACING * 0.42)}
                   className={l === 0 ? "fill-fg-muted" : "fill-ink-800 stroke-fg/50"}
                   strokeWidth={1.5}
                 />
@@ -156,20 +160,23 @@ export function DepthStage() {
               <circle
                 cx={xOf(depth)}
                 cy={ROW}
-                r={11}
+                r={W < 400 ? 8 : 11}
                 className="fill-data stroke-ink-950"
                 strokeWidth={3}
               />
             </g>
-            <text
-              x={xOf(0)}
-              y={ROW - 16}
-              textAnchor="middle"
-              className="fill-fg-faint font-mono"
-              fontSize={10}
-            >
-              x
-            </text>
+            {/* On a phone a short chain puts the end's label on top of this one. */}
+            {xOf(depth) - xOf(0) >= 18 && (
+              <text
+                x={xOf(0)}
+                y={ROW - 16}
+                textAnchor="middle"
+                className="fill-fg-faint font-mono"
+                fontSize={10}
+              >
+                x
+              </text>
+            )}
             <text
               x={xOf(depth)}
               y={ROW - 18}

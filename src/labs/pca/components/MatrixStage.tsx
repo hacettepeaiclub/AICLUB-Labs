@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Figure, LabSlider, Stage } from "@/components/lab";
 import { Segmented } from "@/components/ui";
-import { useDrag, usePaletteVersion } from "@/hooks";
+import { useDrag, useElementSize, usePaletteVersion } from "@/hooks";
 import { useLabCopy } from "@/i18n/labs";
 import {
   MATRICES,
@@ -14,7 +14,7 @@ import {
   type MatrixName,
   type Vec3,
 } from "../engine";
-import { COLOR } from "../view";
+import { COLOR, labelSize } from "../view";
 
 const ORDER: readonly MatrixName[] = ["stretch", "shear", "skew", "rotate"];
 /** Within this many degrees of an eigen line, and turned by less than `FOUND_TURN`: found. */
@@ -79,6 +79,7 @@ export function MatrixStage() {
   const [tilt, setTilt] = useState(15);
   const [found, setFound] = useState<readonly number[]>([]);
   const [message, setMessage] = useState("");
+  const [box, size] = useElementSize<HTMLDivElement>();
   const [view, setView] = useState<View>(START);
   const grab = useRef<{ x: number; y: number; view: View } | null>(null);
 
@@ -165,7 +166,7 @@ export function MatrixStage() {
       caption={copy.caption}
       announcement={message}
       viewport={
-        <div className="space-y-3 rounded-lg border border-line/20 bg-ink-900 p-4">
+        <div ref={box} className="space-y-3 rounded-lg border border-line/20 bg-ink-900 p-4">
           <svg
             viewBox="0 0 100 100"
             role="img"
@@ -185,7 +186,13 @@ export function MatrixStage() {
                     stroke={COLOR.axis()}
                     strokeWidth="0.25"
                   />
-                  <text x={lx} y={ly} fontSize="3" textAnchor="middle" fill={COLOR.text()}>
+                  <text
+                    x={lx}
+                    y={ly}
+                    fontSize={labelSize(size.width)}
+                    textAnchor="middle"
+                    fill={COLOR.text()}
+                  >
                     {label}
                   </text>
                 </g>

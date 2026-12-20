@@ -1,7 +1,7 @@
 import { useNumberFormat } from "./useNumberFormat";
 import { useMemo, useState, type MouseEvent } from "react";
 import { Figure, LabSlider, Stage } from "@/components/lab";
-import { useDebouncedValue } from "@/hooks";
+import { useDebouncedValue, useDrawingWidth } from "@/hooks";
 import { useLabCopy } from "@/i18n/labs";
 import {
   absR,
@@ -21,7 +21,6 @@ import {
 } from "../engine";
 import { readable } from "../view";
 
-const W = 640;
 const H = 150;
 const PAD = 24;
 const AXIS = 92;
@@ -51,6 +50,7 @@ export function RulerStage() {
   const [exponentBits, setExponentBits] = useState(3);
   const [fractionBits, setFractionBits] = useState(3);
   const [pick, setPick] = useState(24);
+  const [box, W] = useDrawingWidth<HTMLDivElement>(640);
 
   const model = useMemo(() => {
     const format = toyFormat(exponentBits, fractionBits);
@@ -74,7 +74,7 @@ export function RulerStage() {
       }
     }
     return { format, floats, values, max, powers };
-  }, [exponentBits, fractionBits]);
+  }, [exponentBits, fractionBits, W]);
 
   const index = Math.min(pick, model.floats.length - 1);
   const picked = item(model.floats, index);
@@ -129,7 +129,7 @@ export function RulerStage() {
           : ""
       }
       viewport={
-        <div className="space-y-3">
+        <div ref={box} className="space-y-3">
           <svg
             viewBox={`0 0 ${W} ${H}`}
             role="img"

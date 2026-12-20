@@ -107,32 +107,32 @@ function does to its input, how a number is stored, how memory delivers it,
 what goes wrong when two threads share it, what an algorithm costs, how a search explores, how text is cut up — and then
 the machine learning that stands on all of it.
 
-| Lab · subject | Category         | Difficulty   | Time   | Shipped    |
-| --------------------------------------------------------- | ---------------- | ------------ | ------ | ---------- |
-| [Digital Fingerprint](../src/labs/cryptographic-hashing/) · cryptographic hashing | Systems          | intro        | 3 min  | 2026-07-22 |
-| [0.1 + 0.2](../src/labs/floating-point/) · floating point | Systems          | intermediate | 8 min  | 2026-10-02 |
-| [The Neighbours Come Free](../src/labs/cache-locality/) · cache locality | Systems          | intermediate | 8 min  | 2026-10-11 |
-| [Lost Update](../src/labs/race-condition/) · race condition | Systems          | intermediate | 8 min  | 2026-10-11 |
-| [Computed Address](../src/labs/hash-tables/) · hash tables | Data structures  | intermediate | 8 min  | 2026-10-03 |
-| [The Cost of Order](../src/labs/sorting/) · sorting | Algorithms       | intermediate | 6 min  | 2026-09-06 |
-| [The Leaning Tree](../src/labs/search-trees/) · binary search trees | Data structures  | intermediate | 8 min  | 2026-12-20 |
-| [The Spreading Search](../src/labs/graph-search/) · graph search | Algorithms       | intermediate | 6 min  | 2026-09-05 |
-| [Cheap Words](../src/labs/tokenization/) · BPE tokenization | Machine learning | intermediate | 8 min  | 2026-09-07 |
-| [The Line That Misses Least](../src/labs/linear-regression/) · linear regression | Machine learning | intro        | 8 min  | 2026-12-16 |
-| [The Size of a Step](../src/labs/gradient-descent/) · gradient descent | Machine learning | intermediate | 10 min | 2026-09-06 |
-| [Bending the Line](../src/labs/multilayer-perceptrons/) · multilayer perceptrons | Neural networks  | intermediate | 6 min  | 2026-09-04 |
-| [Learned or memorised?](../src/labs/generalization/) · generalisation | Machine learning | intro        | 10 min | 2026-11-10 |
-| [Who Is to Blame?](../src/labs/backpropagation/) · backpropagation | Neural networks  | intermediate | 9 min  | 2026-10-04 |
-| [Nine Weights](../src/labs/convolution/) · convolution | Neural networks  | intermediate | 9 min  | 2026-10-03 |
-| [Where the Model Looks](../src/labs/attention/) · attention | Machine learning | intro        | 5 min  | 2026-09-07 |
-| [One Word at a Time](../src/labs/language-model/) · language models | Machine learning | intro        | 6 min  | 2026-12-16 |
-| [From noise to a guess](../src/labs/diffusion/) · diffusion | Machine learning | intermediate | 8 min  | 2026-12-20 |
+| Lab · subject                                                                          | Category         | Difficulty   | Time   | Shipped    |
+| -------------------------------------------------------------------------------------- | ---------------- | ------------ | ------ | ---------- |
+| [Digital Fingerprint](../src/labs/cryptographic-hashing/) · cryptographic hashing      | Systems          | intro        | 3 min  | 2026-07-22 |
+| [0.1 + 0.2](../src/labs/floating-point/) · floating point                              | Systems          | intermediate | 8 min  | 2026-10-02 |
+| [The Neighbours Come Free](../src/labs/cache-locality/) · cache locality               | Systems          | intermediate | 8 min  | 2026-10-11 |
+| [Lost Update](../src/labs/race-condition/) · race condition                            | Systems          | intermediate | 8 min  | 2026-10-11 |
+| [Computed Address](../src/labs/hash-tables/) · hash tables                             | Data structures  | intermediate | 8 min  | 2026-10-03 |
+| [The Cost of Order](../src/labs/sorting/) · sorting                                    | Algorithms       | intermediate | 6 min  | 2026-09-06 |
+| [The Leaning Tree](../src/labs/search-trees/) · binary search trees                    | Data structures  | intermediate | 8 min  | 2026-12-20 |
+| [The Spreading Search](../src/labs/graph-search/) · graph search                       | Algorithms       | intermediate | 6 min  | 2026-09-05 |
+| [Cheap Words](../src/labs/tokenization/) · BPE tokenization                            | Machine learning | intermediate | 8 min  | 2026-09-07 |
+| [The Line That Misses Least](../src/labs/linear-regression/) · linear regression       | Machine learning | intro        | 8 min  | 2026-12-16 |
+| [The Size of a Step](../src/labs/gradient-descent/) · gradient descent                 | Machine learning | intermediate | 10 min | 2026-09-06 |
+| [Bending the Line](../src/labs/multilayer-perceptrons/) · multilayer perceptrons       | Neural networks  | intermediate | 6 min  | 2026-09-04 |
+| [Learned or Memorised?](../src/labs/generalization/) · generalisation                  | Machine learning | intro        | 10 min | 2026-11-10 |
+| [Who Is to Blame?](../src/labs/backpropagation/) · backpropagation                     | Neural networks  | intermediate | 9 min  | 2026-10-04 |
+| [Nine Weights](../src/labs/convolution/) · convolution                                 | Neural networks  | intermediate | 9 min  | 2026-10-03 |
+| [Where the Model Looks](../src/labs/attention/) · attention                            | Machine learning | intro        | 5 min  | 2026-09-07 |
+| [One Word at a Time](../src/labs/language-model/) · language models                    | Machine learning | intro        | 6 min  | 2026-12-16 |
+| [From Noise to a Guess](../src/labs/diffusion/) · diffusion                            | Machine learning | intermediate | 8 min  | 2026-12-20 |
 | [Exactly What You Asked](../src/labs/reinforcement-learning/) · reinforcement learning | Machine learning | intro        | 6 min  | 2026-09-08 |
-| [The Widest Shadow](../src/labs/pca/) · principal component analysis | Theory           | intermediate | 8 min  | 2026-11-12 |
-| [The Map of Meaning](../src/labs/word-embeddings/) · word embeddings | Machine learning | intermediate | 6 min  | 2026-09-10 |
-| [The Missing Piece](../src/labs/jepa/) · self-supervised learning | Machine learning | intermediate | 9 min  | 2026-11-11 |
-| [The Price of Certainty](../src/labs/hypothesis-testing/) · hypothesis testing | Theory           | intermediate | 7 min  | 2026-09-11 |
-| [Guess, Then Count](../src/labs/probability/) · probability | Theory           | intro        | 12 min | 2026-09-12 |
+| [The Widest Shadow](../src/labs/pca/) · principal component analysis                   | Theory           | intermediate | 8 min  | 2026-11-12 |
+| [The Map of Meaning](../src/labs/word-embeddings/) · word embeddings                   | Machine learning | intermediate | 6 min  | 2026-09-10 |
+| [The Missing Piece](../src/labs/jepa/) · self-supervised learning                      | Machine learning | intermediate | 9 min  | 2026-11-11 |
+| [The Price of Certainty](../src/labs/hypothesis-testing/) · hypothesis testing         | Theory           | intermediate | 7 min  | 2026-09-11 |
+| [Guess, Then Count](../src/labs/probability/) · probability                            | Theory           | intro        | 12 min | 2026-09-12 |
 
 Each lab has two names. The title says what it is about, in a phrase a
 visitor might remember ("0.1 + 0.2", "Nine Weights"); the term beside it is
@@ -308,9 +308,9 @@ starts with options rather than a blank page. Selection criteria, in order:
 does it pass the "interaction IS the lesson" test; does it fill a thin or empty
 category; can it reach its aha in under ten seconds.
 
-| Candidate            | Category         | The idea it would have to earn                                                                     |
-| -------------------- | ---------------- | -------------------------------------------------------------------------------------------------- |
-| Sum of Hinges        | Neural networks  | Fit a curve with ReLUs and see each neuron add exactly one bend.                                   |
+| Candidate     | Category        | The idea it would have to earn                                   |
+| ------------- | --------------- | ---------------------------------------------------------------- |
+| Sum of Hinges | Neural networks | Fit a curve with ReLUs and see each neuron add exactly one bend. |
 
 ## 9. Contributing a lab
 

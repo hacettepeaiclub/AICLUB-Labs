@@ -44,3 +44,11 @@ export function frameFor(points: readonly Point[]): Frame {
     scale: (2 * half) / S,
   };
 }
+
+/**
+ * The size of a plot's axis names, in its 100 units, when it is `width`
+ * pixels wide: 3 units, or however many make 10 pixels where that is more.
+ * The plots stop growing at 28rem.
+ */
+export const labelSize = (width: number): number =>
+  width > 0 ? Math.max(3, 1000 / Math.min(width, 448)) : 3;

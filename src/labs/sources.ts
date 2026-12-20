@@ -357,6 +357,14 @@ export const SOURCES = {
     doi: "10.1111/j.2517-6161.1974.tb00994.x",
     url: null,
   },
+  adaptiveSorting: {
+    authors: "Estivill-Castro, V., & Wood, D.",
+    title: "A survey of adaptive sorting algorithms",
+    venue: "ACM Computing Surveys, 24(4), 441–476",
+    year: 1992,
+    doi: "10.1145/146370.146381",
+    url: null,
+  },
   hibbard: {
     authors: "Hibbard, T. N.",
     title:

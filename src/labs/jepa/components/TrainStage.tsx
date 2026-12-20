@@ -108,7 +108,7 @@ export function TrainStage({ mode }: TrainStageProps) {
                 {ui.after}
               </button>
             </div>
-            <div className="grid grid-cols-2 items-start gap-3">
+            <div className="jepa-pair">
               <PictureView
                 picture={v.sample.picture}
                 hidden={v.sample.hidden}
@@ -237,7 +237,7 @@ export function TrainStage({ mode }: TrainStageProps) {
                 </tbody>
               </table>
               <details className="mt-2 text-caption text-fg-muted">
-                <summary className="cursor-pointer py-2">
+                <summary className="min-h-11 cursor-pointer py-3">
                   {ui.all} · {ui.boundary}
                 </summary>
                 <p>{ui.scoreHint}</p>

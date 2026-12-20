@@ -2,6 +2,7 @@ import { useNumberFormat } from "./useNumberFormat";
 import { useMemo, useState } from "react";
 import { Figure, Stage } from "@/components/lab";
 import { Button } from "@/components/ui";
+import { useDrawingWidth } from "@/hooks";
 import { useLabCopy } from "@/i18n/labs";
 import {
   add,
@@ -269,86 +270,98 @@ function NumberLine({
   const t = useLabCopy("floating-point").sum;
   const lo = decodeFinite(item(ticks, 0));
   const hi = decodeFinite(item(ticks, ticks.length - 1));
-  const W = 640;
+  const [box, W] = useDrawingWidth<HTMLDivElement>(640);
   const PAD = 28;
   const x = (v: Rational) => PAD + position(v, lo, hi) * (W - 2 * PAD);
+  /** Where to centre a label on `v` without running off either edge. */
+  const labelX = (v: Rational, label: string) => {
+    const half = label.length * 3.4 + 4;
+    return Math.min(Math.max(x(v), half), W - half);
+  };
   const same = floatsEqual(view.S, view.T);
 
   return (
-    <svg
-      viewBox={`0 0 ${W} 132`}
-      role="img"
-      aria-label={t.lineLabel(same ? t.same : t.apart(t.steps(steps)))}
-      className="w-full rounded-lg border border-line/20 bg-ink-900"
-    >
-      <line
-        x1={PAD / 2}
-        y1={66}
-        x2={W - PAD / 2}
-        y2={66}
-        strokeWidth={1}
-        className="stroke-line/30"
-      />
-      {ticks.map((tick, i) => {
-        const v = decodeFinite(tick);
-        const isSum = floatsEqual(tick, view.S);
-        const isTarget = floatsEqual(tick, view.T);
-        return (
-          <g key={i}>
-            <line
-              x1={x(v)}
-              y1={isSum || isTarget ? 50 : 58}
-              x2={x(v)}
-              y2={74}
-              strokeWidth={isSum || isTarget ? 2.5 : 1.5}
-              className={isSum ? "stroke-data" : isTarget ? "stroke-accent" : "stroke-fg-faint"}
-            />
-            {isSum && (
-              <text x={x(v)} y={42} textAnchor="middle" className="fill-data font-mono text-[11px]">
-                {t.marks.sum}
-              </text>
-            )}
-            {isTarget && !isSum && (
-              <text
-                x={x(v)}
-                y={94}
-                textAnchor="middle"
-                className="fill-accent font-mono text-[11px]"
-              >
-                {t.marks.target}
-              </text>
-            )}
-          </g>
-        );
-      })}
-      {/* Where the two exact values really are: a triangle above, a dot below. */}
-      <path
-        d={`M ${x(view.exactSum) - 5} 18 L ${x(view.exactSum) + 5} 18 L ${x(view.exactSum)} 26 Z`}
-        className="fill-fg-muted"
-      />
-      <text
-        x={x(view.exactSum)}
-        y={12}
-        textAnchor="middle"
-        className="fill-fg-muted font-mono text-[11px]"
+    <div ref={box}>
+      <svg
+        viewBox={`0 0 ${W} 132`}
+        role="img"
+        aria-label={t.lineLabel(same ? t.same : t.apart(t.steps(steps)))}
+        className="w-full rounded-lg border border-line/20 bg-ink-900"
       >
-        {t.marks.exact}
-      </text>
-      <circle
-        cx={x(view.truth)}
-        cy={108}
-        r={4}
-        className="fill-none stroke-fg-muted"
-        strokeWidth={1.5}
-      />
-      <text
-        x={x(view.truth)}
-        y={126}
-        textAnchor="middle"
-        className="fill-fg-muted font-mono text-[11px]"
-      >
-        {t.marks.truth}
-      </text>
-    </svg>
+        <line
+          x1={PAD / 2}
+          y1={66}
+          x2={W - PAD / 2}
+          y2={66}
+          strokeWidth={1}
+          className="stroke-line/30"
+        />
+        {ticks.map((tick, i) => {
+          const v = decodeFinite(tick);
+          const isSum = floatsEqual(tick, view.S);
+          const isTarget = floatsEqual(tick, view.T);
+          return (
+            <g key={i}>
+              <line
+                x1={x(v)}
+                y1={isSum || isTarget ? 50 : 58}
+                x2={x(v)}
+                y2={74}
+                strokeWidth={isSum || isTarget ? 2.5 : 1.5}
+                className={isSum ? "stroke-data" : isTarget ? "stroke-accent" : "stroke-fg-faint"}
+              />
+              {isSum && (
+                <text
+                  x={x(v)}
+                  y={42}
+                  textAnchor="middle"
+                  className="fill-data font-mono text-[11px]"
+                >
+                  {t.marks.sum}
+                </text>
+              )}
+              {isTarget && !isSum && (
+                <text
+                  x={labelX(v, t.marks.target)}
+                  y={94}
+                  textAnchor="middle"
+                  className="fill-accent font-mono text-[11px]"
+                >
+                  {t.marks.target}
+                </text>
+              )}
+            </g>
+          );
+        })}
+        {/* Where the two exact values really are: a triangle above, a dot below. */}
+        <path
+          d={`M ${x(view.exactSum) - 5} 18 L ${x(view.exactSum) + 5} 18 L ${x(view.exactSum)} 26 Z`}
+          className="fill-fg-muted"
+        />
+        <text
+          x={labelX(view.exactSum, t.marks.exact)}
+          y={12}
+          textAnchor="middle"
+          className="fill-fg-muted font-mono text-[11px]"
+        >
+          {t.marks.exact}
+        </text>
+        <circle
+          cx={x(view.truth)}
+          cy={108}
+          r={4}
+          className="fill-none stroke-fg-muted"
+          strokeWidth={1.5}
+        />
+        <text
+          x={labelX(view.truth, t.marks.truth)}
+          y={126}
+          textAnchor="middle"
+          className="fill-fg-muted font-mono text-[11px]"
+        >
+          {t.marks.truth}
+        </text>
+      </svg>
+    </div>
   );
 }

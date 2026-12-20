@@ -239,7 +239,7 @@ export const tr: Translation = {
   englishTerms: ["attention", "gradient-descent", "tokenization", "word-embeddings"],
   labMeta: {
     diffusion: {
-      title: "From noise to a guess",
+      title: "From Noise to a Guess",
       term: "Diffusion",
       figure: "soldaki gürültü adım adım giderilince geriye bir halka kalıyor.",
       description:
@@ -260,7 +260,7 @@ export const tr: Translation = {
         "Bir resmin bir kısmını gizle ve modelin, gizli parçanın temsilini görünen komşularından tahmin etmeyi nasıl öğrendiğine bak.",
     },
     generalization: {
-      title: "Learned or memorised?",
+      title: "Learned or Memorised?",
       term: "Genelleme",
       figure: "eğitim noktalarına tam uyan esnek bir karar sınırı ve yeni örnekler.",
       description:

@@ -1,7 +1,7 @@
 import { useNumberFormat } from "./useNumberFormat";
 import { useMemo, useState } from "react";
 import { Figure, LabSlider, Stage } from "@/components/lab";
-import { useDebouncedValue } from "@/hooks";
+import { useDebouncedValue, useDrawingWidth } from "@/hooks";
 import { useLabCopy } from "@/i18n/labs";
 import { cn } from "@/lib/cn";
 import {
@@ -39,7 +39,6 @@ const log2Of = (x: Float): number =>
   Math.log2(Math.abs(toDouble(round(decode(x) as Rational, FORMATS.float64))));
 
 // Chart geometry: x is log2(size), y is log2(gap) = floor(log2 size) − 23.
-const W = 640;
 const H = 220;
 const L = 44;
 const R = 16;
@@ -47,7 +46,6 @@ const T = 14;
 const B = 34;
 const GAP_MIN = MIN_POWER - 23;
 const GAP_MAX = MAX_POWER - 23;
-const px = (log2x: number) => L + ((log2x - MIN_POWER) / (MAX_POWER - MIN_POWER)) * (W - L - R);
 const py = (log2gap: number) => H - B - ((log2gap - GAP_MIN) / (GAP_MAX - GAP_MIN)) * (H - T - B);
 
 /**
@@ -72,6 +70,8 @@ export function GapStage() {
   const t = lab.gap;
   const [power, setPower] = useState(3);
   const [text, setText] = useState("");
+  const [box, W] = useDrawingWidth<HTMLDivElement>(640);
+  const px = (log2x: number) => L + ((log2x - MIN_POWER) / (MAX_POWER - MIN_POWER)) * (W - L - R);
 
   const typed = text.trim() ? parseNumber(text) : null;
   const x = useMemo(() => {
@@ -92,13 +92,10 @@ export function GapStage() {
   const here = finite && value && value.num > 0n ? log2Of(x) : null;
   const onChart = here !== null && here >= MIN_POWER && here <= MAX_POWER;
 
-  const stairs = useMemo(() => {
-    let d = `M ${px(MIN_POWER)} ${py(MIN_POWER - 23)}`;
-    for (let e = MIN_POWER; e < MAX_POWER; e++) {
-      d += ` H ${px(e + 1)} V ${py(e + 1 - 23)}`;
-    }
-    return d;
-  }, []);
+  let stairs = `M ${px(MIN_POWER)} ${py(MIN_POWER - 23)}`;
+  for (let e = MIN_POWER; e < MAX_POWER; e++) {
+    stairs += ` H ${px(e + 1)} V ${py(e + 1 - 23)}`;
+  }
 
   return (
     <Stage
@@ -109,7 +106,7 @@ export function GapStage() {
         settled ? t.announce(decimal(shortest(x)), gap ? decimal(readable(gap)) : "—") : ""
       }
       viewport={
-        <div className="space-y-4">
+        <div ref={box} className="space-y-4">
           <dl className="grid gap-px overflow-hidden rounded border border-line/10 bg-line/10 sm:grid-cols-3">
             {[
               [t.value, decimal(shortest(x))],
@@ -165,7 +162,7 @@ export function GapStage() {
               strokeWidth={1}
               className="stroke-signal-amber/60"
             />
-            <text x={px(24) + 6} y={T + 12} className="fill-signal-amber font-mono text-[11px]">
+            <text x={px(24) + 6} y={T + 26} className="fill-signal-amber font-mono text-[11px]">
               2²⁴
             </text>
             <path d={stairs} fill="none" strokeWidth={1.8} className="stroke-accent" />

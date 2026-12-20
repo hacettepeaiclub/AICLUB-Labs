@@ -162,7 +162,7 @@ export function OrderStage({ bench }: { bench: Bench }) {
                         ms === undefined ? null : formatNumber(ms, language, 0),
                       )}
                       className={cn(
-                        "grid w-full grid-cols-[2.75rem_minmax(0,1fr)_4.5rem] items-center gap-3 rounded px-2 py-1.5 text-left",
+                        "grid min-h-11 w-full grid-cols-[2.75rem_minmax(0,1fr)_4.5rem] items-center gap-3 rounded px-2 py-1.5 text-left",
                         o === order ? "bg-ink-800 ring-1 ring-accent/60" : "hover:bg-ink-900",
                       )}
                     >

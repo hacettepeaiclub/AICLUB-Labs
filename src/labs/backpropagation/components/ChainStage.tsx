@@ -120,10 +120,10 @@ export function ChainStage() {
                       </text>
                       <text
                         x={(cx(i - 1) + cx(i)) / 2}
-                        y={CY + 22}
+                        y={CY + 37}
                         textAnchor="middle"
                         className="fill-fg-faint font-mono"
-                        fontSize={10}
+                        fontSize={12}
                       >
                         {t.stages[i - 1]}
                       </text>
