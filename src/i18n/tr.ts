@@ -363,6 +363,13 @@ export const tr: Translation = {
       description:
         "Anahtar ekle ve çakışma olduğunda kaç yuva yoklandığına bak. Kapasite artınca ekleme maliyetini karşılaştır.",
     },
+    "search-trees": {
+      title: "The Leaning Tree",
+      term: "İkili arama ağaçları",
+      figure: "kökten önce sola, sonra sağa inen bir arama ve bittiği düğüm.",
+      description:
+        "Ağaçta sola ya da sağa inerek ara. Sayıların geliş sırasının aramayı nasıl hızlandırıp yavaşlattığına bak.",
+    },
     "cryptographic-hashing": {
       title: "Digital Fingerprint",
       term: "Kriptografik hash",

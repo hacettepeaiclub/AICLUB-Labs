@@ -301,6 +301,25 @@ export const SOURCES = {
     doi: "10.1137/0606031",
     url: null,
   },
+  hibbard: {
+    authors: "Hibbard, T. N.",
+    title:
+      "Some Combinatorial Properties of Certain Trees With Applications to Searching and Sorting",
+    venue: "Journal of the ACM, 9(1), 13–28",
+    year: 1962,
+    doi: "10.1145/321105.321108",
+    url: null,
+  },
+  avl: {
+    // Read in the English translation; the Russian original is the one a
+    // register keeps (Math-Net.Ru), so that is where the link goes.
+    authors: "Adel'son-Vel'skii, G. M., & Landis, E. M.",
+    title: "An algorithm for the organization of information",
+    venue: "Soviet Mathematics Doklady, 3, 1259–1263",
+    year: 1962,
+    doi: null,
+    url: "https://www.mathnet.ru/eng/dan26964",
+  },
   javaApi: {
     // The specification names its release, Java SE 21, which was made
     // generally available in September 2023; the year is that release's.

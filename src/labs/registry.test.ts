@@ -17,6 +17,7 @@ describe("the collection has an order, and it is the one we chose", () => {
       "race-condition",
       "hash-tables",
       "sorting",
+      "search-trees",
       "graph-search",
       "tokenization",
       "linear-regression",
@@ -44,7 +45,7 @@ describe("the collection has an order, and it is the one we chose", () => {
     // single card. That is a home-page layout decision rather than a registry
     // one, and it is left to the home page to answer.
     const shown = orderedLabs();
-    expect(shown).toHaveLength(22);
+    expect(shown).toHaveLength(23);
     expect(shown.map((lab) => lab.meta.slug).sort()).toEqual(
       publishedLabs()
         .map((lab) => lab.meta.slug)
@@ -69,6 +70,8 @@ describe("each lab points at the next one", () => {
     expect(nextLab("cache-locality")?.meta.slug).toBe("race-condition");
     expect(nextLab("race-condition")?.meta.slug).toBe("hash-tables");
     expect(nextLab("hash-tables")?.meta.slug).toBe("sorting");
+    expect(nextLab("sorting")?.meta.slug).toBe("search-trees");
+    expect(nextLab("search-trees")?.meta.slug).toBe("graph-search");
     expect(nextLab("multilayer-perceptrons")?.meta.slug).toBe("generalization");
     expect(nextLab("generalization")?.meta.slug).toBe("backpropagation");
     expect(nextLab("backpropagation")?.meta.slug).toBe("convolution");

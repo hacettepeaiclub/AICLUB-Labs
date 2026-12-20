@@ -16,6 +16,7 @@ import { gradientDescentMeta } from "./gradient-descent/meta";
 import { floatingPointMeta } from "./floating-point/meta";
 import { cryptographicHashingMeta } from "./cryptographic-hashing/meta";
 import { hashTablesMeta } from "./hash-tables/meta";
+import { searchTreesMeta } from "./search-trees/meta";
 import { hypothesisTestingMeta } from "./hypothesis-testing/meta";
 import { multilayerPerceptronsMeta } from "./multilayer-perceptrons/meta";
 import { graphSearchMeta } from "./graph-search/meta";
@@ -77,6 +78,7 @@ export const labs: LabEntry[] = [
   entry(raceConditionMeta, () => import("./race-condition")),
   entry(cryptographicHashingMeta, () => import("./cryptographic-hashing")),
   entry(hashTablesMeta, () => import("./hash-tables")),
+  entry(searchTreesMeta, () => import("./search-trees")),
   entry(hypothesisTestingMeta, () => import("./hypothesis-testing")),
   entry(multilayerPerceptronsMeta, () => import("./multilayer-perceptrons")),
   entry(graphSearchMeta, () => import("./graph-search")),
@@ -119,6 +121,8 @@ const LAB_ORDER = [
   "race-condition",
   "hash-tables",
   "sorting",
+  // A tree is a graph with one path to everything, so it comes before graphs.
+  "search-trees",
   "graph-search",
   "tokenization",
   // What is being made small, before how it is made small.

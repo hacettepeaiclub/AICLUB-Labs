@@ -34,8 +34,9 @@ export const LEARNING_PATHS = [
   { id: "language", labs: ["tokenization", "word-embeddings", "attention", "language-model"] },
   {
     id: "algorithms",
-    // Hashing before the tables built on it.
-    labs: ["sorting", "cryptographic-hashing", "hash-tables", "graph-search"],
+    // Hashing before the tables built on it; then the order a table loses and
+    // a tree keeps, and trees before graphs.
+    labs: ["sorting", "cryptographic-hashing", "hash-tables", "search-trees", "graph-search"],
   },
 ] as const satisfies readonly { id: string; labs: readonly string[] }[];
 

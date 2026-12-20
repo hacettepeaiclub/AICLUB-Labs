@@ -430,6 +430,13 @@ export const en = {
       description:
         "Turn a word into an address, then fill the table and watch the cost of finding anything explode.",
     },
+    "search-trees": {
+      title: "The Leaning Tree",
+      term: "Binary search trees",
+      figure: "a search going down a tree, left and then right, to the node it ends on.",
+      description:
+        "Search a tree by going left or right, and see how the order numbers arrive in makes it quick or slow.",
+    },
     "cryptographic-hashing": {
       title: "Digital Fingerprint",
       term: "Cryptographic hashing",
