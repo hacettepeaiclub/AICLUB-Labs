@@ -241,9 +241,9 @@ export const tr: Translation = {
     diffusion: {
       title: "From noise to a guess",
       term: "Diffusion",
-      figure: "Gauss gürültüsü ve sonlu bir önsel dağılım",
+      figure: "soldaki gürültü adım adım giderilince geriye bir halka kalıyor.",
       description:
-        "Gürültülü bir görüntüden ters süreçle bir tahmin üret ve sonucun önsel dağılıma nasıl bağlı olduğuna bak.",
+        "Gürültüyü adım adım gider ve modelin neden yalnızca bildiğini geri verebildiğine bak.",
     },
     pca: {
       title: "The Widest Shadow",

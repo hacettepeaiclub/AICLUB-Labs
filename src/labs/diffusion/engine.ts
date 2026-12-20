@@ -35,35 +35,84 @@ export function corrupt(clean: ArrayLike<number>, t: number, seed: number): Floa
     z = noise(seed);
   return Float64Array.from(clean, (v, i) => Math.sqrt(a) * v + Math.sqrt(1 - a) * z[i]!);
 }
-/** Exact Bayes posterior under a uniform, four-template prior and Gaussian noise.
- * This is an analytical teaching oracle, not a trained neural network. */
-export function estimate(sample: Float64Array, t: number, allowed = [0, 1, 2, 3]) {
-  if (!allowed.length) throw new Error("At least one template is required");
-  const a = alpha(t),
-    variance = Math.max(1 - a, 1e-10);
-  const logits = allowed.map(
-    (id) =>
-      -sample.reduce((sum, v, i) => sum + (v - Math.sqrt(a) * TEMPLATES[id]![i]!) ** 2, 0) /
-      (2 * variance),
-  );
-  const max = Math.max(...logits),
-    exp = logits.map((v) => Math.exp(v - max)),
-    total = exp.reduce((x, y) => x + y, 0);
-  const weights = exp.map((v) => v / total);
-  const clean = Float64Array.from(sample, (_, i) =>
-    allowed.reduce((sum, id, j) => sum + weights[j]! * TEMPLATES[id]![i]!, 0),
-  );
-  return { clean, weights, allowed };
+
+/** How often each shape occurs in what the model knows; 0 is a shape it has never seen. */
+export type Prior = readonly number[];
+export const EVEN: Prior = [1, 1, 1, 1];
+
+export interface Estimate {
+  /** The average of the known shapes, each counted by its probability. */
+  clean: Float64Array;
+  /** The probability of each shape, in the order of SHAPES. */
+  weights: number[];
 }
-/** Deterministic DDIM update (eta=0), using the posterior mean as x0 estimate.
- * The reverse step receives no original template and no original noise seed. */
-export function reverse(sample: Float64Array, t: number, allowed?: number[]): Float64Array {
-  if (t <= 0) return sample.slice();
-  const current = alpha(t),
-    previous = alpha(t - 1),
-    prediction = estimate(sample, t, allowed).clean;
-  return Float64Array.from(sample, (v, i) => {
-    const epsilon = (v - Math.sqrt(current) * prediction[i]!) / Math.sqrt(1 - current);
-    return Math.sqrt(previous) * prediction[i]! + Math.sqrt(1 - previous) * epsilon;
+
+/**
+ * The exact posterior over the known shapes under Gaussian noise, and its mean.
+ * This is computed, not learned: an analytical stand-in for a trained network.
+ */
+export function estimate(sample: Float64Array, t: number, prior: Prior = EVEN): Estimate {
+  if (!prior.some((p) => p > 0)) throw new Error("At least one shape must be known");
+  const a = alpha(t);
+  const scale = Math.sqrt(a) / Math.max(1 - a, 1e-10);
+  // Every shape has pixels of ±1 and so the same length: of the squared
+  // distance to a sample, only the product with the shape is its own.
+  const logits = prior.map((p, id) => {
+    if (p <= 0) return -Infinity;
+    const shape = TEMPLATES[id]!;
+    let product = 0;
+    for (let i = 0; i < sample.length; i++) product += sample[i]! * shape[i]!;
+    return Math.log(p) + scale * product;
   });
+  const max = Math.max(...logits);
+  const raw = logits.map((v) => Math.exp(v - max));
+  const total = raw.reduce((x, y) => x + y, 0);
+  const weights = raw.map((v) => v / total);
+  const clean = new Float64Array(sample.length);
+  weights.forEach((w, id) => {
+    if (w > 0) for (let i = 0; i < clean.length; i++) clean[i]! += w * TEMPLATES[id]![i]!;
+  });
+  return { clean, weights };
+}
+
+/**
+ * Deterministic DDIM update (eta = 0) from step `t` to any lower step `to`.
+ * It receives no original shape and no original noise: only the sample.
+ */
+export function reverse(sample: Float64Array, t: number, to: number, prior?: Prior): Float64Array {
+  if (t <= 0 || to >= t) return sample.slice();
+  const now = alpha(t);
+  const next = alpha(to);
+  const { clean } = estimate(sample, t, prior);
+  return Float64Array.from(sample, (v, i) => {
+    const epsilon = (v - Math.sqrt(now) * clean[i]!) / Math.sqrt(1 - now);
+    return Math.sqrt(next) * clean[i]! + Math.sqrt(1 - next) * epsilon;
+  });
+}
+
+/** The steps visited on the way from `from` to 0 in `count` equal jumps. */
+export const schedule = (count: number, from = STEPS): number[] =>
+  Array.from({ length: count + 1 }, (_, i) => Math.round(from * (1 - i / count)));
+
+/** Follow a schedule to its end. */
+export function denoise(sample: Float64Array, stops: readonly number[], prior?: Prior) {
+  let current = sample;
+  for (let i = 0; i + 1 < stops.length; i++)
+    current = reverse(current, stops[i]!, stops[i + 1]!, prior);
+  return current;
+}
+
+/** The known shape an image is closest to, and how close: 1 is that shape exactly. */
+export function nearest(image: ArrayLike<number>): { shape: number; match: number } {
+  let shape = 0;
+  let match = -Infinity;
+  TEMPLATES.forEach((pixels, id) => {
+    let product = 0;
+    for (let i = 0; i < pixels.length; i++) product += pixels[i]! * image[i]!;
+    if (product / pixels.length > match) {
+      match = product / pixels.length;
+      shape = id;
+    }
+  });
+  return { shape, match };
 }

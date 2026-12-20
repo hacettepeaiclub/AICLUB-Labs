@@ -101,7 +101,7 @@ going to reach a hundred labs without collapsing.
 
 ## 4. What's shipped
 
-Twenty-three labs across all six categories, listed in the order the home
+Twenty-four labs across all six categories, listed in the order the home
 page reads them (`LAB_ORDER` in [`registry.ts`](../src/labs/registry.ts)): what a
 function does to its input, how a number is stored, how memory delivers it,
 what goes wrong when two threads share it, what an algorithm costs, how a search explores, how text is cut up — and then
@@ -126,6 +126,7 @@ the machine learning that stands on all of it.
 | [Nine Weights](../src/labs/convolution/) · convolution | Neural networks  | intermediate | 9 min  | 2026-10-03 |
 | [Where the Model Looks](../src/labs/attention/) · attention | Machine learning | intro        | 5 min  | 2026-09-07 |
 | [One Word at a Time](../src/labs/language-model/) · language models | Machine learning | intro        | 6 min  | 2026-12-16 |
+| [From noise to a guess](../src/labs/diffusion/) · diffusion | Machine learning | intermediate | 8 min  | 2026-12-20 |
 | [Exactly What You Asked](../src/labs/reinforcement-learning/) · reinforcement learning | Machine learning | intro        | 6 min  | 2026-09-08 |
 | [The Widest Shadow](../src/labs/pca/) · principal component analysis | Theory           | intermediate | 8 min  | 2026-11-12 |
 | [The Map of Meaning](../src/labs/word-embeddings/) · word embeddings | Machine learning | intermediate | 6 min  | 2026-09-10 |
@@ -141,8 +142,8 @@ browser tab carries both, and the lab finder matches either. The URL keeps
 the original slug, so no link and no saved progress broke when the titles
 changed.
 
-Two more, `diffusion` and `word-embeddings-3d`, are drafts: routable by link,
-kept off the grid, and marked `noindex`.
+One more, `word-embeddings-3d`, is a draft: routable by link, kept off the
+grid, and marked `noindex`.
 
 Beside the labs there is one tool, the [calculator](../src/pages/CalculatorPage.tsx)
 at `/calculator/`.
