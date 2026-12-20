@@ -121,7 +121,7 @@ the machine learning that stands on all of it.
 | [The Line That Misses Least](../src/labs/linear-regression/) · linear regression | Machine learning | intro        | 8 min  | 2026-12-16 |
 | [The Size of a Step](../src/labs/gradient-descent/) · gradient descent | Machine learning | intermediate | 10 min | 2026-09-06 |
 | [Bending the Line](../src/labs/multilayer-perceptrons/) · multilayer perceptrons | Neural networks  | intermediate | 6 min  | 2026-09-04 |
-| [Learned or memorised?](../src/labs/generalization/) · generalisation | Machine learning | intro        | 6 min  | 2026-11-10 |
+| [Learned or memorised?](../src/labs/generalization/) · generalisation | Machine learning | intro        | 10 min | 2026-11-10 |
 | [Who Is to Blame?](../src/labs/backpropagation/) · backpropagation | Neural networks  | intermediate | 9 min  | 2026-10-04 |
 | [Nine Weights](../src/labs/convolution/) · convolution | Neural networks  | intermediate | 9 min  | 2026-10-03 |
 | [Where the Model Looks](../src/labs/attention/) · attention | Machine learning | intro        | 5 min  | 2026-09-07 |

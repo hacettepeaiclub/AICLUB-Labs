@@ -14,6 +14,9 @@ import { SOURCES, formatSource, type SourceId } from "./sources";
 
 /** Exactly what each register returned, field by field. */
 const VERIFIED: Record<SourceId, { year: number | null; doi: string | null; mustSay: string }> = {
+  islBook: { year: 2023, doi: "10.1007/978-3-031-38747-0", mustSay: "Tibshirani" },
+  coverHart: { year: 1967, doi: "10.1109/TIT.1967.1053964", mustSay: "Cover" },
+  stone: { year: 1974, doi: "10.1111/j.2517-6161.1974.tb00994.x", mustSay: "Stone" },
   hibbard: { year: 1962, doi: "10.1145/321105.321108", mustSay: "Hibbard" },
   avl: { year: 1962, doi: null, mustSay: "Landis" },
   openIntro: { year: 2019, doi: null, mustSay: "Çetinkaya-Rundel" },

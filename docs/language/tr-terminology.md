@@ -758,6 +758,26 @@ D2L-TR sözlüklerine (bkz. ilk tablo) ve sitenin önceki kullanımına dayanır
 - **Karıştırılmaması gereken:** standart sapma (bkz. "Standart sapma, gürültü").
 - **Kaynak:** DLT ("noise: gürültü")
 
+### Aşırı uyum, yetersiz uyum
+
+- **Tanım:** Modelin eğitim verisindeki gürültüye de uyması; modelin verideki
+  düzeni yakalayamayacak kadar kaba kalması.
+- **Tercih:** aşırı uyum; yetersiz uyum
+- **Bağlama bağlı alternatifler:** aşırı öğrenme, ezberleme. Lab "ezber"
+  benzetmesini kullanır, terim olarak "aşırı uyum" der.
+- **Kaynak:** KÜRE Ansiklopedi, "K-En Yakın Komşu Algoritması"
+  ([Sayfa](https://kureansiklopedi.com/detay/k-en-yakin-komsu-algoritmasi-c20eb)):
+  "aşırı uyum (overfitting)". "Yetersiz uyum" için incelenen kaynak yok.
+
+### Çapraz doğrulama
+
+- **Tanım:** Veriyi eşit parçalara bölüp her parçayı sırayla ayırarak modeli
+  ötekilerle eğitmek ve ayrılan parçada denemek (engine.ts `crossValidate`).
+- **Tercih:** çapraz doğrulama; "5 katlı çapraz doğrulama". Parçaların her
+  birine arayüzde "parça" denir; "kat" yalnızca yöntemin adında geçer.
+- **Kaynak:** KÜRE Ansiklopedi, aynı madde ("çapraz doğrulama"). "k katlı"
+  kullanımı yalnızca arama sonucu özetlerinde görüldü.
+
 ### Kapasite
 
 - **Tanım:** Modelin uyabileceği fonksiyonların esnekliği.

@@ -918,6 +918,20 @@ export const RESOURCES = {
     length: "1:24:27",
     url: "https://www.youtube.com/watch?v=rmVRLeJRkl4",
   },
+  "sq-knn": {
+    kind: "video",
+    title: "StatQuest: K-nearest neighbors, Clearly Explained",
+    by: "StatQuest with Josh Starmer",
+    length: "5:30",
+    url: "https://www.youtube.com/watch?v=HVXime0nQeI",
+  },
+  "sq-cross-validation": {
+    kind: "video",
+    title: "Machine Learning Fundamentals: Cross Validation",
+    by: "StatQuest with Josh Starmer",
+    length: "6:04",
+    url: "https://www.youtube.com/watch?v=fSytzGwwBVw",
+  },
   "sq-pca": {
     kind: "video",
     title: "StatQuest: PCA main ideas in only 5 minutes!!!",
@@ -973,6 +987,7 @@ export const GUIDES: Record<string, readonly { topic: string; items: readonly Re
       topic: "generalisation",
       items: ["sklearn-generalization", "isl-courses", "isl-book", "d2l-generalization"],
     },
+    { topic: "choosing", items: ["sq-knn", "sq-cross-validation"] },
   ],
   jepa: [{ topic: "jepa", items: ["meta-ijepa", "ijepa-paper"] }],
   pca: [
