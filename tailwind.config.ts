@@ -13,6 +13,17 @@ export default {
   // The theme lives on a data attribute rather than a class, so the
   // no-flash script and the CSS token blocks key off the same thing.
   darkMode: ["selector", '[data-theme="dark"]'],
+  // Opacity is always written into the colour (`bg-accent/10`). These plugins
+  // only serve the older `bg-opacity-10` form, which nothing here uses, and
+  // without them each colour class is one declaration instead of two.
+  corePlugins: {
+    textOpacity: false,
+    backgroundOpacity: false,
+    borderOpacity: false,
+    divideOpacity: false,
+    placeholderOpacity: false,
+    ringOpacity: false,
+  },
   theme: {
     extend: {
       colors: {

@@ -267,7 +267,7 @@ function ThreadCard({
         onClick={onRun}
         disabled={done || blocked}
         aria-keyshortcuts={thread === 0 ? "A" : "B"}
-        className="mt-auto w-full px-2"
+        className="mt-auto w-full !px-2"
       >
         {done ? t.status.done : blocked ? t.status.waiting : t.run(name)}
       </Button>

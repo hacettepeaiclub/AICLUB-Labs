@@ -147,12 +147,12 @@ export function Stage({
             data-controls={controls}
             aria-label={t.common.controlsLabel}
             className={cn(
-              "stage-controls mt-4 space-y-4",
+              "stage-controls mt-4",
               stacked
                 ? // Under the viewport: the action sits centred beneath the
                   // thing it acts on, and the figures read as one line.
                   "flex flex-col items-center gap-3 space-y-0 text-center"
-                : "lg:mt-0 lg:flex lg:flex-col lg:gap-3 lg:space-y-0",
+                : "space-y-4 lg:mt-0 lg:flex lg:flex-col lg:gap-3 lg:space-y-0",
             )}
           >
             {/* One reading order at every width: the control you press, then

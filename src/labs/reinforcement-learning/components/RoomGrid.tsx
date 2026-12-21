@@ -26,9 +26,15 @@ const KIND_CLASS: Record<CellKind, string> = {
   // detour has no visible reason.
   wall: "bg-fg-faint/50",
   floor: "bg-line/[0.04]",
-  start: "bg-line/[0.04] ring-1 ring-line/20",
-  tile: "bg-signal-amber/20 ring-2 ring-signal-amber",
-  goal: "bg-signal-cyan/20 ring-2 ring-signal-cyan",
+  start: "bg-line/[0.04]",
+  tile: "bg-signal-amber/20",
+  goal: "bg-signal-cyan/20",
+};
+/** A cell's edge, unless it is selected or the start: those draw their own. */
+const KIND_RING: Partial<Record<CellKind, string>> = {
+  start: "ring-1 ring-line/20",
+  tile: "ring-2 ring-signal-amber",
+  goal: "ring-2 ring-signal-cyan",
 };
 
 /**
@@ -152,8 +158,11 @@ export function RoomGrid({
                 const shared = cn(
                   "relative flex flex-col items-center justify-center rounded-sm",
                   KIND_CLASS[kind],
-                  index === START && kind !== "tile" && kind !== "goal" && "ring-1 ring-line/20",
-                  selected === index && "ring-2 ring-accent",
+                  selected === index
+                    ? "ring-2 ring-accent"
+                    : index === START && kind !== "tile" && kind !== "goal"
+                      ? "ring-1 ring-line/20"
+                      : KIND_RING[kind],
                 );
 
                 if (!interactive) {

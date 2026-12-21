@@ -46,10 +46,9 @@ export const BitGrid = memo(function BitGrid({ bits, changed }: BitGridProps) {
           aria-hidden
           className={cn(
             "aspect-square rounded-[2px]",
-            bit === 1 ? "bg-accent" : "bg-ink-700",
+            bit === 1 ? (changed[i] ? "bg-data" : "bg-accent") : "bg-ink-700",
             // Colour plus a ring: the flip is legible without hue.
             changed[i] && "ring-1 ring-data",
-            changed[i] && bit === 1 && "bg-data",
           )}
         />
       ))}

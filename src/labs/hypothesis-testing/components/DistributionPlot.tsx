@@ -278,7 +278,7 @@ function PlotLabel({
   const at = labelAt(x, y, span?.[0], span?.[1]);
   return (
     <span
-      className={cn("absolute w-max leading-tight", className)}
+      className={cn("absolute w-max", className)}
       style={{ left: at.left, top: at.top, maxWidth: at.maxWidth, translate: `${at.shift} 0` }}
     >
       {children}

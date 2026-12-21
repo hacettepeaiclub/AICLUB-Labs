@@ -187,17 +187,17 @@ export function LedgerStage() {
                       height={56}
                       rx={10}
                       className={cn(
-                        node.op === "const" ? "fill-ink-900 stroke-line/15" : "fill-ink-800",
-                        isDone && FILLABLE[i] && "stroke-data",
-                        can && "stroke-accent",
-                        refused && "stroke-signal-amber",
-                        waitingOn && "stroke-signal-amber",
-                        !isDone &&
-                          !can &&
-                          !refused &&
-                          !waitingOn &&
-                          node.op !== "const" &&
-                          "stroke-line/25",
+                        node.op === "const" ? "fill-ink-900" : "fill-ink-800",
+                        // One edge colour, the most urgent state first.
+                        refused || waitingOn
+                          ? "stroke-signal-amber"
+                          : can
+                            ? "stroke-accent"
+                            : isDone && FILLABLE[i]
+                              ? "stroke-data"
+                              : node.op === "const"
+                                ? "stroke-line/15"
+                                : !isDone && "stroke-line/25",
                       )}
                       strokeWidth={can || refused || waitingOn ? 2.5 : 1.5}
                       strokeDasharray={waitingOn ? "5 4" : undefined}
