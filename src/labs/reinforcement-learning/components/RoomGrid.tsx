@@ -1,5 +1,5 @@
 import { useLabCopy } from "@/i18n/labs";
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { cn } from "@/lib/cn";
 import { COLS, GOAL, ROWS, START, TILE, colOf, rowOf } from "../world";
 import { ARROWS, cellKind, type CellKind } from "../view";

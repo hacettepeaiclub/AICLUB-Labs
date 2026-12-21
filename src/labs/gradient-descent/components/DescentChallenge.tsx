@@ -3,7 +3,7 @@ import { useReducedMotion } from "@/hooks";
 import { Figure, LabSlider, Stage, Transport } from "@/components/lab";
 import { Badge, Segmented } from "@/components/ui";
 import { useLabCopy, type LabsCopy } from "@/i18n/labs";
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { cn } from "@/lib/cn";
 import type { OptimizerConfig, OptimizerKind } from "../engine";
 import { landscapeFacts, learningRateAt, LR_LIMIT_INDEX, momentumLimitIndex } from "../landscape";

@@ -14,7 +14,7 @@ import { useFormat } from "@/lib/useFormat";
 import { clamp } from "@/lib/math";
 import { cn } from "@/lib/cn";
 import { maxAbsWeight, type Mlp } from "../engine";
-import { createNeuronFieldPainter, type NeuronNode } from "../paint";
+import { createNeuronFieldPainter, PICTURE_FPS, type NeuronNode } from "../paint";
 import { clearCanvas } from "@/lib/canvas";
 
 export interface NetworkDiagramProps {
@@ -241,6 +241,7 @@ export function NetworkDiagram({
     ),
     running,
     version,
+    PICTURE_FPS,
   );
 
   /**

@@ -1,4 +1,4 @@
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Figure, Stage } from "@/components/lab";
 import { useDebouncedValue } from "@/hooks";

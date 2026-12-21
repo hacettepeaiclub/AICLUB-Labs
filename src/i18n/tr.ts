@@ -14,11 +14,9 @@ export const tr: Translation = {
     calculator: "Hesap makinesi",
     breadcrumb: "Gezinme yolu",
     backToLabs: "← Tüm lablar",
-    footerTagline: "Bilgisayar bilimini deneyerek öğren.",
     parentOrg: "Hacettepe Yapay Zekâ Topluluğu",
     hashtag: "#AIForAll",
     footerRights: (year: number) => `© ${year} Hacettepe AI Club`,
-    footerCredit: "Hacettepe Yapay Zekâ Topluluğunun projesi",
     developedBy: "Bu siteyi Metehan Özcan {org} adına geliştirdi.",
     feedback: "Bir sorun ya da önerin mi var?",
     sourceLink: "GitHub'daki kaynak kod",
@@ -26,7 +24,6 @@ export const tr: Translation = {
     privacyLink: "Hangi veriler sayılıyor?",
     minutes: (n: number) => `${n} dk`,
     loadingLab: "Lab yükleniyor",
-    openLab: "Labı aç →",
 
     errors: {
       waiting: "bağlantı bekleniyor",
@@ -78,13 +75,10 @@ export const tr: Translation = {
   },
 
   home: {
-    kicker: "AI Club Labs",
     title: "Learn computer science and AI by experimenting.",
     lede: "Algoritmaları ve yapay sinir ağlarını çalıştır. Ayarları değiştirip sonuçları karşılaştır.",
-    cta: "Deneylere başla",
     labs: "Laboratuvarlar",
     labCount: (n: number) => `${n} lab`,
-    experiments: "Deneyler",
     emptyTitle: "İlk deneyler hazırlanıyor.",
     emptyBody: "Yeni lablar eklendikçe burada görünecek.",
     browse: "Lab listesine git",
@@ -121,19 +115,6 @@ export const tr: Translation = {
           body: "Aynı işi yapan yöntemlerin maliyetini karşılaştır.",
         },
       },
-    },
-    game: {
-      play: "İşareti yeniden kur",
-      again: "Tekrar oyna",
-      stop: "Durdur",
-      hint: "İmleci noktaların üzerinde gezdir ya da ok tuşlarını kullan",
-      hintTouch: "Parmağını noktaların üzerinde sürükle",
-      progress: (pct: number) => `%${pct} yerinde`,
-      time: (seconds: number) => `${seconds.toFixed(1).replace(".", ",")} sn`,
-      done: (seconds: number) => `${seconds.toFixed(1).replace(".", ",")} saniyede kuruldu`,
-      best: (seconds: number) => `en iyi ${seconds.toFixed(1).replace(".", ",")} sn`,
-      newBest: "yeni rekor",
-      lesson: "Noktalar momentumlu gradient descent ile yerlerine ulaştı.",
     },
   },
 
@@ -188,10 +169,6 @@ export const tr: Translation = {
 
   guide: {
     howItWorks: "Nasıl çalışıyor?",
-    welcomeKicker: "İlk kez mi deniyorsun?",
-    show: "Turu başlat",
-    explore: "Kendim deneyeyim",
-    later: "Turu başlığın altındaki “Nasıl çalışıyor?” düğmesiyle yeniden açabilirsin.",
     tourLabel: "Rehberli tur",
     progress: (n: number, total: number) => `${n}/${total}`,
     next: "İleri",

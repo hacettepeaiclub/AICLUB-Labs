@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { BASE_PATH, decodeInt16, type DatasetMeta, type EmbeddingSet } from "./dataset";
-import { distortion, pca, type Distortion, type Projection } from "./engine";
-import { toViewport, type Viewport } from "./view";
+import { geometryOf, type UniverseGeometry } from "./geometry";
 
 /**
  * Loading the universe, in the order the lab actually needs it.
@@ -15,17 +14,21 @@ import { toViewport, type Viewport } from "./view";
  *
  * Doing both before showing anything would put half a second of dead screen in
  * front of the visitor for something the first interaction does not use. So the
- * question goes live as soon as the vectors decode, and the projection is
- * computed in a task scheduled after that paint — while the visitor is reading
- * three words and deciding. By the time a chip is clicked the coordinates have
- * been sitting ready for several seconds.
+ * question goes live as soon as the vectors decode, and a worker computes the
+ * projection while the visitor is reading three words and deciding. By the
+ * time a chip is clicked the coordinates have been sitting ready for several
+ * seconds.
+ *
+ * It used to run on the page itself, in a task after that first paint. The
+ * question was visible by then, but nothing answered while the task ran: over
+ * a second on a slow phone, with the visitor's first tap waiting behind it.
  *
  * That is also why there is no spinner anywhere in this lab. The expensive work
  * happens behind an interaction that takes longer than the work does.
  *
  * ## One projection
  *
- * `pca` runs exactly once per mount and both sections read the same result.
+ * `geometryOf` runs exactly once per mount and both sections read the same result.
  * Section 2 does not recompute anything; it changes which two points are
  * emphasised in a map that is already on screen.
  */
@@ -33,13 +36,6 @@ import { toViewport, type Viewport } from "./view";
 export interface UniverseData {
   readonly meta: DatasetMeta;
   readonly set: EmbeddingSet;
-}
-
-export interface UniverseGeometry {
-  readonly projection: Projection;
-  readonly distortion: Distortion;
-  /** Screen-space frame and point positions, sized to the data's own extent. */
-  readonly viewport: Viewport;
 }
 
 export interface Universe {
@@ -92,22 +88,38 @@ export function useUniverse(): Universe {
     };
   }, []);
 
-  // Stage two: the projection, deferred past the paint that made the question
-  // interactive. `setTimeout` rather than an idle callback because this must
-  // happen promptly and reliably, not whenever the browser feels unbusy.
+  // Stage two: the projection, in a worker. Where a worker cannot start, the
+  // page does the work itself, after the paint that made the question usable.
   useEffect(() => {
     if (!data) return;
-    let live = true;
-    const handle = setTimeout(() => {
-      if (!live) return;
-      const { set } = data;
-      const projection = pca(set.vectors, set.count, set.dimensions, 2);
-      const found = distortion(set.vectors, set.count, set.dimensions, projection);
-      const viewport = toViewport(projection, set.count);
-      if (live) setGeometry({ projection, distortion: found, viewport });
-    }, 0);
+    let worker: Worker | null = null;
+    let handle: ReturnType<typeof setTimeout> | undefined;
+    const stopWorker = () => {
+      worker?.terminate();
+      worker = null;
+    };
+    const computeHere = () => {
+      stopWorker();
+      handle = setTimeout(() => setGeometry(geometryOf(data.set)), 0);
+    };
+
+    try {
+      worker = new Worker(new URL("./geometry.worker.ts", import.meta.url), { type: "module" });
+      worker.onmessage = ({ data: geometry }: MessageEvent<UniverseGeometry>) => {
+        stopWorker();
+        setGeometry(geometry);
+      };
+      worker.onerror = (event) => {
+        event.preventDefault();
+        computeHere();
+      };
+      worker.postMessage(data.set);
+    } catch {
+      computeHere();
+    }
+
     return () => {
-      live = false;
+      stopWorker();
       clearTimeout(handle);
     };
   }, [data]);

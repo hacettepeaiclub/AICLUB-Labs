@@ -23,7 +23,7 @@ export interface SearchFiguresProps {
 /**
  * Explored, steps and cost. Nothing else: this is not a dashboard.
  *
- * Rendered bare rather than in a `FigureRow`. Inside a `Stage` the chassis is
+ * Rendered bare rather than in a panel of its own. Inside a `Stage` the chassis is
  * already the panel, and wrapping these three numbers in a second bordered
  * surface put a card inside a card — which is what made the old layout read as
  * a stack of unrelated blocks rather than one instrument.

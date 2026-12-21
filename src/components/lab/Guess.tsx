@@ -9,10 +9,9 @@ export interface GuessOption<T extends string> {
 /**
  * Guess first, then find out — once.
  *
- * The same pattern the probability and floating-point labs use, written again
- * here because labs do not import from one another. There is no score and
- * nothing is stored: a guess you could revise after seeing the answer would
- * not be a guess, and noticing how far off you were is the entire lesson.
+ * There is no score and nothing is stored: a guess you could revise after
+ * seeing the answer would not be a guess, and noticing how far off you were is
+ * the entire lesson.
  */
 export function Guess<T extends string>({
   question,

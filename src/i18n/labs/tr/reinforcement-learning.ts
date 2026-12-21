@@ -27,16 +27,6 @@ const copy: typeof en = {
   },
 
   learn: {
-    kicker: "Bunu nasıl çözdü?",
-    title: "Ajan bir hamlenin değerini nasıl öğrenir?",
-    lede: "Ödül ayarını değiştirdiğinde ajan yeniden eğitilir. Gösterilen Q-değerleri bu eğitimin sonucudur.",
-
-    scrubber: "Tamamlanan eğitim turu",
-    episode: (n: number) => `${n}. tur`,
-    episodeLabel: "Eğitim turu",
-
-    mapLabel: (episode: number) =>
-      `${episode} turdan sonraki oda. Her karede en büyük Q-değeri ve bu değeri alan hamlenin yönü gösterilir.`,
     cellLabel: (row: number, col: number, value: string, action: string) =>
       `Satır ${row}, sütun ${col}. Değeri ${value}. Buradan ${action} giderdi.`,
     wallCell: (row: number, col: number) => `Satır ${row}, sütun ${col}. Duvar.`,
@@ -45,18 +35,9 @@ const copy: typeof en = {
     noAction: "hiçbir yere: burası kapı",
     bestAction: "en iyi",
     selectedTitle: (row: number, col: number) => `Satır ${row}, sütun ${col}`,
-    propagation:
-      "Kaydırıcıyı başa çek ve turları sırayla ilerlet. Kapı ödülü önce kapıya götüren hamlenin Q-değerini değiştirir. Sonraki turlarda bu değer, kapıya komşu karelere götüren hamlelerin hesabına girer.",
-
-    formulaTitle: "Her hamleden sonra uyguladığı kural",
-    formulaNote:
-      "Güncelleme, Q-değerini hedefe doğru α oranında değiştirir. Hedef, alınan ödül ile yeni durumdaki en büyük Q-değerinin γ ile çarpımının toplamıdır. Kapıya girince gelecek değer sıfırdır.",
 
     honesty:
       "Ajan bütün kareleri aynı ölçüde ziyaret etmez. Az ziyaret edilen durumlarda Q-değerleri başlangıç değerlerine yakın kalabilir. Öğrenilen yol, ortamın tamamının öğrenildiği anlamına gelmez.",
-
-    scheduleWarning:
-      "Kaydırıcı yalnızca kaydedilen turları gösterir. İki kayıt arasında da Q-değerleri güncellenir.",
   },
 
   recap: {

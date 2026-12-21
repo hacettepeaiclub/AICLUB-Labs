@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { LabRecap, LabSection, LabSlider, LabSources } from "@/components/lab";
 import { useLabCopy } from "@/i18n/labs";
-import { useNumberFormat } from "./components/useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { ALPHA, EPSILON_MIN, EPSILON_START, GAMMA } from "./engine";
 import { DEFAULT_SLIDER, SLIDER_MAX, SLIDER_MIN, sliderToReward } from "./view";
 import { WATCHABLE_EPISODES, useTrainingRun, type RunSettings } from "./useTrainingRun";

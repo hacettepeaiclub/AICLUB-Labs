@@ -27,6 +27,10 @@ export interface CanvasDrawArgs {
  * on a page nobody was touching. Pair this with `useRepaintFlag`, whose
  * `version` is the `repaintKey` to pass.
  *
+ * `maxFps` caps how often a running canvas draws. A picture that drifts, like
+ * a network's while it trains, reads the same at 30 a second and costs half as
+ * much, or a quarter on a 120 Hz screen.
+ *
  * Usage:
  *   const { dirtyRef, markDirty, version } = useRepaintFlag();
  *   const canvasRef = useCanvas2D(draw, isAnimating, version);
@@ -35,6 +39,7 @@ export function useCanvas2D(
   draw: (args: CanvasDrawArgs) => void,
   running = true,
   repaintKey = 0,
+  maxFps = Infinity,
 ): RefObject<HTMLCanvasElement> {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawRef = useRef(draw);
@@ -115,7 +120,15 @@ export function useCanvas2D(
     let last = performance.now();
     const start = last;
 
+    // Frames arrive a little early or late, so the gap is a little short of
+    // exact: a 60 Hz screen then draws every second frame, not every third.
+    const minGapMs = Number.isFinite(maxFps) ? 1000 / maxFps - 4 : -Infinity;
+
     const tick = (now: number) => {
+      if (now - last < minGapMs) {
+        frameId = requestAnimationFrame(tick);
+        return;
+      }
       const dtSec = Math.min((now - last) / 1000, 0.1);
       last = now;
       const s = surface.current;
@@ -132,7 +145,7 @@ export function useCanvas2D(
 
     frameId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frameId);
-  }, [running]);
+  }, [running, maxFps]);
 
   return canvasRef;
 }

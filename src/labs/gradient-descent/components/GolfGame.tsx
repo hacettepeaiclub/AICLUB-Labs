@@ -5,7 +5,7 @@ import { useLocalStorage, useReducedMotion } from "@/hooks";
 import { orNull } from "@/hooks/useLocalStorage";
 import { useLabCopy } from "@/i18n/labs";
 import { cn } from "@/lib/cn";
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { gradient } from "../engine";
 import {
   BOUND,

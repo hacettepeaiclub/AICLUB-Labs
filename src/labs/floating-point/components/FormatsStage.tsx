@@ -1,4 +1,4 @@
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { useMemo, useState } from "react";
 import { Stage } from "@/components/lab";
 import { Segmented } from "@/components/ui";

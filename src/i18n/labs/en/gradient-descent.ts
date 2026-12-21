@@ -10,9 +10,6 @@ const copy = {
 
   controls: {
     run: "Run",
-    pause: "Pause",
-    reset: "Reset",
-    stepOnce: "One step",
     scrubber: "Step",
     scrubberValue: (index: number, total: number) => `Step ${index} of ${total}`,
     // Section 1 has no vocabulary yet, so the slider is named in words.
@@ -309,7 +306,6 @@ const copy = {
     title: "The budget is counted in steps.",
     lede: "Each one fixes a landscape, a starting point and a number of steps. Arriving slowly is not a pass, and the three do not have the same answer.",
     puzzle: "Question",
-    budget: (n: number) => `${n} steps`,
     goal: (budget: number, tolerance: string) =>
       `Goal: objective ≤ ${tolerance} within ${budget} steps.`,
     progress: (done: number, total: number) => `${done} of ${total} solved`,

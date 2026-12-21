@@ -12,9 +12,6 @@ const copy: typeof en = {
 
   controls: {
     run: "Çalıştır",
-    pause: "Duraklat",
-    reset: "Sıfırla",
-    stepOnce: "Tek adım",
     scrubber: "Adım",
     scrubberValue: (index: number, total: number) => `${total} adımdan ${index}. adım`,
     stepSize: "Adım boyu",
@@ -311,7 +308,6 @@ const copy: typeof en = {
     title: "Hedefe kaç adımda ulaşırsın?",
     lede: "Her soruda yüzey, başlangıç noktası ve adım sınırı sabittir. Verilen adım sayısı içinde hedef toleransa ulaşan ayarları bul.",
     puzzle: "Soru",
-    budget: (n: number) => `${n} adım`,
     goal: (budget: number, tolerance: string) =>
       `Hedef: ${budget} adım içinde amaç değeri ≤ ${tolerance}.`,
     progress: (done: number, total: number) => `${total} sorudan ${done} tanesi çözüldü`,

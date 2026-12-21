@@ -1,4 +1,4 @@
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 

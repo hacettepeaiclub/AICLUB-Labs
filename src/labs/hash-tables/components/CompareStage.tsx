@@ -13,7 +13,7 @@ import {
   mean,
 } from "../engine";
 import { formatValue } from "../view";
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { Scrub } from "./Scrub";
 
 const M = 1024;

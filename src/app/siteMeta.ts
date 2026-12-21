@@ -67,9 +67,6 @@ function addresses(path: string, language: Language) {
   return { url: alternates[language], language, alternates };
 }
 
-/** A page's full address in `language`, for a link that leaves the site. */
-export const pageUrl = (path: string, language: Language): string => addresses(path, language).url;
-
 /** The club's name, after the site's, in each language. */
 const CLUB: Record<Language, string> = {
   en: "Hacettepe AI Club",

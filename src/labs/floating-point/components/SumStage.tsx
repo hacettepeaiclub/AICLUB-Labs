@@ -1,6 +1,7 @@
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { useMemo, useState } from "react";
 import { Figure, Stage } from "@/components/lab";
+import { Guess } from "@/components/lab/Guess";
 import { Button } from "@/components/ui";
 import { useDrawingWidth } from "@/hooks";
 import { useLabCopy } from "@/i18n/labs";
@@ -29,7 +30,6 @@ import {
 import { readable } from "../view";
 import { ExactDigits } from "./ExactDigits";
 import { FloatField } from "./FloatField";
-import { Guess } from "./Guess";
 
 type Choice = "exact" | "above" | "below";
 

@@ -27,11 +27,9 @@ export const en = {
     calculator: "Calculator",
     breadcrumb: "Breadcrumb",
     backToLabs: "← All labs",
-    footerTagline: "AI Club Labs: Learn computer science by playing with it.",
     parentOrg: "Hacettepe AI Club",
     hashtag: "#AIForAll",
     footerRights: (year: number) => `© ${year} Hacettepe AI Club`,
-    footerCredit: "A project by Hacettepe AI Club",
     // Who made this, and where to write. `{org}` is where the club's name
     // goes, as a link — it is a placeholder rather than two strings because
     // the two languages put it at opposite ends of the sentence.
@@ -43,7 +41,6 @@ export const en = {
     privacyLink: "What is counted",
     minutes: (n: number) => `${n} min`,
     loadingLab: "Loading lab",
-    openLab: "Open lab →",
 
     /**
      * The error screens (ErrorBoundary, ErrorPanel). Each says what happened
@@ -107,13 +104,10 @@ export const en = {
   },
 
   home: {
-    kicker: "AI Club Labs",
     title: "Learn computer science and AI by experimenting.",
     lede: "Run algorithms and neural networks. Change a setting and see what happens.",
-    cta: "Start experimenting",
     labs: "Labs",
     labCount: (n: number) => `${n} instruments`,
-    experiments: "Experiments",
     emptyTitle: "First experiments are brewing.",
     emptyBody: "The platform is ready: labs register themselves and appear here automatically.",
     // The hero's link down to the collection, and the one-line way back into
@@ -158,21 +152,6 @@ export const en = {
           body: "Compare what different methods for the same job cost.",
         },
       },
-    },
-    // The game in the hero's mark. Times are seconds, to one decimal.
-    game: {
-      play: "Rebuild the mark",
-      again: "Play again",
-      stop: "Stop",
-      hint: "Sweep the cursor over the points, or use the arrow keys",
-      hintTouch: "Drag a finger over the points",
-      progress: (pct: number) => `${pct}% home`,
-      time: (seconds: number) => `${seconds.toFixed(1)} s`,
-      done: (seconds: number) => `Rebuilt in ${seconds.toFixed(1)} s`,
-      best: (seconds: number) => `best ${seconds.toFixed(1)} s`,
-      newBest: "a new best",
-      // Links to the gradient descent lab.
-      lesson: "That was gradient descent, with momentum",
     },
   },
 
@@ -235,10 +214,6 @@ export const en = {
   // The guided tour on a lab page (components/lab/guide).
   guide: {
     howItWorks: "How does it work?",
-    welcomeKicker: "First time here?",
-    show: "Show me",
-    explore: "I'll explore on my own",
-    later: "You can watch the tour again any time from “How does it work?” under the title.",
     tourLabel: "Guided tour",
     progress: (n: number, total: number) => `${n}/${total}`,
     next: "Next",

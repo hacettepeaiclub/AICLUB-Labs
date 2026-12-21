@@ -91,9 +91,6 @@ const copy = {
     clearPoints: "Clear",
     newSample: "New sample",
     insideTitle: "The network, from the inside",
-    insideBody:
-      "Same network, second view. Every square is one neuron’s own answer across the whole input square: the features the layer before it built, and what the next layer has to work with.",
-    canvasLabel: "Decision surface with the training data drawn on top.",
   },
 
   stats: {
@@ -126,8 +123,6 @@ const copy = {
     weight2: "Weight on x₂",
     bias: "Bias",
     activation: "Activation",
-    note: "Notice what you cannot do: however you move it, the boundary stays a straight line. That is the whole limitation of one neuron, and the reason the next section exists.",
-    canvasLabel: "The output of a single neuron across the input square.",
   },
 
   handXor: {
@@ -164,7 +159,6 @@ const copy = {
     lede: "XOR: two classes arranged in opposite corners. A single neuron cannot separate them, and in 1969 that observation nearly ended the field. One hidden layer is the whole fix.",
     accuracy: "Accuracy",
     trainBoth: "Train both networks",
-    caption: "Run them side by side and watch where the left one gives up.",
   },
 
   descent: {
@@ -231,9 +225,6 @@ const copy = {
     learningRate: "Learning rate",
     train: "Train",
     yourBest: "Your best",
-    none: "Nothing yet.",
-    best: (neurons: number, epoch: number) =>
-      `${neurons} neurons, solved at epoch ${epoch.toLocaleString("en-US")}.`,
   },
 
   recap: {

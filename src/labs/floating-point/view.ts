@@ -1,3 +1,4 @@
+import { superscript } from "@/lib/format";
 import {
   absR,
   decimalTo,
@@ -14,26 +15,6 @@ import {
  * to a JavaScript number first, so no figure on the page is itself a rounded
  * float describing rounding.
  */
-
-const SUPERSCRIPT: Record<string, string> = {
-  "0": "⁰",
-  "1": "¹",
-  "2": "²",
-  "3": "³",
-  "4": "⁴",
-  "5": "⁵",
-  "6": "⁶",
-  "7": "⁷",
-  "8": "⁸",
-  "9": "⁹",
-  "-": "⁻",
-};
-
-export const superscript = (n: number): string =>
-  String(n)
-    .split("")
-    .map((c) => SUPERSCRIPT[c] ?? c)
-    .join("");
 
 /** `2⁻⁵⁴`: a power of two as it reads in a figure. */
 export const powerOfTwo = (k: number): string => `2${superscript(k)}`;

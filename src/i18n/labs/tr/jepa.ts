@@ -54,7 +54,6 @@ const copy: typeof en = {
     predictor: "Tahminci P → tahmini vektör",
     target: "Gizli parça → hedef kodlayıcı",
     compare: "Tahmin ↔ hedef",
-    trained: "E ve P gradyanla güncellenir",
     copied: "Hedef, E’nin %1’iyle güncellenir (EMA)",
     detached: "Hedef dalına gradyan gitmez",
     joint: "Hedef dalından da E’ye gradyan gider",
@@ -93,7 +92,6 @@ const copy: typeof en = {
     scope:
       "Bu, yapay dokularla çalışan küçük bir görsel arama örneği. Ürün fotoğraflarını tanıyan hazır bir model değil. Katalog adları eğitimde kullanılmaz; çok fazla örtü veya farklı ışık eşleşmeyi bozabilir.",
     visible: "Görünen parça",
-    match: "En yakın örnek",
     model: "Hangi kodlayıcı?",
     input: "Görüntü",
     representation: "Temsil",
@@ -174,7 +172,6 @@ const copy: typeof en = {
     startLabel: "Başlangıç noktası ve gösterdiği",
     steps: "Adım",
     loss: "Kayıp",
-    separation: "Dokular arası / doku içi ortalama uzaklık",
     announceDone: (percent: number) =>
       `Eğitim tamamlandı. Değerlendirilen tüm parçaların %${percent} kadarı doğru adlandırıldı.`,
     caption:
@@ -212,7 +209,6 @@ const copy: typeof en = {
   bridge: {
     title: "Bu lab nelerden oluşuyor",
     intro: "Bu modelin her parçasının kendi lab'ı var.",
-    open: "Aç",
     items: {
       convolution: "Resim sayılardır ve küçük pencereler onu parça parça okur.",
       "word-embeddings": "Bir yer olarak anlam: birbirine benzeyenler haritada yakın düşer.",

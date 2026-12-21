@@ -1,4 +1,5 @@
 import type { Language } from "@/app/preferences";
+import { numberFormat } from "@/lib/format";
 import type { Thread } from "./engine";
 
 /**
@@ -30,8 +31,8 @@ const locale = (language: Language) => (language === "tr" ? "tr-TR" : "en-GB");
 
 /** A count, grouped the reader's way: 100,000 or 100.000. */
 export const formatCount = (value: number, language: Language): string =>
-  new Intl.NumberFormat(locale(language), { maximumFractionDigits: 0 }).format(value);
+  numberFormat(locale(language), 0).format(value);
 
 /** A mean, with one decimal at most. */
 export const formatMean = (value: number, language: Language): string =>
-  new Intl.NumberFormat(locale(language), { maximumFractionDigits: 1 }).format(value);
+  numberFormat(locale(language), 1).format(value);

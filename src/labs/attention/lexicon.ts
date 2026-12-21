@@ -72,7 +72,6 @@ export const QK_AXES = [
   "functionness",
   "position",
 ] as const;
-export type QkAxis = (typeof QK_AXES)[number];
 export const D_K = QK_AXES.length; // 6
 
 /**
@@ -82,7 +81,6 @@ export const D_K = QK_AXES.length; // 6
  * after attending, `it` is "mostly noun-like, largely animate".
  */
 export const V_AXES = ["nounness", "animacy", "verbness"] as const;
-export type VAxis = (typeof V_AXES)[number];
 export const D_V = V_AXES.length; // 3
 
 // -------------------------------------------------------------- the words ---

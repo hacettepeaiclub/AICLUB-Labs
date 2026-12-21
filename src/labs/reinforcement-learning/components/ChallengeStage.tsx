@@ -5,7 +5,7 @@ import { useT } from "@/i18n";
 import { useLabCopy } from "@/i18n/labs";
 import { cn } from "@/lib/cn";
 import { useFormat } from "@/lib/useFormat";
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { greedyPolicy } from "../engine";
 import {
   CHALLENGES,

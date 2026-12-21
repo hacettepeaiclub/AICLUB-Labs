@@ -3,7 +3,7 @@ import { Figure, Stage } from "@/components/lab";
 import { Button } from "@/components/ui";
 import { useLabCopy } from "@/i18n/labs";
 import { cn } from "@/lib/cn";
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { ACTIONS, GOAL, START, nextState, reward, type Action } from "../world";
 import { rewardParts, type RewardPart } from "../view";
 import { RoomGrid } from "./RoomGrid";

@@ -295,8 +295,9 @@ describe("nothing displayed is written down", () => {
         callsDistortion: false,
       });
     }
-    expect(stripComments(read("useUniverse.ts"))).toMatch(/pca\(/);
-    expect(stripComments(read("useUniverse.ts"))).toMatch(/distortion\(/);
+    expect(stripComments(read("useUniverse.ts"))).toMatch(/geometryOf\(/);
+    expect(stripComments(read("geometry.ts"))).toMatch(/pca\(/);
+    expect(stripComments(read("geometry.ts"))).toMatch(/distortion\(/);
   });
 
   it("the prediction words live in view.ts as an editorial choice, not in a component", () => {
@@ -850,7 +851,13 @@ describe("assets", () => {
   });
 
   it("no runtime module reads the float32 reference", () => {
-    for (const file of [...COMPONENTS, "useUniverse.ts", "view.ts"]) {
+    for (const file of [
+      ...COMPONENTS,
+      "useUniverse.ts",
+      "geometry.ts",
+      "geometry.worker.ts",
+      "view.ts",
+    ]) {
       expect({ file, reads: read(file).includes("f32.bin") }).toMatchObject({ reads: false });
     }
     // The hook asks for whatever `dataset.json` names as the int16 file, so it

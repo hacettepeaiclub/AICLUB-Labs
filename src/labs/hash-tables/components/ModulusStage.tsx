@@ -5,7 +5,7 @@ import { useLabCopy } from "@/i18n/labs";
 import { cn } from "@/lib/cn";
 import { floorMod, gcd } from "../engine";
 import { formatValue } from "../view";
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 
 const KEYS = 32;
 

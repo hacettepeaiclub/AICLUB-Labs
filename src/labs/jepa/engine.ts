@@ -378,10 +378,6 @@ export function guesses(model: Jepa, picture: Picture, hidden: readonly number[]
   return out;
 }
 
-/** The loss of one hidden block: the mean squared distance of guess to goal. */
-export const lossOf = (all: readonly Guess[]): number =>
-  all.length ? all.reduce((n, g) => n + g.error, 0) / all.length : 0;
-
 function adam(net: Net, grad: Net, m: Net, v: Net, step: number, rate: number) {
   const nets = [parts(net), parts(grad), parts(m), parts(v)] as const;
   const correction1 = 1 - BETA1 ** step;
