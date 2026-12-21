@@ -220,25 +220,3 @@ export const Figure = /* @__PURE__ */ memo(function Figure({
     </div>
   );
 });
-
-export interface FigureRowProps {
-  children: ReactNode;
-  /** Pulls trailing content — a legend, a sparkline — to the far end. */
-  spread?: boolean;
-  className?: string;
-}
-
-/** The standard panel a row of figures sits in. One padding, one rhythm. */
-export function FigureRow({ children, spread, className }: FigureRowProps) {
-  return (
-    <div
-      className={cn(
-        "card-surface flex flex-wrap items-start gap-x-8 gap-y-4 p-5",
-        spread && "justify-between",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
-}

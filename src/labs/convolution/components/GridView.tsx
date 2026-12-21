@@ -43,25 +43,34 @@ export interface GridViewProps {
   className?: string;
 }
 
+/** A cell's colour: a class and an opacity, as one string that cells can share. */
+const ink = (className: string, opacity: number): string => `${className} ${opacity.toFixed(3)}`;
+
 const fill = (v: number, kind: "image" | "signed" | "match", scale: number): string => {
-  if (kind === "image") {
-    const a = Math.min(Math.max(v, 0), 1);
-    return `rgb(var(--fg) / ${(0.04 + 0.96 * a).toFixed(3)})`;
-  }
+  if (kind === "image") return ink("fill-fg", 0.04 + 0.96 * Math.min(Math.max(v, 0), 1));
   const a = scale > 0 ? Math.min(Math.abs(v) / scale, 1) : 0;
-  if (a < 0.002 || (kind === "match" && v <= 0)) return "rgb(var(--fg) / 0.04)";
-  return v > 0
-    ? `rgb(var(--accent) / ${(0.12 + 0.88 * a).toFixed(3)})`
-    : `rgb(var(--signal-rose) / ${(0.12 + 0.88 * a).toFixed(3)})`;
+  if (a < 0.002 || (kind === "match" && v <= 0)) return ink("fill-fg", 0.04);
+  return ink(v > 0 ? "fill-accent" : "fill-signal-rose", 0.12 + 0.88 * a);
 };
+
+const BLANK = ink("fill-fg", 0.03);
+
+/** One cell's outline: a 0.92 square inside its unit, corners rounded by 0.08. */
+const R = "a.08.08 0 0 1";
+const cellPath = (x: number, y: number): string =>
+  `M${x + 0.12} ${y + 0.04}h.76${R} .08.08v.76${R}-.08.08h-.76${R}-.08-.08v-.76${R} .08-.08z`;
 
 /**
  * Every grid on the page — pictures, kernels, outputs — drawn the same way.
  *
  * An SVG of square cells, one unit each, so a 3×3 kernel and a 32×32 picture
  * share every line of code and stay crisp at any size. Nothing is drawn to a
- * canvas: the largest grid here is 1,024 cells, and as SVG each cell keeps
- * the theme's colours through CSS variables, with no repaint on a switch.
+ * canvas: as SVG a grid keeps the theme's colours through CSS variables, with
+ * no repaint on a switch.
+ *
+ * Cells of one colour are one path. The page shows about 4,000 cells, most of
+ * them the same few flat colours, and as an element each they were most of
+ * the time the page took to open.
  */
 export function GridView({
   grid,
@@ -127,25 +136,17 @@ export function GridView({
     : 1;
   const valueSize = grid.width > 4 ? Math.max(0.32, Math.min(0.5, 1.4 / longest)) : 0.32;
 
-  const cells = [];
+  const cells = new Map<string, string>();
+  const values = [];
   for (let y = 0; y < grid.height; y++) {
     for (let x = 0; x < grid.width; x++) {
       const v = grid.data[y * grid.width + x] ?? 0;
       const blank = hidden?.(x, y) ?? false;
-      cells.push(
-        <rect
-          key={`c${x},${y}`}
-          x={x + 0.04}
-          y={y + 0.04}
-          width={0.92}
-          height={0.92}
-          rx={0.08}
-          style={{ fill: blank ? "rgb(var(--fg) / 0.03)" : fill(v, mode, magnitude) }}
-        />,
-      );
+      const colour = blank ? BLANK : fill(v, mode, magnitude);
+      cells.set(colour, (cells.get(colour) ?? "") + cellPath(x, y));
       if (showValues && !blank) {
         const bright = mode === "image" ? v > 0.5 : magnitude > 0 && Math.abs(v) / magnitude > 0.6;
-        cells.push(
+        values.push(
           <text
             key={`t${x},${y}`}
             x={x + 0.5}
@@ -213,7 +214,11 @@ export function GridView({
       )}
     >
       {ring}
-      {cells}
+      {[...cells].map(([colour, d]) => {
+        const [className, fillOpacity] = colour.split(" ");
+        return <path key={colour} d={d} className={className} fillOpacity={fillOpacity} />;
+      })}
+      {values}
       {marks?.map((m, i) => (
         <rect
           key={`m${i}`}

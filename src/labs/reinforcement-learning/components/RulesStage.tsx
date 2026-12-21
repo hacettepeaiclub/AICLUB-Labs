@@ -2,7 +2,7 @@ import { Figure, LabSlider, Stage } from "@/components/lab";
 import { Button } from "@/components/ui";
 import { useLabCopy } from "@/i18n/labs";
 import { useFormat } from "@/lib/useFormat";
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { SMOOTHING_WINDOW, curve, smooth } from "../view";
 import type { RunSettings, TrainingRun } from "../useTrainingRun";
 

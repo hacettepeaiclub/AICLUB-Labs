@@ -2,7 +2,7 @@ import { Figure, Stage, Transport } from "@/components/lab";
 import { Button, Segmented } from "@/components/ui";
 import { useLabCopy } from "@/i18n/labs";
 import { useFormat } from "@/lib/useFormat";
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { greedyPolicy } from "../engine";
 import { SMOOTHING_WINDOW, curve, smooth } from "../view";
 import { SPEEDS, type TrainingRun } from "../useTrainingRun";

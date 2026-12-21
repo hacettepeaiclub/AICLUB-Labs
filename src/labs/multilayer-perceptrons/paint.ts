@@ -94,6 +94,9 @@ const STRENGTH = Float32Array.from(
 export const tintStrength = (value: number): number =>
   STRENGTH[Math.round(clamp(Math.abs(value), 0, 1) * STEPS)]!;
 
+/** How often a picture of a network in training is redrawn. Training itself runs every frame. */
+export const PICTURE_FPS = 30;
+
 /**
  * The heatmap behind everything in this lab.
  *

@@ -131,9 +131,3 @@ export const isBeaten = (progress: ChallengeProgress, id: ChallengeId): boolean 
 
 export const beatenCount = (progress: ChallengeProgress, ids: readonly ChallengeId[]): number =>
   ids.filter((id) => isBeaten(progress, id)).length;
-
-/** The tokenizer settings C2 lets the visitor choose between. */
-export interface TokenizerChoice {
-  readonly corpus: CorpusId;
-  readonly merges: number;
-}

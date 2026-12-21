@@ -37,7 +37,6 @@ import { tokenizationMeta } from "./tokenization/meta";
  * Example:
  *   import { lazy } from "react";
  *   import { sortingMeta } from "./sorting/meta";
-import { tokenizationMeta } from "./tokenization/meta";
  *
  *   entry(sortingMeta, () => import("./sorting")),
  *
@@ -85,10 +84,8 @@ export const labs: LabEntry[] = [
   entry(tokenizationMeta, () => import("./tokenization")),
 ];
 
-export const publishedLabs = (): LabEntry[] =>
-  labs
-    .filter((lab) => !lab.meta.draft)
-    .sort((a, b) => b.meta.publishedAt.localeCompare(a.meta.publishedAt));
+/** Every lab that is not a draft, in no particular order. */
+export const publishedLabs = (): LabEntry[] => labs.filter((lab) => !lab.meta.draft);
 
 /**
  * The order the collection is read in.
@@ -146,10 +143,12 @@ const LAB_ORDER = [
 const RANK = new Map<string, number>(LAB_ORDER.map((slug, index) => [slug, index]));
 const rankOf = (slug: string) => RANK.get(slug) ?? LAB_ORDER.length;
 
-export const orderedLabs = (): LabEntry[] =>
-  publishedLabs().sort(
-    (a, b) => rankOf(a.meta.slug) - rankOf(b.meta.slug) || a.meta.slug.localeCompare(b.meta.slug),
-  );
+/** Sorted once, when the site opens: the header, the finder and every lab page read it. */
+const ORDERED: readonly LabEntry[] = publishedLabs().sort(
+  (a, b) => rankOf(a.meta.slug) - rankOf(b.meta.slug) || a.meta.slug.localeCompare(b.meta.slug),
+);
+
+export const orderedLabs = (): readonly LabEntry[] => ORDERED;
 
 export const findLab = (slug: string): LabEntry | undefined =>
   labs.find((lab) => lab.meta.slug === slug);

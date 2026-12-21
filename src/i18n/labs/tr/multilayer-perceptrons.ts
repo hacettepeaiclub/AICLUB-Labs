@@ -100,9 +100,6 @@ const copy: typeof en = {
     clearPoints: "Temizle",
     newSample: "Yeni örneklem",
     insideTitle: "Ağın içi",
-    insideBody:
-      "Aynı ağın ikinci bir görünümü. Her kare, bir nöronun bütün girdi karesine verdiği yanıtı gösterir: önceki katmanın ürettiği öznitelikler ve sonraki katmanın kullanacağı girdiler.",
-    canvasLabel: "Karar yüzeyi ve üzerine çizilmiş eğitim verisi.",
   },
 
   stats: {
@@ -136,8 +133,6 @@ const copy: typeof en = {
     weight2: "x₂ ağırlığı",
     bias: "Bias",
     activation: "Aktivasyon fonksiyonu",
-    note: "Doğruyu nasıl oynatırsan oynat, karar sınırı düz kalır. Bu yüzden tek bir nöron, yalnızca düz bir sınırla ayrılabilen sınıfları ayırabilir. Sonraki bölümde bunun yetmediği bir örnek var.",
-    canvasLabel: "Tek bir nöronun girdi karesi üzerindeki çıktısı.",
   },
 
   handXor: {
@@ -175,7 +170,6 @@ const copy: typeof en = {
     lede: "XOR verisinde aynı sınıfın noktaları karşılıklı köşelerdedir. Tek bir nöron yalnızca düz bir sınır çizebildiği için bu sınıfları ayıramaz; bir gizli katman eklemek yeterlidir. Bu sınırlılığın 1969'da gösterilmesi, sinir ağlarına ilginin uzun süre azalmasında etkili oldu.",
     accuracy: "Doğruluk",
     trainBoth: "İki ağı da eğit",
-    caption: "İki ağı yan yana eğit ve soldakinin nerede takıldığına bak.",
   },
 
   descent: {
@@ -242,9 +236,6 @@ const copy: typeof en = {
     learningRate: "Öğrenme oranı",
     train: "Eğit",
     yourBest: "En iyin",
-    none: "Henüz yok.",
-    best: (neurons: number, epoch: number) =>
-      `${neurons} nöron, ${epoch.toLocaleString("tr-TR")}. epokta çözüldü.`,
   },
 
   recap: {

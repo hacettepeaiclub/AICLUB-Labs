@@ -84,10 +84,18 @@ export function reverse(sample: Float64Array, t: number, to: number, prior?: Pri
   const now = alpha(t);
   const next = alpha(to);
   const { clean } = estimate(sample, t, prior);
-  return Float64Array.from(sample, (v, i) => {
-    const epsilon = (v - Math.sqrt(now) * clean[i]!) / Math.sqrt(1 - now);
-    return Math.sqrt(next) * clean[i]! + Math.sqrt(1 - next) * epsilon;
-  });
+  // The page takes 2,400 of these steps when it opens, 256 pixels each, so the
+  // factors that are the same for every pixel are worked out once.
+  const signalNow = Math.sqrt(now);
+  const noiseNow = Math.sqrt(1 - now);
+  const signalNext = Math.sqrt(next);
+  const noiseNext = Math.sqrt(1 - next);
+  const out = new Float64Array(sample.length);
+  for (let i = 0; i < out.length; i++) {
+    const epsilon = (sample[i]! - signalNow * clean[i]!) / noiseNow;
+    out[i] = signalNext * clean[i]! + noiseNext * epsilon;
+  }
+  return out;
 }
 
 /** The steps visited on the way from `from` to 0 in `count` equal jumps. */

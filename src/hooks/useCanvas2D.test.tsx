@@ -29,8 +29,9 @@ function Surface(props: {
   draw: (args: CanvasDrawArgs) => void;
   running: boolean;
   repaintKey?: number;
+  maxFps?: number;
 }) {
-  const ref = useCanvas2D(props.draw, props.running, props.repaintKey);
+  const ref = useCanvas2D(props.draw, props.running, props.repaintKey, props.maxFps);
   return <canvas ref={ref} data-testid="surface" />;
 }
 
@@ -88,6 +89,18 @@ describe("useCanvas2D: a running canvas", () => {
     expect(draw).toHaveBeenCalledTimes(2);
     expect(frames.pending()).toBe(1);
     expect(draw.mock.calls[1]?.[0].dtSec).toBeGreaterThan(0);
+  });
+
+  it("draws every second frame of a 60 Hz screen when capped at 30, and loses no time", () => {
+    const clock = vi.spyOn(performance, "now").mockReturnValue(0);
+    const draw = vi.fn<(args: CanvasDrawArgs) => void>();
+    const view = render(<Surface draw={draw} running maxFps={30} />);
+    clock.mockRestore();
+    act(() => observers.resize(view.getByTestId("surface"), 200, 100));
+    for (let i = 1; i <= 8; i++) act(() => frames.frame((i * 1000) / 60));
+    expect(draw).toHaveBeenCalledTimes(4);
+    expect(frames.pending()).toBe(1);
+    expect(draw.mock.calls[3]?.[0].dtSec).toBeCloseTo(1 / 30, 3);
   });
 
   it("stops scheduling the moment it stops running", () => {

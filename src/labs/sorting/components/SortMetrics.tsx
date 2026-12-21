@@ -22,7 +22,7 @@ export interface SortFiguresProps {
  * data actually relocated. Keeping them side by side is what lets the visitor
  * notice that each algorithm wins one of them.
  *
- * Rendered bare rather than in a `FigureRow`: inside a `Stage` the chassis is
+ * Rendered bare rather than in a panel of its own: inside a `Stage` the chassis is
  * already the panel, and a second bordered surface would be a card in a card.
  */
 export function SortFigures({ metrics, emphasis, inversions, compact }: SortFiguresProps) {

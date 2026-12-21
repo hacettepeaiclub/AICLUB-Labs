@@ -15,7 +15,7 @@ const copy: typeof en = {
   draw: "Çiz",
   gridAndKeys: "Harita araçları ve klavye",
   map: "Harita",
-  tools: { wall: "Engel", mud: "Çamur", erase: "Sil", start: "Başlangıç", goal: "Hedef" },
+  tools: { wall: "Engel", mud: "Çamur", erase: "Sil" },
   legend: {
     wall: "engel",
     frontier: "sırada bekleyen",
@@ -122,8 +122,6 @@ const copy: typeof en = {
         hint: "Hedefe olan Manhattan uzaklığını engellerin izin verdiği yolla karşılaştır.",
       },
     },
-    budget: (cost: number, budget: number) =>
-      `En düşük yol maliyeti ${cost}. En fazla ${budget} hücre işle.`,
     verdict: {
       unreachable: "Bu arama hedefe hiç ulaşamadı.",
       solved: (cost: number, explored: number) =>

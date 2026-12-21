@@ -2,7 +2,7 @@ import { useId, useState } from "react";
 import { Figure, LabSlider, Stage } from "@/components/lab";
 import { Button, Kbd } from "@/components/ui";
 import { useLabCopy } from "@/i18n/labs";
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { conditionNumber, gradient, type Landscape, type Point } from "../engine";
 import { LandscapeCanvas } from "./LandscapeCanvas";
 import { VIEW_EXTENT } from "./DescentStage";

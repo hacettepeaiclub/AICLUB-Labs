@@ -26,16 +26,6 @@ const copy = {
   },
 
   learn: {
-    kicker: "How did it work this out?",
-    title: "It kept a number for every move it could make.",
-    lede: "Nothing here is a picture of what the robot might have learned: it is what it did learn, at the moment you scrub to. Move the slider above and every number on this page is recomputed from a fresh run.",
-
-    scrubber: "How much practice it has had",
-    episode: (n: number) => `attempt ${n}`,
-    episodeLabel: "Attempts so far",
-
-    mapLabel: (episode: number) =>
-      `The room after ${episode} attempts. Each square shows how good the robot thinks it is, and the direction it would move from there.`,
     cellLabel: (row: number, col: number, value: string, action: string) =>
       `Row ${row}, column ${col}. Worth ${value}. It would move ${action}.`,
     wallCell: (row: number, col: number) => `Row ${row}, column ${col}. Wall.`,
@@ -44,18 +34,9 @@ const copy = {
     noAction: "nowhere: this is the door",
     bestAction: "best",
     selectedTitle: (row: number, col: number) => `Row ${row}, column ${col}`,
-    propagation:
-      "Scrub back to the very beginning. For the first dozen attempts nothing is worth anything: the robot is wandering, and every move it makes costs it a little. Then it stumbles into the door, one square near the door turns positive, and over the next handful of attempts that good news spreads outward across the room, one square at a time. That spread is the whole of the learning.",
-
-    formulaTitle: "The rule it applies after every single move",
-    formulaNote:
-      "Read it as: nudge the number for the move you just made towards what you actually got, plus the best you now think is available from where you landed. α is how big a nudge, γ is how much a later reward is worth compared with one right now.",
 
     honesty:
       "The robot did not learn the whole room. It learned a route that works and stopped exploring the rest, so some squares still carry whatever it happened to think early on. That is not a fault in the method: it is what learning only from your own experience looks like.",
-
-    scheduleWarning:
-      "The saved attempts are evenly spaced, which hides the part where the learning happens.",
   },
 
   recap: {

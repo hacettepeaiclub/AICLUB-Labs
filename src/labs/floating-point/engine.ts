@@ -46,8 +46,6 @@ export const FORMATS = {
   bfloat16: { id: "bfloat16", exponentBits: 8, fractionBits: 7 },
 } as const satisfies Record<string, FloatFormat>;
 
-export type FormatId = keyof typeof FORMATS;
-
 /** A small format of the same shape, for drawing every value it can hold. */
 export const toyFormat = (exponentBits: number, fractionBits: number): FloatFormat => ({
   id: `toy-${exponentBits}-${fractionBits}`,

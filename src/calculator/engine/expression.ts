@@ -48,8 +48,6 @@ export type MatName = "A" | "B" | "C" | "D";
 /** The nine memories every model here has. */
 export type VarName = "A" | "B" | "C" | "D" | "E" | "F" | "M" | "X" | "Y";
 
-export const VAR_NAMES: VarName[] = ["A", "B", "C", "D", "E", "F", "M", "X", "Y"];
-
 export type StatVar =
   | "mean"
   | "n"

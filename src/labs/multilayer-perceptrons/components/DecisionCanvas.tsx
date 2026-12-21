@@ -3,7 +3,14 @@ import { useCanvas2D, useRepaintFlag } from "@/hooks";
 import { cn } from "@/lib/cn";
 import type { Point } from "../datasets";
 import { forward, type Mlp } from "../engine";
-import { createScalarFieldPainter, drawAxes, drawPoints, toModelX, toModelY } from "../paint";
+import {
+  createScalarFieldPainter,
+  drawAxes,
+  drawPoints,
+  PICTURE_FPS,
+  toModelX,
+  toModelY,
+} from "../paint";
 
 export interface DecisionCanvasProps {
   netRef: MutableRefObject<Mlp>;
@@ -81,6 +88,7 @@ export function DecisionCanvas({
     ),
     running,
     version,
+    PICTURE_FPS,
   );
 
   const paintAt = (event: PointerEvent<HTMLCanvasElement>) => {

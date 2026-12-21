@@ -3,7 +3,7 @@ import { Figure, Stage } from "@/components/lab";
 import { useLabCopy } from "@/i18n/labs";
 import { grow } from "../engine";
 import { formatValue } from "../view";
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { Scrub } from "./Scrub";
 
 const LIMIT = 200;

@@ -2,7 +2,7 @@ import { Figure, Stage } from "@/components/lab";
 import { Button } from "@/components/ui";
 import { useLabCopy } from "@/i18n/labs";
 import { cn } from "@/lib/cn";
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { colOf, rowOf } from "../world";
 import { rewardParts } from "../view";
 import type { TrainingRun } from "../useTrainingRun";

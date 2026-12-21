@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { Figure, LabSlider, Stage } from "@/components/lab";
+import { Guess } from "@/components/lab/Guess";
 import { Button, Segmented } from "@/components/ui";
 import { useLabCopy } from "@/i18n/labs";
 import { createRng } from "@/lib/random";
 import { collisionChance, evenOdds } from "../engine";
-import { Guess } from "./Guess";
 
 type Size = "16" | "365" | "1000";
 const SIZES: readonly Size[] = ["16", "365", "1000"];

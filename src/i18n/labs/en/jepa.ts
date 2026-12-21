@@ -43,7 +43,6 @@ const copy = {
     predictor: "Predictor P → predicted vector",
     target: "Hidden patch → target encoder",
     compare: "Prediction ↔ target",
-    trained: "Gradients update E and P",
     copied: "Target moves 1% toward E (EMA)",
     detached: "No gradients through the target",
     joint: "Target gradients also update E",
@@ -82,7 +81,6 @@ const copy = {
     scope:
       "A small visual search example using synthetic textures, not a pretrained product-photo model. Catalogue names are not used in training; heavy occlusion or different lighting can disrupt matches.",
     visible: "Visible patches",
-    match: "Nearest example",
     model: "Which encoder?",
     input: "Image",
     representation: "Representation",
@@ -162,7 +160,6 @@ const copy = {
     startLabel: "Starting point and what it shows",
     steps: "Steps",
     loss: "Loss",
-    separation: "Kinds apart vs. offsets apart",
     announceDone: (percent: number) =>
       `Training complete. ${percent}% of all evaluated patches were named correctly.`,
     caption:
@@ -200,7 +197,6 @@ const copy = {
   bridge: {
     title: "What this lab is made of",
     intro: "Every part of this model has a lab of its own.",
-    open: "Open",
     items: {
       convolution: "A picture is numbers, and small windows read it patch by patch.",
       "word-embeddings": "Meaning as a place: things alike end up close on a map.",

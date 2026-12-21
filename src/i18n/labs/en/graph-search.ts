@@ -13,7 +13,7 @@ const copy = {
   draw: "Draw",
   gridAndKeys: "Map tools and keyboard",
   map: "Map",
-  tools: { wall: "Wall", mud: "Mud", erase: "Erase", start: "Start", goal: "Goal" },
+  tools: { wall: "Wall", mud: "Mud", erase: "Erase" },
   legend: {
     wall: "wall",
     frontier: "frontier",
@@ -117,8 +117,6 @@ const copy = {
         hint: "The goal is close. The way in is not.",
       },
     },
-    budget: (cost: number, budget: number) =>
-      `Cheapest path costs ${cost}. Settle at most ${budget} cells.`,
     verdict: {
       unreachable: "That search never reached the goal.",
       solved: (cost: number, explored: number) =>

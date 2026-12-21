@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { createRng } from "@/lib/random";
 import { clusters, EMPTY, linear, mean, probe } from "../engine";
 import { formatValue } from "../view";
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 
 const M = 32;
 

@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useLanguage } from "@/i18n";
+import { numberFormat } from "@/lib/format";
 
 const LOCALE = { en: "en-US", tr: "tr-TR" } as const;
 
@@ -8,10 +9,7 @@ export function useFixed() {
   const { language } = useLanguage();
   return useMemo(() => {
     const fixed = (value: number, digits: number) =>
-      new Intl.NumberFormat(LOCALE[language], {
-        minimumFractionDigits: digits,
-        maximumFractionDigits: digits,
-      }).format(value);
+      numberFormat(LOCALE[language], digits, digits).format(value);
     return { fixed };
   }, [language]);
 }

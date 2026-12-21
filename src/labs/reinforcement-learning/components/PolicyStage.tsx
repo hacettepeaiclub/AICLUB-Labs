@@ -2,7 +2,7 @@ import { useState, type KeyboardEvent } from "react";
 import { Figure, Stage } from "@/components/lab";
 import { useLabCopy } from "@/i18n/labs";
 import { cn } from "@/lib/cn";
-import { useNumberFormat } from "./useNumberFormat";
+import { useNumberFormat } from "@/lib/useNumberFormat";
 import { createQ, greedyPolicy, rolloutGreedy, valueMap } from "../engine";
 import { ARROWS, cellActions, isGridKey, moveCursor } from "../view";
 import { TILE, colOf, rowOf } from "../world";
