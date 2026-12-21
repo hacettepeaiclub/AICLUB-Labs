@@ -148,9 +148,11 @@ export function MontyStage() {
                         "border-2 transition-colors duration-fast",
                         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                         "focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950",
-                        state === "picked" && "border-accent bg-accent/10",
-                        state === "closed" && "border-line/20 bg-ink-900",
-                        open && "border-line/15 bg-ink-800",
+                        open
+                          ? "border-line/15 bg-ink-800"
+                          : state === "picked"
+                            ? "border-accent bg-accent/10"
+                            : state === "closed" && "border-line/20 bg-ink-900",
                         phase === "picking" && "hover:border-accent/50",
                         phase !== "picking" && "cursor-default",
                       )}

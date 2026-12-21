@@ -67,10 +67,7 @@ export function PredictionCard({
   return (
     <div data-tour="predict" className="mx-auto max-w-prose text-center">
       <p
-        className={cn(
-          "text-fg",
-          answered ? "text-body text-fg-muted" : "text-display-sm md:text-display-md",
-        )}
+        className={cn(answered ? "text-body text-fg-muted" : "text-display-sm md:text-display-md")}
       >
         {/* Casing is presentation, so it happens here rather than in the
             dictionary — a translation should carry words, not transformations. */}

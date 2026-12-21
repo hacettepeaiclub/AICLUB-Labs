@@ -70,8 +70,8 @@ export function TextEditor({
         onChange={(event) => onChange(event.target.value)}
         className={cn(
           "w-full resize-y rounded-lg border border-line/30 bg-ink-900 p-4",
-          "font-mono text-body leading-relaxed text-fg placeholder:text-fg-faint",
-          readOnly && "cursor-default text-fg-muted",
+          "font-mono text-body leading-relaxed placeholder:text-fg-faint",
+          readOnly ? "cursor-default text-fg-muted" : "text-fg",
         )}
       />
       {hint && (

@@ -110,7 +110,7 @@ export function ShiftStage() {
               variant="secondary"
               aria-label={t.move[name]}
               onClick={() => move(dx, dy)}
-              className="min-h-[44px] text-body"
+              className="min-h-[44px] !text-body"
             >
               <span aria-hidden>{arrow}</span>
             </Button>

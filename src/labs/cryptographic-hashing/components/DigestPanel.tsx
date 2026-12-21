@@ -105,9 +105,10 @@ export function DigestPanel({
               <span
                 key={i}
                 className={cn(
-                  changed[i] && "underline decoration-2 underline-offset-2",
-                  changed[i] && tone === "new" && "text-data",
-                  changed[i] && tone === "old" && "text-fg-faint line-through decoration-1",
+                  changed[i] &&
+                    (tone === "old"
+                      ? "text-fg-faint line-through decoration-1 underline-offset-2"
+                      : "text-data underline decoration-2 underline-offset-2"),
                 )}
               >
                 {char}

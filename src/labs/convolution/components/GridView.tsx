@@ -207,9 +207,8 @@ export function GridView({
       onPointerCancel={() => (dragging.current = false)}
       className={cn(
         "block h-auto w-full select-none rounded",
-        interactive &&
-          "cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent",
-        paint && "cursor-crosshair touch-none",
+        interactive && "focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent",
+        paint ? "cursor-crosshair touch-none" : interactive && "cursor-pointer",
         className,
       )}
     >

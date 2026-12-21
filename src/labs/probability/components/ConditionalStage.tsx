@@ -97,8 +97,11 @@ export function ConditionalStage() {
                       )}
                       className={cn(
                         "relative rounded border p-3",
-                        kept ? "border-line/20 bg-ink-900" : "border-line/10 bg-ink-950",
-                        kept && both && "border-accent bg-accent/10",
+                        kept
+                          ? both
+                            ? "border-accent bg-accent/10"
+                            : "border-line/20 bg-ink-900"
+                          : "border-line/10 bg-ink-950",
                       )}
                     >
                       {/* Two named children, not two initials. "BG" is only

@@ -16,6 +16,7 @@ export interface LabSliderProps {
    * scale is non-linear, say.
    */
   valueText?: (value: number) => string;
+  /** Replaces the default minimum width (`min-w-44`), e.g. with `w-full min-w-0`. */
   className?: string;
 }
 
@@ -39,7 +40,7 @@ export function LabSlider({
   const fill = span > 0 ? ((Math.min(Math.max(value, min), max) - min) / span) * 100 : 0;
 
   return (
-    <div className={cn("flex min-w-44 flex-col gap-2", className)}>
+    <div className={cn("flex flex-col gap-2", className ?? "min-w-44")}>
       <div className="flex items-baseline justify-between gap-4">
         <label htmlFor={id} className="text-caption font-medium text-fg-muted">
           {label}
